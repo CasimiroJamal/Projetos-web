@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inscrição | DRIVE ONE</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e8edf3;color:#14233a;font-family:Arial,sans-serif}a{text-decoration:none;color:inherit}.wrap{width:min(1120px,92%);margin:auto}header{background:#101e34;color:white}.nav{min-height:78px;display:flex;justify-content:space-between;align-items:center;gap:20px}.brand{font-size:25px;font-weight:900;letter-spacing:2px}.brand span{color:#f07832}nav{display:flex;gap:20px;flex-wrap:wrap}nav a{font-size:13px;color:#d2dce8}.hero{padding:65px 0 40px;background:#d5dfe9}.tag{color:#d9672d;font-size:12px;font-weight:bold;letter-spacing:3px}.hero h1{font-size:clamp(40px,6vw,62px);margin:15px 0}.hero p{color:#5f6d7c;max-width:650px;line-height:1.8}.layout{display:grid;grid-template-columns:1.3fr .7fr;gap:25px;padding:45px 0 80px}.form-card{background:white;padding:35px;box-shadow:0 10px 35px #13233a10}.form-card h2{font-size:27px;margin-top:0}.form-card>p{color:#697789;font-size:14px;line-height:1.7}.fields{display:grid;grid-template-columns:1fr 1fr;gap:17px}.field{display:flex;flex-direction:column;gap:8px}.full{grid-column:1/-1}label{font-size:12px;font-weight:bold}input,select,textarea{width:100%;padding:14px;border:1px solid #d3dbe4;background:#fbfcfd;color:#14233a;font:inherit;border-radius:0}textarea{min-height:115px;resize:vertical}.submit{width:100%;padding:16px;background:#f07832;color:white;border:0;font-weight:bold;cursor:pointer;margin-top:20px}.side{background:#14233a;color:white;padding:30px;height:max-content}.side h3{font-size:24px}.side p,.side li{color:#c2cedb;font-size:14px;line-height:1.8}.side ul{padding-left:20px}.side strong{color:#ff9a5f}.notice{display:none;background:#e1f0e5;color:#205b38;padding:15px;margin-top:18px;font-size:14px;line-height:1.6}.notice.show{display:block}footer{background:#0b1627;color:#b8c4d3;padding:25px 0;font-size:13px}
+@media(max-width:760px){.nav{padding:18px 0;align-items:flex-start;flex-direction:column}.layout{grid-template-columns:1fr}.fields{grid-template-columns:1fr}.full{grid-column:auto}.form-card{padding:23px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="index.html">DRIVE <span>ONE</span></a><nav><a href="index.html">Início</a><a href="cursos.html">Cursos</a><a href="instrutores.html">Instrutores</a><a href="inscricao.html">Inscrição</a><a href="contacto.html">Contacto</a></nav></div></header>
+<section class="hero"><div class="wrap"><div class="tag">PRÉ-INSCRIÇÃO</div><h1>Dê o primeiro passo para a sua formação.</h1><p>Preencha os dados para solicitar informações sobre cursos, horários, requisitos e condições de inscrição.</p></div></section>
+<main class="wrap layout">
+<section class="form-card"><h2>Formulário de inscrição</h2><p>Este formulário envia uma mensagem de pré-inscrição para a escola. Não substitui a matrícula oficial nem a entrega de documentos.</p>
+<form id="enrollForm">
+<div class="fields">
+<div class="field"><label for="name">Nome completo *</label><input id="name" name="name" required placeholder="Nome do aluno"></div>
+<div class="field"><label for="phone">Telefone *</label><input id="phone" name="phone" type="tel" required placeholder="+258 ..."></div>
+<div class="field"><label for="email">E-mail</label><input id="email" name="email" type="email" placeholder="email@exemplo.com"></div>
+<div class="field"><label for="birth">Data de nascimento</label><input id="birth" name="birth" type="date"></div>
+<div class="field"><label for="course">Curso pretendido *</label><select id="course" name="course" required><option value="">Seleccione</option><option>Veículos ligeiros</option><option>Veículos pesados</option><option>Condução defensiva</option><option>Aulas de aperfeiçoamento</option><option>Preparação teórica</option><option>Preciso de orientação</option></select></div>
+<div class="field"><label for="schedule">Horário preferido</label><select id="schedule" name="schedule"><option>Por definir</option><option>Manhã</option><option>Tarde</option><option>Fim do dia</option><option>Fim de semana</option></select></div>
+<div class="field full"><label for="location">Cidade ou bairro *</label><input id="location" name="location" required placeholder="Onde reside?"></div>
+<div class="field full"><label for="notes">Informações adicionais</label><textarea id="notes" name="notes" placeholder="Escreva aqui as suas dúvidas ou informações relevantes."></textarea></div>
+</div>
+<button class="submit" type="submit">ENVIAR PRÉ-INSCRIÇÃO PELO WHATSAPP</button>
+<div class="notice" id="notice" role="status">O WhatsApp foi aberto com a sua mensagem preparada. Reveja os dados e confirme o envio na aplicação.</div>
+</form>
+</section>
+<aside class="side"><div class="tag">INFORMAÇÕES</div><h3>Antes de efectuar a matrícula.</h3><p>Confirme directamente com a escola:</p><ul><li>Documentos exigidos.</li><li>Requisitos de idade e categoria.</li><li>Horários e vagas disponíveis.</li><li>Preço total e condições de pagamento.</li><li>Calendário das aulas e exames.</li></ul><p><strong>WhatsApp</strong><br>+258 87 879 2335</p><p>Os dados enviados serão utilizados para responder ao pedido de informação, de acordo com as práticas de privacidade da escola.</p></aside>
+</main>
+<footer><div class="wrap">DRIVE ONE — Escola de Condução · Moçambique · +258 87 879 2335</div></footer>
+<script>
+document.getElementById('enrollForm').addEventListener('submit',function(event){
+ event.preventDefault();
+ if(!this.reportValidity())return;
+ const d=new FormData(this);
+ const message=[
+ 'PRÉ-INSCRIÇÃO — DRIVE ONE',
+ 'Nome: '+d.get('name'),
+ 'Telefone: '+d.get('phone'),
+ 'E-mail: '+(d.get('email')||'Não indicado'),
+ 'Data de nascimento: '+(d.get('birth')||'Não indicada'),
+ 'Curso pretendido: '+d.get('course'),
+ 'Horário preferido: '+d.get('schedule'),
+ 'Localização: '+d.get('location'),
+ 'Informações adicionais: '+(d.get('notes')||'Nenhuma')
+ ].join('\n');
+ document.getElementById('notice').classList.add('show');
+ window.open('https://wa.me/258878792335?text='+encodeURIComponent(message),'_blank');
+});
+</script>
+</body>
+</html>

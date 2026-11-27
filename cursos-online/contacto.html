@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contacto | SkillUp Academy</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f7f6fc;color:#25233b;line-height:1.6}
+header{background:#17152e;color:white;padding:18px 7%;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.logo{color:white;text-decoration:none;font-size:22px;font-weight:900}
+.logo span{color:#39a5ff}
+nav{display:flex;gap:16px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-size:13px}
+main{max-width:1000px;margin:55px auto;padding:0 20px}
+.tag{color:#6654df;font-size:12px;font-weight:bold;letter-spacing:3px}
+h1{font:47px Georgia;margin:10px 0}
+.intro{color:#77758b;max-width:650px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:25px;margin-top:35px}
+.box{background:white;padding:30px}
+h2{font:28px Georgia;margin-bottom:15px}
+.line{padding:14px 0;border-bottom:1px solid #eee}
+label{display:block;font-size:13px;margin:12px 0 5px}
+input,textarea{width:100%;padding:13px;border:1px solid #ddd;font:inherit}
+textarea{min-height:120px}
+button{background:#6654df;color:white;border:0;padding:15px 20px;margin-top:16px;cursor:pointer;font-weight:bold}
+button:hover{background:#5140c5}
+.link{color:#6654df}
+footer{background:#17152e;color:white;padding:25px 7%;margin-top:55px;font-size:13px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}h1{font-size:37px}}
+</style>
+</head>
+<body>
+<header>
+<a class="logo" href="index.html">SKILLUP <span>ACADEMY</span></a>
+<nav><a href="index.html">Início</a><a href="cursos.html">Cursos</a><a href="curso.html">Detalhes</a><a href="inscricao.html">Inscrição</a><a href="contacto.html">Contacto</a></nav>
+</header>
+<main>
+<div class="tag">FALE COM A ACADEMIA</div>
+<h1>Estamos aqui para ajudar.</h1>
+<p class="intro">Tem dúvidas sobre cursos, pagamentos, duração, conteúdos ou condições de formação? Envie a sua questão.</p>
+<div class="grid">
+<section class="box">
+<h2>Informações</h2>
+<div class="line"><strong>WhatsApp</strong><br><a class="link" href="https://wa.me/258878792335" target="_blank">+258 87 879 2335</a></div>
+<div class="line"><strong>Formação</strong><br>Cursos online e capacitação</div>
+<div class="line"><strong>Email</strong><br>Adicionar email institucional</div>
+<div class="line"><strong>Horário</strong><br>Adicionar horário de atendimento</div>
+</section>
+<section class="box">
+<h2>Enviar mensagem</h2>
+<form id="contactForm">
+<label>Nome</label><input id="name" required>
+<label>Telefone</label><input id="phone" type="tel" required>
+<label>Assunto</label><input id="subject" required>
+<label>Mensagem</label><textarea id="message" required></textarea>
+<button type="submit">Enviar pelo WhatsApp</button>
+</form>
+</section>
+</div>
+</main>
+<footer>SKILLUP ACADEMY — Formação Online | +258 87 879 2335</footer>
+<script>
+document.getElementById("contactForm").addEventListener("submit",function(e){
+e.preventDefault();
+const v=id=>document.getElementById(id).value.trim();
+const message=`CONTACTO - SKILLUP ACADEMY
+
+Nome: ${v("name")}
+Telefone: ${v("phone")}
+Assunto: ${v("subject")}
+Mensagem: ${v("message")}`;
+window.open("https://wa.me/258878792335?text="+encodeURIComponent(message),"_blank");
+});
+</script>
+</body>
+</html>

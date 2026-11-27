@@ -1,0 +1,121 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IRON HOUSE | Fitness</title>
+<style>
+:root{--orange:#ff642e;--dark:#101114;--panel:#191b20;--white:#f7f7f7;--muted:#a4a7ae}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:var(--dark);color:var(--white);line-height:1.6}
+a{text-decoration:none;color:inherit}
+header{background:#101114;position:sticky;top:0;z-index:20;border-bottom:1px solid #292b30}
+.nav{max-width:1200px;margin:auto;padding:17px 22px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.logo{font-size:25px;font-weight:900;letter-spacing:-1px}.logo span{color:var(--orange)}
+nav{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+nav a{font-size:13px;font-weight:700;color:#c5c5c5;text-transform:uppercase}
+nav a:hover,nav a.active{color:var(--orange)}
+.nav-button{background:var(--orange);padding:11px 17px;color:#fff;border-radius:3px}
+.hero{min-height:620px;display:flex;align-items:center;background:linear-gradient(90deg,#101114f5 5%,#101114b5 55%,#10111440),url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1900&q=85') center/cover}
+.hero-inner{max-width:1200px;margin:auto;width:100%;padding:90px 22px}
+.kicker{color:var(--orange);font-weight:900;letter-spacing:4px;font-size:12px}
+h1{font-size:clamp(46px,8vw,88px);line-height:.98;font-weight:900;max-width:800px;margin:22px 0;text-transform:uppercase}
+h1 span{color:var(--orange)}
+.hero p{max-width:520px;color:#d0d0d0;font-size:17px}
+.actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-block;padding:14px 23px;font-weight:800;font-size:13px;text-transform:uppercase;border:1px solid var(--orange)}
+.btn-primary{background:var(--orange);color:white}
+.btn-light{color:white}
+.section{max-width:1200px;margin:auto;padding:85px 22px}
+.heading{max-width:650px;margin-bottom:40px}
+.heading small{color:var(--orange);font-weight:900;letter-spacing:3px}
+h2{font-size:clamp(30px,5vw,46px);line-height:1.1;text-transform:uppercase;margin:12px 0}
+.heading p,.muted{color:var(--muted)}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.feature{background:var(--panel);padding:30px;border-bottom:3px solid var(--orange)}
+.feature .num{font-size:13px;color:var(--orange);font-weight:900}
+.feature h3{font-size:21px;margin:15px 0 8px}
+.feature p{color:var(--muted);font-size:14px}
+.photo-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:20px}
+.photo-grid img{width:100%;height:330px;object-fit:cover}
+.photo-grid .small-photo{height:330px}
+.cta{background:var(--orange);padding:65px 22px}
+.cta-inner{max-width:1200px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:25px}
+.cta h2{max-width:650px;margin:0}
+.cta .btn{border-color:white;background:#101114;color:white}
+footer{background:#090a0c;padding:40px 22px}
+.footer-inner{max-width:1200px;margin:auto;display:flex;justify-content:space-between;gap:25px;flex-wrap:wrap}
+footer p{color:#999;font-size:13px;margin-top:8px}
+footer a{color:#ddd;font-size:13px}
+@media(max-width:760px){.nav{flex-direction:column;align-items:flex-start}nav{gap:13px}.features{grid-template-columns:1fr}.photo-grid{grid-template-columns:1fr}.photo-grid img{height:260px}.cta-inner{align-items:flex-start;flex-direction:column}.hero{min-height:550px}}
+</style>
+</head>
+<body>
+<header>
+<div class="nav">
+<a href="index.html" class="logo">IRON<span>HOUSE</span></a>
+<nav>
+<a class="active" href="index.html">Início</a>
+<a href="sobre.html">Sobre</a>
+<a href="planos.html">Planos</a>
+<a href="contacto.html">Contacto</a>
+<a class="nav-button" href="contacto.html">Inscrever-me</a>
+</nav>
+</div>
+</header>
+
+<main>
+<section class="hero">
+<div class="hero-inner">
+<div class="kicker">TREINO • DISCIPLINA • RESULTADOS</div>
+<h1>Constrói a tua força. <span>Supera os teus limites.</span></h1>
+<p>Um espaço dedicado ao desenvolvimento físico, à saúde e à evolução pessoal. O teu próximo nível começa com uma decisão.</p>
+<div class="actions">
+<a class="btn btn-primary" href="planos.html">Ver modalidades</a>
+<a class="btn btn-light" href="contacto.html">Começar agora</a>
+</div>
+</div>
+</section>
+
+<section class="section">
+<div class="heading">
+<small>PORQUÊ TREINAR CONNOSCO</small>
+<h2>Mais força. Mais confiança. Mais disciplina.</h2>
+<p>Oferecemos um ambiente preparado para apoiar diferentes objetivos e níveis de experiência.</p>
+</div>
+<div class="features">
+<article class="feature"><div class="num">01 / TREINO</div><h3>Treino orientado</h3><p>Programas de exercícios adaptados aos objetivos e à experiência de cada praticante.</p></article>
+<article class="feature"><div class="num">02 / ACOMPANHAMENTO</div><h3>Apoio profissional</h3><p>Orientação para executar os exercícios com atenção à técnica e à segurança.</p></article>
+<article class="feature"><div class="num">03 / EVOLUÇÃO</div><h3>Progresso contínuo</h3><p>Um ambiente que incentiva a consistência, a dedicação e a melhoria gradual.</p></article>
+</div>
+</section>
+
+<section class="section">
+<div class="heading">
+<small>O NOSSO ESPAÇO</small>
+<h2>Um ambiente para trabalhar por resultados.</h2>
+</div>
+<div class="photo-grid">
+<img src="https://images.unsplash.com/photo-1534258936925-c58bed479fcb?auto=format&fit=crop&w=1100&q=85" alt="Equipamento de musculação">
+<img class="small-photo" src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=900&q=85" alt="Atleta durante treino">
+</div>
+</section>
+
+<section class="cta">
+<div class="cta-inner">
+<h2>O melhor momento para começar é agora.</h2>
+<a class="btn" href="contacto.html">Solicitar inscrição</a>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="footer-inner">
+<div><a class="logo" href="index.html">IRON<span>HOUSE</span></a><p>Treino, disciplina e evolução.</p></div>
+<div><strong>Explorar</strong><p><a href="sobre.html">Sobre nós</a> · <a href="planos.html">Planos</a> · <a href="contacto.html">Contacto</a></p></div>
+<div><strong>Contacto</strong><p>WhatsApp: +258 87 879 2335</p><p>Moçambique</p></div>
+</div>
+</footer>
+</body>
+</html>

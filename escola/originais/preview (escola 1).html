@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Horizonte Academy | Formação</title>
+<style>
+:root{--blue:#163e70;--dark:#102c50;--orange:#ef8a35;--light:#f3f6fa}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;color:#29394b;line-height:1.6}
+a{text-decoration:none;color:inherit}
+.top{background:var(--dark);color:white;padding:9px 7%;font-size:12px;display:flex;justify-content:space-between;flex-wrap:wrap}
+.nav{background:#fff;padding:18px 7%;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:5;box-shadow:0 3px 14px #0000000b}
+.logo{font-size:24px;font-weight:900;color:var(--blue);letter-spacing:-1px}
+.logo span{color:var(--orange)}
+.links{display:flex;gap:23px;align-items:center;font-size:14px}
+.links a:hover{color:var(--orange)}
+.btn{display:inline-block;background:var(--orange);color:white;padding:13px 21px;border:0;font-weight:bold;cursor:pointer;font-size:13px}
+.hero{background:linear-gradient(100deg,#102c50ed,#163e7070),url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1800&q=85') center/cover;min-height:560px;display:flex;align-items:center;padding:65px 9%;color:white}
+.hero-content{max-width:640px}
+.eyebrow{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#ffb56e;font-weight:bold}
+.hero h1{font-size:clamp(40px,6vw,68px);line-height:1.08;margin:20px 0}
+.hero p{max-width:530px;color:#e0e9f3;margin-bottom:28px}
+.section{padding:80px 7%}
+.head{text-align:center;margin-bottom:38px}
+.head h2{font-size:36px;color:var(--blue);margin:7px 0}
+.head p{font-size:14px;color:#788697}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{border:1px solid #e9edf2;background:white;overflow:hidden}
+.card img{width:100%;height:205px;object-fit:cover;display:block}
+.card-body{padding:21px}
+.card h3{color:var(--blue);font-size:21px;margin-bottom:8px}
+.card p{font-size:13px;color:#788697}
+.tag{display:inline-block;color:#c56c21;background:#fff1e4;padding:5px 9px;font-size:10px;font-weight:bold;margin-bottom:10px}
+.more{display:inline-block;margin-top:15px;color:var(--blue);font-size:13px;font-weight:bold}
+.about{background:var(--light);display:grid;grid-template-columns:1fr 1fr;gap:45px;align-items:center}
+.about img{width:100%;height:370px;object-fit:cover}
+.about h2{font-size:36px;color:var(--blue);line-height:1.2;margin:12px 0}
+.about p{font-size:14px;color:#718093;margin:12px 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:24px}
+.stat strong{display:block;font-size:26px;color:var(--orange)}
+.stat span{font-size:11px;color:#718093}
+.benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.benefit{padding:25px;background:var(--light);border-bottom:3px solid var(--orange)}
+.benefit h3{color:var(--blue);font-size:19px;margin-bottom:8px}
+.benefit p{font-size:13px;color:#778596}
+.callout{background:var(--blue);color:white;padding:60px 8%;display:flex;justify-content:space-between;align-items:center;gap:25px}
+.callout h2{font-size:32px}
+.callout p{font-size:14px;color:#d5e2f1;margin-top:8px}
+.footer{background:#0b2340;color:#d4dfeb;padding:40px 7%;display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px}
+.footer h3{color:white;margin-bottom:12px}
+.footer p,.footer a{display:block;font-size:13px;color:#b7c8d9;margin:6px 0}
+.copy{background:#071b32;color:#8296aa;padding:14px;text-align:center;font-size:11px}
+@media(max-width:800px){.cards,.benefits{grid-template-columns:1fr 1fr}.about{grid-template-columns:1fr}.callout{display:block}.callout .btn{margin-top:20px}}
+@media(max-width:560px){.nav{align-items:flex-start;flex-direction:column;gap:12px}.links{flex-wrap:wrap;gap:13px}.hero{padding:50px 7%;min-height:490px}.cards,.benefits{grid-template-columns:1fr}.section{padding:60px 6%}.about img{height:260px}.footer{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="top"><span>Centro de ensino e desenvolvimento profissional</span><span>Informações: +258 87 879 2335</span></div>
+<nav class="nav">
+<a class="logo" href="index.html">HORIZONTE <span>ACADEMY</span></a>
+<div class="links"><a href="index.html">Início</a><a href="cursos.html">Cursos</a><a href="contacto.html">Contactos</a><a class="btn" href="inscricao.html">Inscrever-se</a></div>
+</nav>
+<header class="hero">
+<div class="hero-content"><div class="eyebrow">Aprender. Desenvolver. Avançar.</div>
+<h1>O conhecimento abre novas oportunidades.</h1>
+<p>Invista nas suas competências com programas de formação orientados para o desenvolvimento pessoal e profissional.</p>
+<a class="btn" href="cursos.html">Explorar cursos</a>
+</div></header>
+<section class="section">
+<div class="head"><div class="eyebrow">Áreas de formação</div><h2>Conhecimento para o futuro</h2><p>Descubra programas de aprendizagem para diferentes objetivos.</p></div>
+<div class="cards">
+<article class="card"><img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=80" alt="Informática"><div class="card-body"><span class="tag">Tecnologia</span><h3>Informática e Tecnologias</h3><p>Desenvolva competências digitais para o mundo profissional.</p><a class="more" href="cursos.html">Ver cursos →</a></div></article>
+<article class="card"><img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=900&q=80" alt="Gestão"><div class="card-body"><span class="tag">Gestão</span><h3>Gestão e Administração</h3><p>Aprenda ferramentas para organizar e gerir atividades.</p><a class="more" href="cursos.html">Ver cursos →</a></div></article>
+<article class="card"><img src="https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=900&q=80" alt="Técnica"><div class="card-body"><span class="tag">Técnica</span><h3>Formação Técnica</h3><p>Conhecimentos práticos para diferentes setores de trabalho.</p><a class="more" href="cursos.html">Ver cursos →</a></div></article>
+</div>
+</section>
+<section class="section about">
+<img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=1000&q=85" alt="Sala de formação">
+<div><div class="eyebrow">Sobre a academia</div><h2>Formação orientada para resultados.</h2><p>A Horizonte Academy é um modelo demonstrativo de instituição de ensino que valoriza a aprendizagem, a prática e o desenvolvimento de competências úteis.</p><p>Os programas podem ser adaptados a estudantes, profissionais, empresas e pessoas que desejam melhorar as suas qualificações.</p><div class="stats"><div class="stat"><strong>Prática</strong><span>Aprendizagem aplicada</span></div><div class="stat"><strong>Flexível</strong><span>Programas adaptáveis</span></div><div class="stat"><strong>Foco</strong><span>Desenvolvimento</span></div></div></div>
+</section>
+<section class="section">
+<div class="head"><div class="eyebrow">A nossa abordagem</div><h2>Uma aprendizagem com propósito</h2></div>
+<div class="benefits">
+<div class="benefit"><h3>Conteúdo organizado</h3><p>Programas divididos em módulos e objetivos de aprendizagem.</p></div>
+<div class="benefit"><h3>Orientação prática</h3><p>Exercícios e atividades para consolidar os conhecimentos.</p></div>
+<div class="benefit"><h3>Desenvolvimento contínuo</h3><p>Incentivo à atualização e evolução profissional.</p></div>
+</div>
+</section>
+<section class="callout"><div><h2>Está pronto para começar?</h2><p>Consulte os cursos e envie a sua inscrição.</p></div><a class="btn" href="inscricao.html">Fazer inscrição</a></section>
+<footer class="footer">
+<div><h3>HORIZONTE ACADEMY</h3><p>Aprendizagem, desenvolvimento e oportunidades.</p></div>
+<div><h3>Navegação</h3><a href="index.html">Início</a><a href="cursos.html">Cursos</a><a href="inscricao.html">Inscrições</a></div>
+<div><h3>Contactos</h3><p>Moçambique</p><p>+258 87 879 2335</p><a href="contacto.html">Fale connosco</a></div>
+</footer>
+<div class="copy">© 2026 Horizonte Academy. Modelo demonstrativo.</div>
+</body>
+</html>

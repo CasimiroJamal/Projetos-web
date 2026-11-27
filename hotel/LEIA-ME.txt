@@ -1,0 +1,4 @@
+Projeto: Hotel
+Pasta: hotel
+Páginas recebidas: 4
+Os ficheiros originais estão guardados na pasta originais/.

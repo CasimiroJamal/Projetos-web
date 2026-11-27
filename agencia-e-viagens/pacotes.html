@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pacotes | Horizonte Travel</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#fff;color:#18333b;line-height:1.6}
+a{text-decoration:none;color:inherit}
+header{background:#063b4b;color:white;padding:20px 7%;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.logo{font-size:22px;font-weight:900}.logo span{color:#b7d9c0}
+nav{display:flex;gap:20px;flex-wrap:wrap}nav a{font-size:13px;color:#dbe9eb}
+.hero{padding:70px 8%;background:#f3eadb}
+.hero small{color:#07566b;letter-spacing:3px;font-weight:bold}
+h1{font-size:clamp(38px,5vw,60px);line-height:1.1;margin:14px 0}
+.hero p{color:#65777a;max-width:650px}
+main{padding:55px 8%}
+.intro{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:30px}
+.intro h2{font-size:31px}
+.intro p{color:#687a7e;max-width:450px;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.package{border:1px solid #e1e8e5;background:white;display:flex;flex-direction:column}
+.package img{width:100%;height:210px;object-fit:cover}
+.package-content{padding:23px;display:flex;flex-direction:column;flex:1}
+.package small{color:#44816e;font-weight:bold;letter-spacing:2px}
+.package h3{font-size:22px;margin:8px 0}
+.package p{font-size:14px;color:#65777a;flex:1}
+.price{border-top:1px solid #e4e9e6;margin-top:18px;padding-top:15px}
+.price strong{font-size:22px;color:#07566b}
+.price span{font-size:12px;color:#777;display:block}
+.package a{display:block;background:#07566b;color:white;padding:12px;text-align:center;margin-top:15px;font-weight:bold;font-size:13px}
+.info{background:#eaf1ec;padding:25px;margin-top:35px;color:#52685d;font-size:14px}
+footer{background:#063b4b;color:#d2e0e3;padding:30px 8%;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13px}
+@media(max-width:850px){.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}main{padding:40px 6%}}
+</style>
+</head>
+<body>
+<header>
+<a class="logo" href="index.html">HORIZONTE<span>.</span> TRAVEL</a>
+<nav><a href="index.html">Início</a><a href="destinos.html">Destinos</a><a href="pacotes.html">Pacotes</a><a href="reservas.html">Reservas</a></nav>
+</header>
+
+<section class="hero">
+<small>EXPERIÊNCIAS E PACOTES</small>
+<h1>Escolha a experiência. Nós ajudamos a planear.</h1>
+<p>Consulte propostas de exemplo e solicite uma cotação ajustada às datas, ao número de viajantes e aos serviços pretendidos.</p>
+</section>
+
+<main>
+<div class="intro">
+<h2>Pacotes em destaque</h2>
+<p>Os valores abaixo são demonstrativos. Solicite uma cotação atualizada antes de qualquer pagamento ou confirmação.</p>
+</div>
+<div class="grid">
+<article class="package">
+<img src="https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=800&q=80" alt="Férias na praia">
+<div class="package-content"><small>LAZER</small><h3>Escapadinha de praia</h3><p>Proposta de viagem para descanso, alojamento e atividades junto ao mar.</p><div class="price"><strong>Sob consulta</strong><span>Preço depende do destino e das datas.</span></div><a href="reservas.html?pacote=Escapadinha%20de%20praia">Consultar pacote</a></div>
+</article>
+<article class="package">
+<img src="https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=800&q=80" alt="Safari">
+<div class="package-content"><small>AVENTURA</small><h3>Safari e natureza</h3><p>Uma proposta para explorar paisagens naturais e experiências de aventura.</p><div class="price"><strong>Sob consulta</strong><span>Preço depende do itinerário e das atividades.</span></div><a href="reservas.html?pacote=Safari%20e%20natureza">Consultar pacote</a></div>
+</article>
+<article class="package">
+<img src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=800&q=80" alt="Viagem urbana">
+<div class="package-content"><small>CULTURA</small><h3>Descoberta de cidades</h3><p>Viagem com foco em cultura, gastronomia e pontos de interesse.</p><div class="price"><strong>Sob consulta</strong><span>Preço depende da cidade e da duração.</span></div><a href="reservas.html?pacote=Descoberta%20de%20cidades">Consultar pacote</a></div>
+</article>
+<article class="package">
+<img src="https://images.unsplash.com/photo-1511739001486-6bfe10ce785f?auto=format&fit=crop&w=800&q=80" alt="Viagem pela Europa">
+<div class="package-content"><small>INTERNACIONAL</small><h3>Roteiro europeu</h3><p>Proposta para conhecer cidades, património e atrações culturais.</p><div class="price"><strong>Sob consulta</strong><span>Preço depende do país e das condições de viagem.</span></div><a href="reservas.html?pacote=Roteiro%20europeu">Consultar pacote</a></div>
+</article>
+<article class="package">
+<img src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=800&q=80" alt="Planeamento de viagem">
+<div class="package-content"><small>PERSONALIZADO</small><h3>Viagem à medida</h3><p>Itinerário construído de acordo com as preferências e o orçamento do cliente.</p><div class="price"><strong>Sob consulta</strong><span>Proposta personalizada.</span></div><a href="reservas.html?pacote=Viagem%20à%20medida">Pedir proposta</a></div>
+</article>
+<article class="package">
+<img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=800&q=80" alt="Montanhas">
+<div class="package-content"><small>GRUPOS</small><h3>Viagem em grupo</h3><p>Planeamento de deslocações e experiências para famílias ou grupos organizados.</p><div class="price"><strong>Sob consulta</strong><span>Condições conforme o tamanho do grupo.</span></div><a href="reservas.html?pacote=Viagem%20em%20grupo">Pedir proposta</a></div>
+</article>
+</div>
+<div class="info"><strong>Informação sobre reservas:</strong> preços, disponibilidade, transporte, alojamento, vistos e demais condições devem ser confirmados com os fornecedores e com a agência antes de serem anunciados como garantidos.</div>
+</main>
+
+<footer><span>HORIZONTE. TRAVEL</span><span>+258 87 879 2335</span><span>Moçambique</span></footer>
+</body>
+</html>

@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contacto | Sabor & Mesa</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f5efe5;color:#211d19;line-height:1.6}
+header{background:#211d19;color:white;padding:18px 7%;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.logo{color:white;text-decoration:none;font-size:23px;font-weight:900}
+.logo span{color:#d8a46d}
+nav{display:flex;gap:16px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-size:13px}
+main{max-width:1050px;margin:55px auto;padding:0 20px}
+.tag{color:#bd572e;font-weight:bold;font-size:12px;letter-spacing:3px}
+h1{font:48px Georgia;margin:10px 0}
+.intro{color:#786e64;max-width:650px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:35px}
+.box{background:white;padding:30px}
+h2{font:27px Georgia;margin-bottom:15px}
+.contact-line{padding:14px 0;border-bottom:1px solid #eee}
+label{display:block;font-size:13px;margin:12px 0 5px}
+input,textarea{width:100%;padding:13px;border:1px solid #ddd;font:inherit}
+textarea{min-height:130px}
+button{background:#bd572e;color:white;border:0;padding:15px 20px;margin-top:15px;cursor:pointer;font-weight:bold}
+button:hover{background:#963e20}
+a.link{color:#bd572e}
+footer{margin-top:60px;padding:25px 7%;background:#211d19;color:#ddd;font-size:13px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}h1{font-size:38px}}
+</style>
+</head>
+<body>
+<header>
+<a class="logo" href="index.html">SABOR <span>&</span> MESA</a>
+<nav><a href="index.html">Início</a><a href="menu.html">Menu</a><a href="eventos.html">Eventos</a><a href="encomendas.html">Encomendas</a><a href="contacto.html">Contacto</a></nav>
+</header>
+<main>
+<div class="tag">ESTAMOS DISPONÍVEIS</div>
+<h1>Vamos conversar?</h1>
+<p class="intro">Tem dúvidas sobre o menu, pretende organizar um evento ou deseja solicitar uma proposta personalizada? Entre em contacto.</p>
+<div class="grid">
+<section class="box">
+<h2>Informações</h2>
+<div class="contact-line"><strong>WhatsApp</strong><br><a class="link" href="https://wa.me/258878792335" target="_blank">+258 87 879 2335</a></div>
+<div class="contact-line"><strong>Serviços</strong><br>Catering, refeições e encomendas</div>
+<div class="contact-line"><strong>Localização</strong><br>Adicionar endereço real do estabelecimento</div>
+<div class="contact-line"><strong>Horário</strong><br>Confirmar horário de atendimento</div>
+</section>
+<section class="box">
+<h2>Enviar mensagem</h2>
+<form id="contactForm">
+<label>Nome</label><input id="name" required>
+<label>Telefone</label><input id="phone" type="tel" required>
+<label>Assunto</label><input id="subject" required>
+<label>Mensagem</label><textarea id="message" required></textarea>
+<button type="submit">Enviar pelo WhatsApp</button>
+</form>
+</section>
+</div>
+</main>
+<footer>SABOR & MESA — Catering e Encomendas | +258 87 879 2335</footer>
+<script>
+document.getElementById("contactForm").addEventListener("submit",function(e){
+e.preventDefault();
+const v=id=>document.getElementById(id).value.trim();
+const message=`CONTACTO - SABOR & MESA
+
+Nome: ${v("name")}
+Telefone: ${v("phone")}
+Assunto: ${v("subject")}
+Mensagem: ${v("message")}`;
+window.open("https://wa.me/258878792335?text="+encodeURIComponent(message),"_blank");
+});
+</script>
+</body>
+</html>

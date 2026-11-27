@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Destinos | Horizonte Travel</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;color:#18333b;background:#f7f8f5;line-height:1.6}
+a{text-decoration:none;color:inherit}
+header{background:#063b4b;color:white;padding:20px 7%;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.logo{font-size:22px;font-weight:900}.logo span{color:#b7d9c0}
+nav{display:flex;gap:20px;flex-wrap:wrap}nav a{font-size:13px;color:#dbe9eb}
+.hero{padding:70px 8%;background:#07566b;color:white}
+.hero small{color:#c6e2ca;letter-spacing:3px;font-weight:bold}
+h1{font-size:clamp(38px,5vw,60px);line-height:1.1;margin:15px 0}
+.hero p{max-width:650px;color:#d9e9ec}
+main{padding:55px 8%}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:30px}
+.filters button{border:1px solid #cbd9d8;background:white;padding:11px 17px;cursor:pointer;font-weight:bold}
+.filters button.active,.filters button:hover{background:#07566b;color:white;border-color:#07566b}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:white;border:1px solid #e1e8e5;overflow:hidden}
+.card[hidden]{display:none}
+.card img{width:100%;height:220px;object-fit:cover;display:block}
+.content{padding:22px}
+.content small{color:#44816e;font-weight:bold;letter-spacing:2px}
+.content h2{font-size:22px;margin:8px 0}
+.content p{font-size:14px;color:#6a7c7e}
+.content a{display:inline-block;margin-top:15px;font-weight:bold;font-size:13px;border-bottom:2px solid #b7d9c0}
+footer{background:#063b4b;color:#d2e0e3;padding:30px 8%;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13px}
+@media(max-width:850px){.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}main{padding:40px 6%}}
+</style>
+</head>
+<body>
+<header>
+<a class="logo" href="index.html">HORIZONTE<span>.</span> TRAVEL</a>
+<nav><a href="index.html">Início</a><a href="destinos.html">Destinos</a><a href="pacotes.html">Pacotes</a><a href="reservas.html">Reservas</a></nav>
+</header>
+
+<section class="hero">
+<small>EXPLORE O MUNDO</small>
+<h1>Destinos para diferentes formas de viajar.</h1>
+<p>Escolha uma categoria e descubra possibilidades para a sua próxima experiência.</p>
+</section>
+
+<main>
+<div class="filters">
+<button class="active" data-filter="todos">Todos</button>
+<button data-filter="praia">Praias</button>
+<button data-filter="natureza">Natureza</button>
+<button data-filter="cidade">Cidades</button>
+<button data-filter="internacional">Internacional</button>
+</div>
+<div class="grid">
+<article class="card" data-category="praia"><img src="https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=800&q=80" alt="Praia tropical"><div class="content"><small>PRAIAS</small><h2>Ilhas e praias</h2><p>Descanso, paisagens costeiras e experiências junto ao mar.</p><a href="reservas.html?destino=Ilhas%20e%20praias">Consultar viagem</a></div></article>
+<article class="card" data-category="natureza"><img src="https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=800&q=80" alt="Paisagem de safari"><div class="content"><small>NATUREZA</small><h2>Safari africano</h2><p>Experiências de natureza e observação de vida selvagem.</p><a href="reservas.html?destino=Safari%20africano">Consultar viagem</a></div></article>
+<article class="card" data-category="cidade"><img src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=800&q=80" alt="Cidade à noite"><div class="content"><small>CIDADES</small><h2>Grandes cidades</h2><p>Descubra cultura, gastronomia, compras e vida urbana.</p><a href="reservas.html?destino=Grandes%20cidades">Consultar viagem</a></div></article>
+<article class="card" data-category="internacional"><img src="https://images.unsplash.com/photo-1511739001486-6bfe10ce785f?auto=format&fit=crop&w=800&q=80" alt="Torre Eiffel em Paris"><div class="content"><small>INTERNACIONAL</small><h2>Europa</h2><p>Explore destinos históricos e culturais em diferentes países.</p><a href="reservas.html?destino=Europa">Consultar viagem</a></div></article>
+<article class="card" data-category="praia"><img src="https://images.unsplash.com/photo-1510414842594-a61c69b5ae57?auto=format&fit=crop&w=800&q=80" alt="Mar e ilha"><div class="content"><small>PRAIAS</small><h2>Férias tropicais</h2><p>Uma proposta para quem procura tranquilidade e paisagens naturais.</p><a href="reservas.html?destino=Férias%20tropicais">Consultar viagem</a></div></article>
+<article class="card" data-category="natureza"><img src="https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=800&q=80" alt="Vida selvagem"><div class="content"><small>NATUREZA</small><h2>Turismo de aventura</h2><p>Atividades ao ar livre e contacto com ambientes naturais.</p><a href="reservas.html?destino=Turismo%20de%20aventura">Consultar viagem</a></div></article>
+</div>
+</main>
+
+<footer><span>HORIZONTE. TRAVEL</span><span>+258 87 879 2335</span><span>Moçambique</span></footer>
+<script>
+const buttons=document.querySelectorAll('[data-filter]');
+const cards=document.querySelectorAll('.card');
+buttons.forEach(button=>button.addEventListener('click',()=>{
+buttons.forEach(item=>item.classList.remove('active'));
+button.classList.add('active');
+const filter=button.dataset.filter;
+cards.forEach(card=>card.hidden=filter!=='todos'&&card.dataset.category!==filter);
+}));
+</script>
+</body>
+</html>

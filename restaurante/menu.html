@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Menu | Casa do Sabor</title>
+<style>
+:root{--green:#183c32;--orange:#c66b43;--cream:#f6f0e6}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:Arial,sans-serif;background:var(--cream);color:#252720;line-height:1.5}a{text-decoration:none;color:inherit}
+header{padding:20px 7%;display:flex;justify-content:space-between;align-items:center;background:white;position:sticky;top:0;z-index:10}.logo{font: bold 25px Georgia;color:var(--green)}.logo span{color:var(--orange)}nav{display:flex;gap:20px}nav a{font-size:13px;font-weight:bold}nav a.active{color:var(--orange)}.menu-btn{display:none}
+.hero{text-align:center;background:var(--green);color:white;padding:55px 20px}.hero small{color:#e9a77f;letter-spacing:3px}.hero h1{font:48px Georgia;margin:10px}.hero p{color:#d9e2dc}
+main{padding:40px 7%}.tools{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;align-items:center;margin-bottom:25px}.search{padding:13px;border:1px solid #d7cdbd;background:white;min-width:230px;font:inherit}.filters{display:flex;gap:8px;flex-wrap:wrap}.filters button{border:1px solid #d7cdbd;background:white;padding:10px 15px;cursor:pointer}.filters button.active{background:var(--green);color:white}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.product{background:white;box-shadow:0 4px 15px #0000000a}.product img{width:100%;height:190px;object-fit:cover}.body{padding:18px}.body h2{font:23px Georgia;color:var(--green)}.body p{color:#777;font-size:13px;margin:7px 0}.bottom{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:15px}.price{color:var(--orange);font-weight:bold}.add{background:var(--green);color:white;border:0;padding:10px 12px;cursor:pointer}
+.cart-open{background:var(--orange);color:white;border:0;padding:12px 16px;cursor:pointer;font-weight:bold}
+.overlay{position:fixed;inset:0;background:#0008;z-index:20;display:none}.overlay.show{display:block}.drawer{position:fixed;right:-420px;top:0;width:min(400px,92vw);height:100%;background:white;z-index:21;padding:25px;transition:right .3s;display:flex;flex-direction:column}.drawer.show{right:0}.drawer-head{display:flex;justify-content:space-between;align-items:center}.drawer h2{font:27px Georgia;color:var(--green)}.close{border:0;background:#eee;padding:8px 12px;cursor:pointer}.cart-items{overflow:auto;flex:1;margin:20px 0}.cart-line{padding:13px 0;border-bottom:1px solid #eee}.cart-line strong{display:block;color:var(--green)}.cart-line small{color:#777}.qty{display:flex;align-items:center;gap:9px;margin-top:8px}.qty button{border:1px solid #ddd;background:#f5f5f5;padding:4px 9px;cursor:pointer}.total{border-top:1px solid #ddd;padding-top:15px;font-size:20px;font-weight:bold;display:flex;justify-content:space-between}.checkout{display:block;background:var(--green);color:white;text-align:center;padding:14px;margin-top:15px}
+.empty{text-align:center;color:#777;padding:25px}
+footer{background:#142f28;color:white;padding:25px 7%;display:flex;justify-content:space-between;flex-wrap:wrap;gap:15px}
+@media(max-width:760px){header{flex-wrap:wrap}nav{display:none;order:3;width:100%;flex-direction:column;padding:15px 0}nav.open{display:flex}.menu-btn{display:block;background:var(--green);color:white;border:0;padding:8px}.grid{grid-template-columns:repeat(2,1fr)}main{padding:30px 5%}}
+@media(max-width:480px){.grid{grid-template-columns:1fr}.tools{align-items:stretch}.search{width:100%}}
+</style>
+</head>
+<body>
+<header>
+<a class="logo" href="index.html">CASA <span>DO SABOR</span></a>
+<button class="menu-btn" onclick="document.querySelector('nav').classList.toggle('open')">MENU</button>
+<nav><a href="index.html">Início</a><a class="active" href="menu.html">Menu</a><a href="sobre.html">Sobre nós</a><a href="encomendas.html">Encomendas</a><a href="contacto.html">Contacto</a></nav>
+<button class="cart-open" onclick="openCart()">Carrinho (<span id="count">0</span>)</button>
+</header>
+<div class="hero"><small>PREPARADO COM CUIDADO</small><h1>O nosso menu</h1><p>Escolha os seus favoritos e adicione ao carrinho.</p></div>
+<main>
+<div class="tools">
+<input class="search" id="search" placeholder="Pesquisar pratos...">
+<div class="filters">
+<button class="active" data-cat="Todos">Todos</button><button data-cat="Refeições">Refeições</button><button data-cat="Lanches">Lanches</button><button data-cat="Bebidas">Bebidas</button><button data-cat="Sobremesas">Sobremesas</button>
+</div>
+</div>
+<div class="grid" id="products">
+<article class="product" data-name="Frango grelhado" data-cat="Refeições" data-price="550"><img src="https://images.unsplash.com/photo-1532550907401-a500c9a57435?auto=format&fit=crop&w=700&q=85" alt="Frango grelhado"><div class="body"><h2>Frango grelhado</h2><p>Frango temperado com acompanhamento.</p><div class="bottom"><span class="price">550 MZN</span><button class="add">Adicionar</button></div></div></article>
+<article class="product" data-name="Arroz de marisco" data-cat="Refeições" data-price="700"><img src="https://images.unsplash.com/photo-1559737558-2f5a35f4523b?auto=format&fit=crop&w=700&q=85" alt="Prato de marisco"><div class="body"><h2>Arroz de marisco</h2><p>Arroz preparado com mariscos selecionados.</p><div class="bottom"><span class="price">700 MZN</span><button class="add">Adicionar</button></div></div></article>
+<article class="product" data-name="Hambúrguer da casa" data-cat="Lanches" data-price="500"><img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=700&q=85" alt="Hambúrguer"><div class="body"><h2>Hambúrguer da casa</h2><p>Hambúrguer artesanal com molho especial.</p><div class="bottom"><span class="price">500 MZN</span><button class="add">Adicionar</button></div></div></article>
+<article class="product" data-name="Pizza especial" data-cat="Lanches" data-price="650"><img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=700&q=85" alt="Pizza"><div class="body"><h2>Pizza especial</h2><p>Massa fina, queijo e ingredientes selecionados.</p><div class="bottom"><span class="price">650 MZN</span><button class="add">Adicionar</button></div></div></article>
+<article class="product" data-name="Sumo natural" data-cat="Bebidas" data-price="120"><img src="https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&w=700&q=85" alt="Sumo natural"><div class="body"><h2>Sumo natural</h2><p>Sumo fresco de fruta da época.</p><div class="bottom"><span class="price">120 MZN</span><button class="add">Adicionar</button></div></div></article>
+<article class="product" data-name="Água mineral" data-cat="Bebidas" data-price="60"><img src="https://images.unsplash.com/photo-1523362628745-0c100150b504?auto=format&fit=crop&w=700&q=85" alt="Água"><div class="body"><h2>Água mineral</h2><p>Garrafa de água mineral.</p><div class="bottom"><span class="price">60 MZN</span><button class="add">Adicionar</button></div></div></article>
+<article class="product" data-name="Bolo de chocolate" data-cat="Sobremesas" data-price="180"><img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=700&q=85" alt="Bolo de chocolate"><div class="body"><h2>Bolo de chocolate</h2><p>Fatia de bolo com cobertura de chocolate.</p><div class="bottom"><span class="price">180 MZN</span><button class="add">Adicionar</button></div></div></article>
+<article class="product" data-name="Salada fresca" data-cat="Refeições" data-price="350"><img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=700&q=85" alt="Salada"><div class="body"><h2>Salada fresca</h2><p>Legumes frescos e molho da casa.</p><div class="bottom"><span class="price">350 MZN</span><button class="add">Adicionar</button></div></div></article>
+<article class="product" data-name="Gelado" data-cat="Sobremesas" data-price="150"><img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=700&q=85" alt="Gelado"><div class="body"><h2>Gelado</h2><p>Sobremesa gelada, sabores conforme disponibilidade.</p><div class="bottom"><span class="price">150 MZN</span><button class="add">Adicionar</button></div></div></article>
+</div>
+</main>
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+<aside class="drawer" id="drawer">
+<div class="drawer-head"><h2>O seu carrinho</h2><button class="close" onclick="closeCart()">Fechar</button></div>
+<div class="cart-items" id="cartItems"></div>
+<div class="total"><span>Total</span><span id="total">0 MZN</span></div>
+<a class="checkout" href="encomendas.html">Continuar para encomenda</a>
+</aside>
+<footer><span>© 2026 Casa do Sabor.</span><span>WhatsApp: +258 87 879 2335</span></footer>
+<script>
+const KEY='casaSaborCart';
+const read=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch{return []}};
+const save=cart=>localStorage.setItem(KEY,JSON.stringify(cart));
+let category='Todos';
+function money(n){return n.toLocaleString('en-US')+' MZN'}
+function updateCount(){document.getElementById('count').textContent=read().reduce((s,p)=>s+p.qty,0)}
+function renderCart(){
+ const cart=read(),box=document.getElementById('cartItems');
+ box.innerHTML=cart.length?'':'<div class="empty">O carrinho está vazio.</div>';
+ cart.forEach(p=>{
+ const row=document.createElement('div');row.className='cart-line';
+ row.innerHTML=`<strong></strong><small></small><div class="qty"><button data-action="minus">−</button><span>${p.qty}</span><button data-action="plus">+</button><button data-action="remove">Remover</button></div>`;
+ row.querySelector('strong').textContent=p.name;
+ row.querySelector('small').textContent=money(p.price)+' cada';
+ row.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{
+ let c=read(),i=c.findIndex(x=>x.name===p.name);
+ if(b.dataset.action==='plus')c[i].qty++;
+ if(b.dataset.action==='minus')c[i].qty--;
+ if(b.dataset.action==='remove'||c[i].qty<=0)c.splice(i,1);
+ save(c);renderCart();updateCount();
+ }));
+ box.appendChild(row);
+ });
+ document.getElementById('total').textContent=money(cart.reduce((s,p)=>s+p.price*p.qty,0));
+}
+function openCart(){document.getElementById('drawer').classList.add('show');document.getElementById('overlay').classList.add('show');renderCart()}
+function closeCart(){document.getElementById('drawer').classList.remove('show');document.getElementById('overlay').classList.remove('show')}
+document.querySelectorAll('.add').forEach(b=>b.addEventListener('click',()=>{
+ const el=b.closest('.product'),name=el.dataset.name,price=Number(el.dataset.price);
+ let cart=read(),item=cart.find(p=>p.name===name);
+ if(item)item.qty++;else cart.push({name,price,qty:1});
+ save(cart);updateCount();openCart();
+}));
+function filter(){
+ const q=document.getElementById('search').value.toLowerCase();
+ document.querySelectorAll('.product').forEach(p=>{
+ p.style.display=(category==='Todos'||p.dataset.cat===category)&&p.dataset.name.toLowerCase().includes(q)?'':'none';
+ });
+}
+document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('.filters button').forEach(x=>x.classList.remove('active'));
+ b.classList.add('active');category=b.dataset.cat;filter();
+}));
+document.getElementById('search').addEventListener('input',filter);
+updateCount();
+</script>
+</body>
+</html>

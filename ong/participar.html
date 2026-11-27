@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Participar | Impacto Vivo</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#edf4f2;color:#203438;line-height:1.6}
+header{background:#123b45;color:white;padding:18px 7%;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.logo{color:white;text-decoration:none;font-weight:900;font-size:22px}
+.logo span{color:#e47759}
+nav{display:flex;gap:17px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-size:13px}
+main{max-width:1050px;margin:50px auto;padding:0 20px}
+.tag{font-size:12px;letter-spacing:3px;color:#e47759;font-weight:bold}
+h1{font:48px Georgia;margin:10px 0}
+.intro{color:#687b7b;max-width:700px}
+.columns{display:grid;grid-template-columns:1fr 1fr;gap:25px;margin-top:35px}
+.panel{background:white;padding:28px;box-shadow:0 5px 20px #123b450d}
+.panel h2{font:29px Georgia;margin-bottom:10px}
+.panel p{font-size:14px;color:#687b7b;margin-bottom:20px}
+label{display:block;font-size:13px;margin:12px 0 5px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #d6e0dc;background:white;font:inherit}
+textarea{min-height:100px;resize:vertical}
+button{background:#e47759;color:white;border:0;padding:14px 18px;margin-top:17px;cursor:pointer;font-weight:bold}
+button:hover{background:#c95c40}
+.full{grid-column:1/-1}
+.info{margin-top:25px;background:#123b45;color:white;padding:25px}
+.info p{color:#dce9e6}
+footer{background:#123b45;color:white;padding:25px 7%;margin-top:50px;font-size:13px}
+@media(max-width:700px){.columns{grid-template-columns:1fr}h1{font-size:38px}.full{grid-column:auto}}
+</style>
+</head>
+<body>
+<header>
+<a class="logo" href="index.html">IMPACTO <span>VIVO</span></a>
+<nav><a href="index.html">Início</a><a href="projetos.html">Projetos</a><a href="participar.html">Participar</a><a href="contacto.html">Contacto</a></nav>
+</header>
+<main>
+<div class="tag">ENVOLVA-SE</div>
+<h1>O impacto cresce quando participamos.</h1>
+<p class="intro">Existem várias formas de contribuir: oferecer tempo, partilhar competências, apoiar iniciativas ou estabelecer parcerias. Escolha como gostaria de participar.</p>
+
+<div class="columns">
+<section class="panel">
+<h2>Quero ser voluntário</h2>
+<p>Preencha os seus dados e indique as áreas em que gostaria de colaborar. A organização entrará em contacto para explicar as oportunidades disponíveis.</p>
+<form id="volunteerForm">
+<label>Nome completo</label><input id="vname" required>
+<label>Telefone</label><input id="vphone" type="tel" required>
+<label>Localidade</label><input id="vlocation" required>
+<label>Área de interesse</label>
+<select id="varea" required>
+<option value="">Selecione</option>
+<option>Educação</option><option>Saúde comunitária</option><option>Inclusão social</option><option>Ambiente</option><option>Comunicação</option><option>Outra</option>
+</select>
+<label>Disponibilidade</label>
+<select id="vtime"><option>Fins de semana</option><option>Dias úteis</option><option>Tempo parcial</option><option>A combinar</option></select>
+<label>Competências ou mensagem</label><textarea id="vmessage"></textarea>
+<button type="submit">Enviar candidatura</button>
+</form>
+</section>
+
+<section class="panel">
+<h2>Quero estabelecer parceria</h2>
+<p>Empresas, instituições, associações e pessoas interessadas podem apresentar propostas de colaboração.</p>
+<form id="partnerForm">
+<label>Nome da instituição ou pessoa</label><input id="pname" required>
+<label>Nome do responsável</label><input id="presponsible" required>
+<label>Telefone</label><input id="pphone" type="tel" required>
+<label>Tipo de parceria</label>
+<select id="ptype" required>
+<option value="">Selecione</option>
+<option>Apoio financeiro</option><option>Material e equipamentos</option><option>Formação</option><option>Parceria institucional</option><option>Divulgação</option><option>Outra</option>
+</select>
+<label>Descrição da proposta</label><textarea id="pmessage" required></textarea>
+<button type="submit">Enviar proposta</button>
+</form>
+</section>
+</div>
+
+<div class="info">
+<h2>Uma nota importante</h2>
+<p>O envio de um formulário representa apenas uma manifestação de interesse. A participação, aceitação de voluntários e formalização de parcerias dependem de avaliação e confirmação pela organização.</p>
+</div>
+</main>
+<footer>IMPACTO VIVO — Participação comunitária | +258 87 879 2335</footer>
+<script>
+function sendWhatsApp(message){
+window.open("https://wa.me/258878792335?text="+encodeURIComponent(message),"_blank");
+}
+document.getElementById("volunteerForm").addEventListener("submit",function(e){
+e.preventDefault();
+const v=id=>document.getElementById(id).value.trim();
+sendWhatsApp(`INTERESSE EM VOLUNTARIADO
+
+Nome: ${v("vname")}
+Telefone: ${v("vphone")}
+Localidade: ${v("vlocation")}
+Área: ${v("varea")}
+Disponibilidade: ${v("vtime")}
+Competências ou mensagem: ${v("vmessage")}`);
+});
+document.getElementById("partnerForm").addEventListener("submit",function(e){
+e.preventDefault();
+const v=id=>document.getElementById(id).value.trim();
+sendWhatsApp(`PROPOSTA DE PARCERIA
+
+Instituição ou pessoa: ${v("pname")}
+Responsável: ${v("presponsible")}
+Telefone: ${v("pphone")}
+Tipo de parceria: ${v("ptype")}
+Proposta: ${v("pmessage")}`);
+});
+const params=new URLSearchParams(location.search);
+const interest=params.get("interesse");
+if(interest)document.getElementById("varea").value=interest;
+</script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solicitar Orçamento | MEKANIX</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#1b2025;color:#f1f3f4;font-family:Arial,sans-serif}a{text-decoration:none;color:inherit}.wrap{width:min(1120px,92%);margin:auto}header{background:#111519;border-bottom:1px solid #353d44}.nav{min-height:76px;display:flex;justify-content:space-between;align-items:center;gap:20px}.brand{font-size:23px;font-weight:900;letter-spacing:2px}.brand span{color:#c33d43}nav{display:flex;gap:18px;flex-wrap:wrap}nav a{font-size:13px;color:#c1c8ce}.hero{padding:70px 0 45px}.tag{color:#e46b70;font-size:12px;letter-spacing:3px;font-weight:bold}.hero h1{font-size:clamp(40px,6vw,64px);margin:15px 0}.hero p{max-width:680px;line-height:1.8;color:#aeb8c0}.layout{display:grid;grid-template-columns:1.35fr .65fr;gap:25px;padding:20px 0 80px}.form-card{background:#f0f2f3;color:#20262b;padding:35px}.form-card h2{margin-top:0;font-size:27px}.form-card>p{color:#66717a;line-height:1.6;font-size:14px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:17px}.field{display:flex;flex-direction:column;gap:8px}.field.full{grid-column:1/-1}label{font-size:12px;font-weight:bold;color:#333c43}input,select,textarea{width:100%;padding:14px;border:1px solid #c6cdd2;background:white;color:#20262b;font:inherit;border-radius:0}textarea{min-height:130px;resize:vertical}.submit{background:#bd343a;color:white;border:0;padding:16px 22px;font-weight:bold;cursor:pointer;margin-top:20px;width:100%}.side{background:#282f35;padding:30px;height:max-content}.side h3{font-size:22px}.side p,.side li{font-size:14px;color:#b7c0c7;line-height:1.8}.side ul{padding-left:19px}.contact{margin-top:25px;border-top:1px solid #465059;padding-top:20px}.contact strong{display:block;color:#fff;margin-bottom:8px}.message{margin-top:15px;padding:14px;background:#dceee3;color:#205a38;font-size:14px;display:none;line-height:1.5}.message.show{display:block}footer{background:#111519;padding:25px 0;color:#9da7af;font-size:13px}
+@media(max-width:760px){.nav{padding:18px 0;align-items:flex-start;flex-direction:column}.layout{grid-template-columns:1fr}.fields{grid-template-columns:1fr}.field.full{grid-column:auto}.form-card{padding:23px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="index.html">MEKA<span>NIX</span></a><nav><a href="index.html">Início</a><a href="servicos.html">Serviços</a><a href="equipamentos.html">Equipamentos</a><a href="projetos.html">Projetos</a><a href="orcamento.html">Orçamento</a></nav></div></header>
+<section class="hero"><div class="wrap"><div class="tag">FALE COM A EQUIPA</div><h1>Vamos falar do seu projecto.</h1><p>Descreva a sua necessidade. Com estas informações será possível iniciar uma conversa e compreender melhor o trabalho pretendido.</p></div></section>
+<main class="wrap layout">
+<section class="form-card"><h2>Pedido de orçamento</h2><p>Preencha os campos abaixo. Ao submeter, será aberta uma conversa no WhatsApp com os dados do pedido para confirmar o envio.</p>
+<form id="quoteForm">
+<div class="fields">
+<div class="field"><label for="name">Nome completo *</label><input id="name" name="name" required placeholder="O seu nome"></div>
+<div class="field"><label for="phone">Telefone *</label><input id="phone" name="phone" required type="tel" placeholder="+258 ..."></div>
+<div class="field"><label for="company">Empresa</label><input id="company" name="company" placeholder="Nome da empresa (opcional)"></div>
+<div class="field"><label for="service">Tipo de serviço *</label><select id="service" name="service" required><option value="">Seleccione</option><option>Manutenção industrial</option><option>Montagem mecânica</option><option>Sistemas de bombagem</option><option>Tubagens técnicas</option><option>Ventilação e climatização</option><option>Estruturas metálicas</option><option>Desenho e projecto mecânico</option><option>Inspecção de equipamentos</option><option>Outro</option></select></div>
+<div class="field"><label for="location">Localização do projecto *</label><input id="location" name="location" required placeholder="Cidade / Província"></div>
+<div class="field"><label for="budget">Orçamento estimado</label><select id="budget" name="budget"><option value="Por definir">Por definir</option><option>Até 10.000 MZN</option><option>10.000 a 50.000 MZN</option><option>50.000 a 150.000 MZN</option><option>Acima de 150.000 MZN</option></select></div>
+<div class="field full"><label for="details">Descrição do projecto *</label><textarea id="details" name="details" required placeholder="Explique o problema, o equipamento ou o serviço pretendido..."></textarea></div>
+</div>
+<button class="submit" type="submit">CONTINUAR PELO WHATSAPP</button>
+<div class="message" id="formMessage" role="status">O WhatsApp foi aberto com a mensagem preparada. Reveja os dados e confirme o envio na aplicação.</div>
+</form>
+</section>
+<aside class="side"><div class="tag">CONTACTO DIRECTO</div><h3>Vamos encontrar a solução adequada.</h3><p>Para acelerar a avaliação inicial, tenha disponíveis, se possível:</p><ul><li>Descrição do problema ou necessidade.</li><li>Localização da instalação.</li><li>Tipo e características do equipamento.</li><li>Fotografias ou documentação técnica, caso existam.</li></ul><div class="contact"><strong>WhatsApp</strong><p>+258 87 879 2335</p><strong>Área de atendimento</strong><p>Moçambique — confirmar disponibilidade conforme a localização e o tipo de serviço.</p></div></aside>
+</main>
+<footer><div class="wrap">MEKANIX — Engenharia Mecânica · Moçambique · +258 87 879 2335</div></footer>
+<script>
+document.getElementById('quoteForm').addEventListener('submit',function(event){
+ event.preventDefault();
+ if(!this.reportValidity())return;
+ const data=new FormData(this);
+ const message=[
+ 'PEDIDO DE ORÇAMENTO — MEKANIX',
+ 'Nome: '+data.get('name'),
+ 'Telefone: '+data.get('phone'),
+ 'Empresa: '+(data.get('company')||'Não indicado'),
+ 'Serviço: '+data.get('service'),
+ 'Localização: '+data.get('location'),
+ 'Orçamento estimado: '+data.get('budget'),
+ 'Descrição: '+data.get('details')
+ ].join('\n');
+ document.getElementById('formMessage').classList.add('show');
+ window.open('https://wa.me/258878792335?text='+encodeURIComponent(message),'_blank');
+});
+</script>
+</body>
+</html>

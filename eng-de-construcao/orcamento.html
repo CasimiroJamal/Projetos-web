@@ -1,0 +1,58 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orçamento | FORMA Construção</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e9e3d9;color:#292a27;font-family:Arial,sans-serif}a{text-decoration:none;color:inherit}.wrap{width:min(1120px,92%);margin:auto}header{background:#242622;color:white}.nav{display:flex;justify-content:space-between;align-items:center;min-height:78px;gap:20px}.brand{font-size:25px;font-weight:900;letter-spacing:3px}.brand span{color:#c16b4f}nav{display:flex;gap:19px;flex-wrap:wrap}nav a{font-size:13px;color:#d0cec8}.hero{padding:65px 0 45px;background:#d5ccbe}.tag{font-size:12px;color:#a64e39;font-weight:bold;letter-spacing:3px}.hero h1{font-size:clamp(40px,6vw,64px);margin:15px 0}.hero p{color:#66645d;line-height:1.8;max-width:700px}.layout{display:grid;grid-template-columns:1.35fr .65fr;gap:25px;padding:45px 0 80px}.form-card{background:#faf9f6;padding:35px}.form-card h2{font-size:27px;margin-top:0}.form-card>p{font-size:14px;color:#737168;line-height:1.7}.fields{display:grid;grid-template-columns:1fr 1fr;gap:17px}.field{display:flex;flex-direction:column;gap:8px}.full{grid-column:1/-1}label{font-size:12px;font-weight:bold}input,select,textarea{padding:14px;border:1px solid #ccc7bd;background:white;color:#292a27;font:inherit;width:100%;border-radius:0}textarea{min-height:125px;resize:vertical}.submit{width:100%;padding:16px;background:#a64e39;color:white;border:0;font-weight:bold;cursor:pointer;margin-top:20px}.side{background:#292a27;color:white;padding:30px;height:max-content}.side h3{font-size:24px}.side p,.side li{color:#c5c2ba;font-size:14px;line-height:1.8}.side ul{padding-left:20px}.side hr{border:0;border-top:1px solid #55564f;margin:25px 0}.notice{display:none;margin-top:18px;padding:15px;background:#e0eee2;color:#245b36;font-size:14px;line-height:1.6}.notice.show{display:block}footer{background:#20221f;color:#aaa79f;padding:25px 0;font-size:13px}
+@media(max-width:760px){.nav{padding:18px 0;align-items:flex-start;flex-direction:column}.layout{grid-template-columns:1fr}.fields{grid-template-columns:1fr}.full{grid-column:auto}.form-card{padding:23px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="index.html">FOR<span>MA.</span></a><nav><a href="index.html">Início</a><a href="servicos.html">Serviços</a><a href="projetos.html">Projectos</a><a href="processo.html">Processo</a><a href="orcamento.html">Orçamento</a></nav></div></header>
+<section class="hero"><div class="wrap"><div class="tag">PEDIDO DE ORÇAMENTO</div><h1>Conte-nos o que pretende construir.</h1><p>Partilhe os dados essenciais da sua obra. A informação será preparada numa mensagem para continuar a conversa pelo WhatsApp.</p></div></section>
+<main class="wrap layout">
+<section class="form-card"><h2>Informações da obra</h2><p>Preencha os campos obrigatórios para preparar o seu pedido.</p>
+<form id="budgetForm">
+<div class="fields">
+<div class="field"><label for="name">Nome completo *</label><input id="name" name="name" required placeholder="O seu nome"></div>
+<div class="field"><label for="phone">Telefone *</label><input id="phone" name="phone" type="tel" required placeholder="+258 ..."></div>
+<div class="field"><label for="email">E-mail</label><input id="email" name="email" type="email" placeholder="exemplo@email.com"></div>
+<div class="field"><label for="location">Localização da obra *</label><input id="location" name="location" required placeholder="Cidade, bairro ou distrito"></div>
+<div class="field"><label for="type">Tipo de projecto *</label><select id="type" name="type" required><option value="">Seleccione</option><option>Construção de moradia</option><option>Edifício comercial</option><option>Remodelação</option><option>Reabilitação</option><option>Muros e obras exteriores</option><option>Estruturas e fundações</option><option>Outro</option></select></div>
+<div class="field"><label for="size">Dimensão aproximada</label><input id="size" name="size" placeholder="Ex.: 120 m² ou terreno 20 x 30 m"></div>
+<div class="field"><label for="budget">Orçamento disponível</label><select id="budget" name="budget"><option>Por definir</option><option>Até 100.000 MZN</option><option>100.000 a 500.000 MZN</option><option>500.000 a 1.000.000 MZN</option><option>Mais de 1.000.000 MZN</option></select></div>
+<div class="field"><label for="time">Prazo pretendido</label><select id="time" name="time"><option>Por definir</option><option>Urgente</option><option>Dentro de 1 a 3 meses</option><option>Dentro de 3 a 6 meses</option><option>Mais de 6 meses</option></select></div>
+<div class="field full"><label for="details">Descrição da obra *</label><textarea id="details" name="details" required placeholder="Descreva o que pretende construir ou renovar, os materiais desejados e outras informações importantes."></textarea></div>
+</div>
+<button class="submit" type="submit">CONTINUAR PELO WHATSAPP</button>
+<div class="notice" id="notice" role="status">A conversa foi aberta no WhatsApp com os dados preparados. Reveja a mensagem e confirme o envio na aplicação.</div>
+</form>
+</section>
+<aside class="side"><div class="tag">CONTACTO DIRECTO</div><h3>Vamos conversar sobre a sua obra.</h3><p>Para uma avaliação inicial, poderá ser útil reunir:</p><ul><li>Fotografias do terreno ou edifício.</li><li>Medidas aproximadas.</li><li>Desenhos ou plantas existentes.</li><li>Localização e acessos.</li><li>Prazo e orçamento de referência.</li></ul><hr><p><strong>WhatsApp</strong><br>+258 87 879 2335</p><p><strong>Área de atendimento</strong><br>Moçambique — disponibilidade a confirmar conforme o projecto.</p></aside>
+</main>
+<footer><div class="wrap">FORMA. — Construção Civil · Moçambique · +258 87 879 2335</div></footer>
+<script>
+document.getElementById('budgetForm').addEventListener('submit',function(event){
+ event.preventDefault();
+ if(!this.reportValidity())return;
+ const d=new FormData(this);
+ const message=[
+ 'PEDIDO DE ORÇAMENTO — FORMA CONSTRUÇÃO',
+ 'Nome: '+d.get('name'),
+ 'Telefone: '+d.get('phone'),
+ 'E-mail: '+(d.get('email')||'Não indicado'),
+ 'Localização: '+d.get('location'),
+ 'Tipo de projecto: '+d.get('type'),
+ 'Dimensão: '+(d.get('size')||'Não indicada'),
+ 'Orçamento: '+d.get('budget'),
+ 'Prazo: '+d.get('time'),
+ 'Descrição: '+d.get('details')
+ ].join('\n');
+ document.getElementById('notice').classList.add('show');
+ window.open('https://wa.me/258878792335?text='+encodeURIComponent(message),'_blank');
+});
+</script>
+</body>
+</html>

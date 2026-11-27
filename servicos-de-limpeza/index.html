@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PureClean | Serviços de Limpeza</title>
+<style>
+:root{--green:#174c3c;--lime:#a6cc72;--blue:#e8f3f5;--ink:#263a35;--muted:#72817b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;color:var(--ink);line-height:1.6}
+a{text-decoration:none;color:inherit}
+header{background:white;padding:19px 6%;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;box-shadow:0 2px 15px #173e3010}
+.logo{font-size:25px;font-weight:900;color:var(--green);letter-spacing:-1px}
+.logo span{color:#87b64e}
+nav{display:flex;gap:21px;flex-wrap:wrap}
+nav a{font-size:13px;font-weight:bold;color:#53645e}
+nav a:hover{color:#78a940}
+.hero{background:linear-gradient(100deg,#123d31ed,#174c3c99),url('https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=1800&q=85') center/cover;min-height:570px;display:flex;align-items:center;color:white}
+.hero-inner{max-width:1150px;margin:auto;width:100%;padding:85px 25px}
+.hero small{color:#c4e99c;letter-spacing:3px;font-weight:bold;font-size:11px}
+h1{font-size:clamp(40px,6vw,68px);line-height:1.1;max-width:700px;margin:18px 0}
+.hero p{max-width:550px;color:#e2eee8;font-size:16px}
+.btn{display:inline-block;background:var(--lime);color:#173c2d;padding:14px 22px;margin-top:25px;border-radius:5px;font-weight:bold;font-size:13px}
+.section{max-width:1150px;margin:auto;padding:75px 25px}
+.tag{color:#78a940;font-size:11px;font-weight:800;letter-spacing:2px}
+h2{color:var(--green);font-size:clamp(28px,4vw,40px);margin:10px 0}
+.intro{color:var(--muted);max-width:680px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:32px}
+.card{padding:28px;background:#f4f8f4;border-radius:10px;border:1px solid #e8eee8}
+.card h3{color:var(--green);margin:12px 0}
+.card p{font-size:14px;color:var(--muted)}
+.card a{display:inline-block;color:#65933d;font-size:13px;font-weight:bold;margin-top:18px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.photo{width:100%;height:380px;object-fit:cover;border-radius:12px}
+.band{background:var(--blue)}
+.band .section{display:flex;justify-content:space-between;align-items:center;gap:25px}
+footer{background:#123b30;color:#e5eee8;padding:35px 6%;font-size:13px}
+.foot{max-width:1150px;margin:auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer p{color:#c0d0c7}
+@media(max-width:750px){.grid{grid-template-columns:1fr 1fr}.split{grid-template-columns:1fr}.band .section{display:block}}
+@media(max-width:500px){.grid{grid-template-columns:1fr}.hero{min-height:490px}}
+</style>
+</head>
+<body>
+<header>
+<a href="index.html" class="logo">PURE<span>CLEAN</span></a>
+<nav>
+<a href="index.html">Início</a>
+<a href="servicos.html">Serviços</a>
+<a href="sobre.html">Sobre nós</a>
+<a href="contacto.html">Contacto</a>
+</nav>
+</header>
+
+<section class="hero">
+<div class="hero-inner">
+<small>AMBIENTES LIMPOS. MAIS CONFORTO.</small>
+<h1>Um espaço limpo transforma o seu dia.</h1>
+<p>Serviços de limpeza para residências, empresas e espaços comerciais. Organização, cuidado e atenção em cada detalhe.</p>
+<a class="btn" href="contacto.html">Solicitar orçamento</a>
+</div>
+</section>
+
+<section class="section">
+<span class="tag">OS NOSSOS SERVIÇOS</span>
+<h2>Limpeza adequada a cada espaço.</h2>
+<p class="intro">Soluções de limpeza pensadas para diferentes ambientes e necessidades.</p>
+<div class="grid">
+<article class="card"><h3>Limpeza residencial</h3><p>Cuidados de limpeza para casas, apartamentos e moradias.</p><a href="servicos.html">Ver detalhes</a></article>
+<article class="card"><h3>Limpeza comercial</h3><p>Organização e limpeza de lojas, escritórios e estabelecimentos.</p><a href="servicos.html">Ver detalhes</a></article>
+<article class="card"><h3>Pós-obras</h3><p>Limpeza de espaços após obras, reformas e remodelações.</p><a href="servicos.html">Ver detalhes</a></article>
+</div>
+</section>
+
+<section class="band">
+<div class="section split">
+<div>
+<span class="tag">CUIDADO E ORGANIZAÇÃO</span>
+<h2>O detalhe também importa.</h2>
+<p class="intro">Cada espaço possui necessidades diferentes. O serviço pode ser adaptado à dimensão, frequência e condições do local.</p>
+<a class="btn" href="sobre.html">Conhecer a empresa</a>
+</div>
+<img class="photo" src="https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?auto=format&fit=crop&w=1000&q=85" alt="Profissional a organizar um espaço">
+</div>
+</section>
+
+<section class="section">
+<span class="tag">PEÇA UMA PROPOSTA</span>
+<h2>Vamos cuidar do seu espaço?</h2>
+<p class="intro">Informe o tipo de limpeza e a localização. A nossa equipa poderá analisar o pedido e preparar uma proposta.</p>
+<a class="btn" href="contacto.html">Pedir orçamento agora</a>
+</section>
+
+<footer>
+<div class="foot">
+<div><strong>PURECLEAN</strong><p>Serviços profissionais de limpeza.</p></div>
+<div><strong>Contacto</strong><p>WhatsApp: +258 87 879 2335</p></div>
+<div><p>© 2026 PureClean. Modelo demonstrativo.</p></div>
+</div>
+</footer>
+</body>
+</html>

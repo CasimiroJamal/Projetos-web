@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AutoTech Garage | Oficina Automóvel</title>
+<style>
+:root{--dark:#202124;--red:#a52b32;--copper:#c18a61;--light:#f4f1ec;--white:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:var(--light);color:var(--dark);line-height:1.6}
+a{text-decoration:none;color:inherit}
+header{background:var(--dark);color:white;padding:18px 7%;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.logo{font-size:23px;font-weight:900;letter-spacing:1px}
+.logo span{color:var(--copper)}
+nav{display:flex;gap:20px;flex-wrap:wrap;font-size:13px}
+nav a:hover{color:var(--copper)}
+.hero{min-height:570px;background:linear-gradient(90deg,rgba(20,20,20,.95),rgba(20,20,20,.48)),url('https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1800&q=85') center/cover;color:white;display:flex;align-items:center;padding:70px 9%}
+.hero-content{max-width:650px}
+.eyebrow{color:var(--copper);font-size:12px;font-weight:bold;letter-spacing:3px;text-transform:uppercase}
+h1{font-size:clamp(42px,7vw,76px);line-height:1.05;margin:20px 0}
+.hero p{color:#ddd;font-size:17px;max-width:520px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-block;padding:14px 23px;background:var(--red);color:white;font-weight:bold;border-radius:3px}
+.btn.alt{background:transparent;border:1px solid #aaa}
+.section{padding:75px 8%}
+.section-head{max-width:650px;margin-bottom:35px}
+.section-head h2{font-size:36px;margin:10px 0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:white;padding:28px;border-bottom:3px solid var(--copper)}
+.card h3{margin-bottom:10px}
+.card p{color:#666;font-size:14px}
+.number{font-size:35px;color:var(--red);font-weight:900;margin-bottom:10px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:45px;align-items:center}
+.photo{width:100%;height:360px;object-fit:cover}
+.dark-section{background:var(--dark);color:white}
+.dark-section p{color:#ccc}
+footer{background:#171819;color:#bbb;padding:30px 8%;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13px}
+@media(max-width:800px){.grid,.split{grid-template-columns:1fr}.hero{min-height:500px}nav{gap:12px}.section{padding:55px 6%}}
+</style>
+</head>
+<body>
+<header>
+<a class="logo" href="index.html">AUTO<span>TECH</span></a>
+<nav>
+<a href="index.html">Início</a>
+<a href="servicos.html">Serviços</a>
+<a href="oficina.html">A oficina</a>
+<a href="marcacao.html">Marcação</a>
+<a href="contacto.html">Contacto</a>
+</nav>
+</header>
+
+<main>
+<section class="hero">
+<div class="hero-content">
+<div class="eyebrow">Manutenção e reparação automóvel</div>
+<h1>O seu carro merece cuidados profissionais.</h1>
+<p>Diagnóstico, manutenção e reparação automóvel com atenção ao detalhe e compromisso com a qualidade.</p>
+<div class="actions">
+<a class="btn" href="marcacao.html">Marcar atendimento</a>
+<a class="btn alt" href="servicos.html">Conhecer serviços</a>
+</div>
+</div>
+</section>
+
+<section class="section">
+<div class="section-head">
+<div class="eyebrow">O que fazemos</div>
+<h2>Soluções para manter o seu veículo em boas condições.</h2>
+<p>Serviços apresentados como exemplo. A disponibilidade e os preços devem ser confirmados pela oficina.</p>
+</div>
+<div class="grid">
+<article class="card"><div class="number">01</div><h3>Diagnóstico automóvel</h3><p>Verificação de sistemas e identificação de possíveis avarias.</p></article>
+<article class="card"><div class="number">02</div><h3>Manutenção preventiva</h3><p>Inspeção periódica, filtros, óleo e cuidados essenciais.</p></article>
+<article class="card"><div class="number">03</div><h3>Reparação mecânica</h3><p>Avaliação e reparação de componentes mecânicos.</p></article>
+</div>
+</section>
+
+<section class="section dark-section">
+<div class="split">
+<div>
+<div class="eyebrow">Método de trabalho</div>
+<h2 style="font-size:38px;margin:12px 0">Antes de reparar, avaliamos.</h2>
+<p>O atendimento começa com a recolha de informações sobre o veículo. Depois, a equipa avalia o problema e apresenta uma proposta de intervenção ao cliente.</p>
+<div class="actions"><a class="btn" href="oficina.html">Conhecer a oficina</a></div>
+</div>
+<img class="photo" src="https://images.unsplash.com/photo-1632823471565-1ecdf5c6a7c4?auto=format&fit=crop&w=1000&q=80" alt="Mecânico a trabalhar num veículo">
+</div>
+</section>
+
+<section class="section">
+<div class="section-head"><div class="eyebrow">Atendimento</div><h2>O próximo passo começa aqui.</h2><p>Explique o problema do seu veículo e solicite uma avaliação.</p></div>
+<a class="btn" href="marcacao.html">Solicitar marcação</a>
+</section>
+</main>
+
+<footer><span>AUTOTECH GARAGE — Modelo demonstrativo</span><span>WhatsApp: +258 87 879 2335</span></footer>
+</body>
+</html>

@@ -1,0 +1,80 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Galeria | Éclat Eventos</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#fffaf5;color:#403438}
+a{text-decoration:none;color:inherit}
+header{background:#562b3b;color:white;padding:20px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
+.logo{font: bold 23px Georgia,serif;letter-spacing:2px}nav{display:flex;gap:20px;flex-wrap:wrap}nav a{font-size:13px}
+main{max-width:1200px;margin:auto;padding:60px 22px}
+.tag{font-size:11px;letter-spacing:3px;font-weight:bold;color:#bd9660}
+h1{font:45px Georgia,serif;color:#562b3b;margin:12px 0}
+.lead{color:#817579;line-height:1.8;max-width:700px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin:28px 0}
+.filters button{border:1px solid #d9c9bd;background:white;color:#562b3b;padding:11px 17px;cursor:pointer;border-radius:3px}
+.filters button.active,.filters button:hover{background:#562b3b;color:white}
+.gallery{columns:3 250px;column-gap:15px}
+.item{break-inside:avoid;margin-bottom:15px;position:relative;cursor:pointer;overflow:hidden;background:#eee}
+.item img{width:100%;display:block;transition:transform .4s}
+.item:hover img{transform:scale(1.04)}
+.item p{background:#562b3b;color:white;padding:12px;font-size:13px}
+.item[hidden]{display:none}
+.lightbox{position:fixed;inset:0;background:#160d12ed;display:none;align-items:center;justify-content:center;padding:20px;z-index:20}
+.lightbox.open{display:flex}
+.lightbox img{max-width:90vw;max-height:82vh;object-fit:contain}
+.close{position:absolute;top:20px;right:25px;background:white;color:#562b3b;border:0;padding:12px 17px;cursor:pointer}
+footer{background:#281720;color:white;text-align:center;padding:28px;margin-top:60px}
+@media(max-width:550px){h1{font-size:35px}}
+</style>
+</head>
+<body>
+<header><a class="logo" href="index.html">ÉCLAT EVENTOS</a><nav><a href="index.html">Início</a><a href="servicos.html">Serviços</a><a href="galeria.html">Galeria</a><a href="orcamento.html">Orçamento</a></nav></header>
+<main>
+<span class="tag">PORTFÓLIO VISUAL</span>
+<h1>Inspiração para o seu evento.</h1>
+<p class="lead">Explore referências visuais organizadas por tipo de celebração. As imagens são ilustrativas e devem ser substituídas por fotografias próprias ou devidamente autorizadas.</p>
+<div class="filters">
+<button class="active" data-filter="todos">Todos</button>
+<button data-filter="casamento">Casamentos</button>
+<button data-filter="aniversario">Aniversários</button>
+<button data-filter="corporativo">Corporativos</button>
+<button data-filter="mesa">Mesas e decoração</button>
+</div>
+<div class="gallery">
+<div class="item" data-category="casamento"><img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=900&q=85" alt="Mesa de casamento"><p>Referência de casamento</p></div>
+<div class="item" data-category="aniversario"><img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=900&q=85" alt="Decoração de aniversário"><p>Festa de aniversário</p></div>
+<div class="item" data-category="corporativo"><img src="https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=900&q=85" alt="Evento corporativo"><p>Evento corporativo</p></div>
+<div class="item" data-category="mesa"><img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=900&q=85" alt="Mesa decorada"><p>Composição de mesa</p></div>
+<div class="item" data-category="casamento"><img src="https://images.unsplash.com/photo-1507504031003-b417219a0fde?auto=format&fit=crop&w=900&q=85" alt="Mesa de celebração"><p>Receção de casamento</p></div>
+<div class="item" data-category="aniversario"><img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=900&q=85" alt="Decoração de festa"><p>Decoração de festa</p></div>
+<div class="item" data-category="corporativo"><img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=900&q=85" alt="Salão preparado para evento"><p>Ambiente para eventos</p></div>
+<div class="item" data-category="mesa"><img src="https://images.unsplash.com/photo-1478146896981-b80fe463b330?auto=format&fit=crop&w=900&q=85" alt="Mesa preparada"><p>Detalhes de decoração</p></div>
+</div>
+</main>
+<div class="lightbox" id="lightbox"><button class="close" id="close">Fechar</button><img id="largeImage" alt="Imagem ampliada"></div>
+<footer>Éclat Eventos | WhatsApp: +258 87 879 2335</footer>
+<script>
+const buttons=document.querySelectorAll('.filters button');
+const items=document.querySelectorAll('.item');
+buttons.forEach(button=>button.addEventListener('click',()=>{
+buttons.forEach(b=>b.classList.remove('active'));
+button.classList.add('active');
+const filter=button.dataset.filter;
+items.forEach(item=>item.hidden=filter!=='todos'&&item.dataset.category!==filter);
+}));
+const lightbox=document.getElementById('lightbox');
+const largeImage=document.getElementById('largeImage');
+items.forEach(item=>item.addEventListener('click',()=>{
+largeImage.src=item.querySelector('img').src;
+largeImage.alt=item.querySelector('img').alt;
+lightbox.classList.add('open');
+}));
+document.getElementById('close').addEventListener('click',()=>lightbox.classList.remove('open'));
+lightbox.addEventListener('click',e=>{if(e.target===lightbox)lightbox.classList.remove('open')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')lightbox.classList.remove('open')});
+</script>
+</body>
+</html>

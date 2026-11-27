@@ -1,0 +1,118 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Torque Auto | Oficina Automóvel</title>
+<style>
+:root{--navy:#102b3a;--blue:#17475d;--red:#e34c42;--light:#f3f5f6;--gray:#65737b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;color:#172b35;background:white;line-height:1.6}
+a{text-decoration:none;color:inherit}
+header{background:var(--navy);color:white;padding:18px 7%;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.logo{font-size:23px;font-weight:900;letter-spacing:1px}.logo span{color:var(--red)}
+nav{display:flex;gap:22px;flex-wrap:wrap}
+nav a{font-size:13px;color:#dbe3e7}
+nav a:hover{color:#ff827a}
+.hero{min-height:570px;background:linear-gradient(90deg,rgba(9,29,40,.94),rgba(9,29,40,.45)),url('https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1800&q=85') center/cover;display:flex;align-items:center;padding:75px 9%;color:white}
+.hero-content{max-width:680px}
+.hero small{color:#ff827a;font-weight:bold;letter-spacing:3px}
+h1{font-size:clamp(42px,6vw,72px);line-height:1.05;margin:18px 0}
+.hero p{font-size:17px;color:#e0e7ea;max-width:560px}
+.buttons{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}
+.btn{background:var(--red);color:white;padding:14px 22px;font-weight:bold;display:inline-block;border:0;cursor:pointer}
+.btn.secondary{background:transparent;border:1px solid white}
+.section{padding:80px 8%}
+.heading{max-width:680px;margin-bottom:35px}
+.heading small{color:var(--red);font-weight:bold;letter-spacing:2px}
+h2{font-size:clamp(30px,4vw,43px);line-height:1.15;margin:12px 0}
+.heading p{color:var(--gray)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.service{padding:27px;border:1px solid #e2e7e9;background:white}
+.service .num{font-size:13px;color:var(--red);font-weight:bold}
+.service h3{font-size:20px;margin:12px 0}
+.service p{color:var(--gray);font-size:14px}
+.service a{display:inline-block;margin-top:18px;font-weight:bold;font-size:13px;border-bottom:2px solid var(--red)}
+.dark{background:var(--navy);color:white}
+.dark p{color:#c6d0d5}
+.feature-grid{display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center}
+.feature-grid img{width:100%;height:390px;object-fit:cover}
+.feature-list{margin-top:20px;display:grid;gap:12px}
+.feature-list div{border-left:3px solid var(--red);padding:5px 14px;color:#e2e9ec}
+.cta{padding:55px 8%;background:var(--red);color:white;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.cta h2{max-width:600px;margin:0}
+.cta .btn{background:var(--navy)}
+footer{background:#0b1d27;color:#b8c5ca;padding:32px 8%;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13px}
+@media(max-width:800px){.grid{grid-template-columns:1fr 1fr}.feature-grid{grid-template-columns:1fr}}
+@media(max-width:540px){header{align-items:flex-start;flex-direction:column}.grid{grid-template-columns:1fr}.section{padding:60px 7%}.feature-grid img{height:270px}}
+</style>
+</head>
+<body>
+<header>
+<a class="logo" href="index.html">TORQUE<span>.</span> AUTO</a>
+<nav>
+<a href="index.html">Início</a>
+<a href="servicos.html">Serviços</a>
+<a href="oficina.html">A Oficina</a>
+<a href="marcacao.html">Marcação</a>
+</nav>
+</header>
+
+<main>
+<section class="hero">
+<div class="hero-content">
+<small>MANUTENÇÃO • REPARAÇÃO • DIAGNÓSTICO</small>
+<h1>O seu automóvel merece cuidado profissional.</h1>
+<p>Assistência automóvel com atenção aos detalhes, comunicação clara e foco na segurança e conservação do seu veículo.</p>
+<div class="buttons">
+<a class="btn" href="marcacao.html">Marcar assistência</a>
+<a class="btn secondary" href="servicos.html">Ver serviços</a>
+</div>
+</div>
+</section>
+
+<section class="section">
+<div class="heading">
+<small>OS NOSSOS SERVIÇOS</small>
+<h2>Cuidados para manter o seu veículo em movimento.</h2>
+<p>Consulte algumas das áreas de assistência que a sua oficina pode disponibilizar.</p>
+</div>
+<div class="grid">
+<article class="service"><span class="num">01 / MECÂNICA</span><h3>Reparação mecânica</h3><p>Inspeção e reparação de componentes mecânicos, conforme diagnóstico.</p><a href="servicos.html">Saber mais</a></article>
+<article class="service"><span class="num">02 / DIAGNÓSTICO</span><h3>Diagnóstico automóvel</h3><p>Avaliação de falhas e identificação de possíveis problemas no veículo.</p><a href="servicos.html">Saber mais</a></article>
+<article class="service"><span class="num">03 / MANUTENÇÃO</span><h3>Manutenção preventiva</h3><p>Verificação periódica e manutenção de componentes essenciais.</p><a href="servicos.html">Saber mais</a></article>
+</div>
+</section>
+
+<section class="section dark">
+<div class="feature-grid">
+<div>
+<small style="color:#ff827a;font-weight:bold;letter-spacing:2px">ATENDIMENTO ORGANIZADO</small>
+<h2>Antes de reparar, é importante compreender o problema.</h2>
+<p>Uma boa assistência começa com a recolha de informações sobre o veículo, os sintomas apresentados e o histórico de manutenção.</p>
+<div class="feature-list">
+<div>Identificação do veículo e do problema.</div>
+<div>Avaliação inicial e explicação do serviço.</div>
+<div>Apresentação de orçamento antes da intervenção.</div>
+<div>Confirmação do serviço com o cliente.</div>
+</div>
+</div>
+<img src="https://images.unsplash.com/photo-1632823471565-1ecdf5c5e5a3?auto=format&fit=crop&w=1000&q=85" alt="Mecânico a trabalhar num automóvel">
+</div>
+</section>
+
+<section class="cta">
+<h2>Está a notar alguma falha no seu automóvel?</h2>
+<a class="btn" href="marcacao.html">Solicitar assistência</a>
+</section>
+</main>
+
+<footer>
+<div><strong>TORQUE. AUTO</strong><br>Oficina e assistência automóvel.</div>
+<div>WhatsApp: +258 87 879 2335<br>Moçambique</div>
+<div>© <span id="year"></span> Torque Auto.</div>
+</footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+Projeto: Escola de Condução
+Pasta: escola-de-conducao
+Páginas recebidas: 5
+Os ficheiros originais estão guardados na pasta originais/.

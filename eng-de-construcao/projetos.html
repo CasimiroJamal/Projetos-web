@@ -1,0 +1,37 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projectos | FORMA Construção</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3ee;color:#252622;font-family:Arial,sans-serif}a{text-decoration:none;color:inherit}.wrap{width:min(1160px,92%);margin:auto}header{background:#242622;color:white}.nav{display:flex;align-items:center;justify-content:space-between;min-height:78px;gap:20px}.brand{font-size:25px;font-weight:900;letter-spacing:3px}.brand span{color:#c16b4f}nav{display:flex;gap:20px;flex-wrap:wrap}nav a{font-size:13px;color:#d0d0c9}.hero{padding:75px 0;background:#ded8cc}.tag{font-size:12px;letter-spacing:3px;color:#a64e39;font-weight:bold}.hero h1{font-size:clamp(42px,6vw,68px);max-width:780px;margin:18px 0}.hero p{max-width:670px;color:#66645d;line-height:1.8}.section{padding:65px 0}.section h2{font-size:36px}.filters{display:flex;gap:8px;flex-wrap:wrap;margin:25px 0 35px}.filters button{border:1px solid #bdb8ae;background:transparent;padding:12px 17px;cursor:pointer;font-size:12px;font-weight:bold;color:#383a36}.filters button.active,.filters button:hover{background:#a64e39;color:white;border-color:#a64e39}.gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:25px}.project{background:white}.project img{width:100%;height:300px;object-fit:cover;display:block}.project-info{padding:24px}.project-info small{color:#a64e39;font-weight:bold;letter-spacing:2px}.project-info h3{font-size:23px;margin:12px 0}.project-info p{font-size:14px;line-height:1.7;color:#77746c}.project-info a{font-size:12px;color:#a64e39;font-weight:bold}.project[hidden]{display:none}.notice{margin-top:35px;padding:22px;background:#e8e2d8;color:#666158;line-height:1.7;font-size:13px;border-left:3px solid #a64e39}.cta{background:#a64e39;padding:50px 0;color:white}.cta-inner{display:flex;align-items:center;justify-content:space-between;gap:20px}.cta h2{margin:0;font-size:28px}.btn{background:#242622;padding:15px 20px;font-size:13px;font-weight:bold}footer{background:#20221f;color:#aaa79f;padding:25px 0;font-size:13px}
+@media(max-width:720px){.nav{padding:18px 0;align-items:flex-start;flex-direction:column}.gallery{grid-template-columns:1fr}.project img{height:230px}.cta-inner{display:block}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="index.html">FOR<span>MA.</span></a><nav><a href="index.html">Início</a><a href="servicos.html">Serviços</a><a href="projetos.html">Projectos</a><a href="processo.html">Processo</a><a href="orcamento.html">Orçamento</a></nav></div></header>
+<section class="hero"><div class="wrap"><div class="tag">PORTFÓLIO</div><h1>Espaços que começam com uma ideia.</h1><p>Explore exemplos de tipologias de obras que podem integrar o portfólio da empresa.</p></div></section>
+<section class="section"><div class="wrap"><div class="tag">GALERIA DE PROJECTOS</div><h2>Explore as categorias</h2><div class="filters"><button class="active" data-filter="todos">Todos</button><button data-filter="moradias">Moradias</button><button data-filter="comercial">Comercial</button><button data-filter="reabilitacao">Reabilitação</button><button data-filter="exteriores">Exteriores</button></div>
+<div class="gallery">
+<article class="project" data-category="moradias"><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1000&q=85" alt="Moradia contemporânea"><div class="project-info"><small>RESIDENCIAL</small><h3>Moradia contemporânea</h3><p>Exemplo de apresentação de um projecto residencial, com espaços interiores e exteriores integrados.</p><a href="orcamento.html">CONSULTAR SERVIÇO SEMELHANTE</a></div></article>
+<article class="project" data-category="comercial"><img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1000&q=85" alt="Edifício comercial"><div class="project-info"><small>COMERCIAL</small><h3>Edifício de escritórios</h3><p>Exemplo de uma tipologia de projecto para espaços profissionais e comerciais.</p><a href="orcamento.html">CONSULTAR SERVIÇO SEMELHANTE</a></div></article>
+<article class="project" data-category="reabilitacao"><img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1000&q=85" alt="Projecto arquitectónico"><div class="project-info"><small>REABILITAÇÃO</small><h3>Renovação de edifício</h3><p>Exemplo de intervenção para modernização de um espaço existente e melhoria da sua funcionalidade.</p><a href="orcamento.html">CONSULTAR SERVIÇO SEMELHANTE</a></div></article>
+<article class="project" data-category="exteriores"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1000&q=85" alt="Casa e espaço exterior"><div class="project-info"><small>ESPAÇOS EXTERIORES</small><h3>Área exterior residencial</h3><p>Exemplo de organização de acessos, áreas de circulação e espaços exteriores.</p><a href="orcamento.html">CONSULTAR SERVIÇO SEMELHANTE</a></div></article>
+</div>
+<div class="notice"><strong>Nota:</strong> estas imagens e descrições são apenas ilustrativas. Não representam obras comprovadamente executadas pela empresa. Antes da publicação comercial, substitua-as por fotografias e informações de projectos reais, com autorização para divulgação.</div>
+</div></section>
+<section class="cta"><div class="wrap cta-inner"><h2>Quer construir algo semelhante?</h2><a class="btn" href="orcamento.html">FALAR SOBRE A OBRA</a></div></section>
+<footer><div class="wrap">FORMA. — Construção Civil · Moçambique · +258 87 879 2335</div></footer>
+<script>
+const filters=document.querySelectorAll('[data-filter]');
+const items=document.querySelectorAll('.project');
+filters.forEach(button=>button.addEventListener('click',()=>{
+ filters.forEach(b=>b.classList.remove('active'));
+ button.classList.add('active');
+ const value=button.dataset.filter;
+ items.forEach(item=>item.hidden=value!=='todos'&&item.dataset.category!==value);
+}));
+</script>
+</body>
+</html>

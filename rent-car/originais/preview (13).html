@@ -1,0 +1,60 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contacto | Driveway Rentals</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:Arial,sans-serif;background:#f5f3ee;color:#18263a;line-height:1.6}
+header{background:#101d32;color:white;padding:19px 7%;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}.logo{font-size:22px;font-weight:900;color:white;text-decoration:none}.logo span{color:#c8a45d}nav{display:flex;gap:18px;flex-wrap:wrap}nav a{color:white;text-decoration:none;font-size:13px;font-weight:bold}
+.hero{padding:65px 7%;background:#e9e3d7}.hero small{color:#987437;font-weight:bold;letter-spacing:3px}.hero h1{font-size:clamp(36px,5vw,55px);margin:10px 0}.hero p{color:#687482;max-width:650px}
+.content{padding:50px 7%;display:grid;grid-template-columns:1fr 1fr;gap:24px}.box{background:white;padding:28px;border-radius:6px;box-shadow:0 10px 30px #101d3210}.box h2{font-size:24px;margin-bottom:18px}.item{padding:15px 0;border-bottom:1px solid #ece9e2}.item:last-child{border:0}.item strong{display:block;color:#987437;margin-bottom:5px}.item a{color:#18263a;text-decoration:none;font-weight:bold}
+.field{margin-bottom:15px}.field label{display:block;font-size:14px;font-weight:bold;margin-bottom:6px}.field input,.field textarea{width:100%;padding:13px;border:1px solid #d5d5d5;border-radius:4px;font:inherit}.field textarea{min-height:105px;resize:vertical}.btn{background:#c8a45d;color:#101d32;padding:14px 20px;border:0;border-radius:4px;font-weight:900;cursor:pointer}
+.location{grid-column:1/-1;background:#101d32;color:white;padding:35px;border-radius:6px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}.location h2{font-size:27px}.location p{color:#d0d9e4}.location a{background:#c8a45d;color:#101d32;text-decoration:none;padding:12px 18px;font-weight:bold}
+footer{background:#0b1423;color:white;padding:30px 7%;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}footer a{color:#c8a45d;text-decoration:none}
+@media(max-width:700px){.content{grid-template-columns:1fr}.location{grid-column:auto}header{padding:17px 5%}.hero,.content{padding-left:5%;padding-right:5%}}
+</style>
+</head>
+<body>
+<header><a class="logo" href="index.html">DRIVEWAY <span>RENTALS</span></a><nav><a href="index.html">Início</a><a href="viaturas.html">Viaturas</a><a href="servicos.html">Serviços</a><a href="reservas.html">Reservas</a><a href="contacto.html">Contacto</a></nav></header>
+<section class="hero"><small>CONTACTOS</small><h1>Vamos conversar sobre a sua viagem.</h1><p>Estamos disponíveis para receber pedidos de informação, propostas e consultas de disponibilidade.</p></section>
+<main class="content">
+<section class="box">
+<h2>Informações da empresa</h2>
+<div class="item"><strong>Telefone / WhatsApp</strong><a href="https://wa.me/258878792335" target="_blank" rel="noopener">+258 87 879 2335</a></div>
+<div class="item"><strong>Localização</strong><span>Nampula, Moçambique — endereço demonstrativo a substituir.</span></div>
+<div class="item"><strong>Horário de atendimento</strong><span>Segunda a sábado — horário a confirmar.</span></div>
+<div class="item"><strong>Email</strong><span>Adicionar email oficial da empresa.</span></div>
+<div class="item"><strong>Redes sociais</strong><span>Adicionar os perfis oficiais da empresa.</span></div>
+</section>
+<section class="box">
+<h2>Envie uma mensagem</h2>
+<form id="contactForm">
+<div class="field"><label for="nome">Nome completo</label><input id="nome" required maxlength="100" placeholder="O seu nome"></div>
+<div class="field"><label for="telefone">Telefone</label><input id="telefone" required type="tel" maxlength="25" placeholder="+258 ..."></div>
+<div class="field"><label for="assunto">Assunto</label><input id="assunto" required maxlength="120" placeholder="Ex.: aluguer de viatura"></div>
+<div class="field"><label for="mensagem">Mensagem</label><textarea id="mensagem" required maxlength="600" placeholder="Escreva a sua questão"></textarea></div>
+<button class="btn" type="submit">Enviar pelo WhatsApp</button>
+</form>
+</section>
+<section class="location">
+<div><h2>Precisa de uma viatura?</h2><p>Consulte a frota e envie o seu pedido de reserva.</p></div>
+<a href="viaturas.html">Ver viaturas</a>
+</section>
+</main>
+<footer><div><strong>DRIVEWAY RENTALS</strong><br><small>Mobilidade para diferentes necessidades.</small></div><div><a href="reservas.html">Reservas</a><br><a href="servicos.html">Serviços</a></div></footer>
+<script>
+document.getElementById("contactForm").addEventListener("submit",function(event){
+event.preventDefault();
+if(!this.reportValidity())return;
+const nome=document.getElementById("nome").value.trim();
+const telefone=document.getElementById("telefone").value.trim();
+const assunto=document.getElementById("assunto").value.trim();
+const mensagem=document.getElementById("mensagem").value.trim();
+const text="Olá! Entro em contacto através do website Driveway Rentals.\nNome: "+nome+"\nTelefone: "+telefone+"\nAssunto: "+assunto+"\nMensagem: "+mensagem;
+window.open("https://wa.me/258878792335?text="+encodeURIComponent(text),"_blank","noopener,noreferrer");
+});
+</script>
+</body>
+</html>

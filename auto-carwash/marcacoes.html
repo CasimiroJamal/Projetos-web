@@ -1,0 +1,61 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Marcações | VORTEX Auto Care</title>
+<style>
+:root{--bg:#08121e;--panel:#102033;--blue:#22b8ff;--white:#f4f8fc;--muted:#9aabba}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,sans-serif}a{color:inherit;text-decoration:none}.wrap{width:min(1050px,90%);margin:auto}header{border-bottom:1px solid #ffffff20}.nav{min-height:75px;display:flex;justify-content:space-between;align-items:center;gap:20px}.brand{font-size:24px;font-weight:900;letter-spacing:2px}.brand span{color:var(--blue)}nav{display:flex;gap:22px;flex-wrap:wrap;font-size:13px;color:#c5d2df}nav a:hover,.active{color:var(--blue)}.intro{padding:65px 0 30px}.tag{color:var(--blue);font-size:11px;letter-spacing:3px;font-weight:bold}.intro h1{font-size:clamp(42px,7vw,70px);letter-spacing:-3px;margin:14px 0}.intro p{color:var(--muted);line-height:1.8;max-width:600px}.layout{display:grid;grid-template-columns:.8fr 1.2fr;gap:25px;padding-bottom:65px}.side{background:linear-gradient(150deg,#12314a,#102033);padding:30px;height:max-content}.side h2{font-size:26px}.side p{color:#b6c5d2;line-height:1.8;font-size:13px}.side strong{color:var(--blue)}.formbox{background:var(--panel);padding:32px}label{display:block;font-size:12px;font-weight:bold;margin:17px 0 7px}input,select,textarea{width:100%;padding:14px;background:#081725;border:1px solid #304457;color:white;font:14px Arial;border-radius:2px}input:focus,select:focus,textarea:focus{outline:1px solid var(--blue)}textarea{min-height:100px;resize:vertical}.row{display:grid;grid-template-columns:1fr 1fr;gap:15px}.btn{width:100%;padding:16px;background:var(--blue);color:#061321;border:0;font-weight:900;cursor:pointer;margin-top:22px}.btn:hover{background:white}#feedback{min-height:18px;color:var(--blue);font-size:13px;margin-top:12px}.note{font-size:11px;color:var(--muted);line-height:1.7;margin-top:14px}footer{border-top:1px solid #ffffff20;padding:25px 0;color:var(--muted);font-size:12px}
+@media(max-width:750px){.nav{padding:20px 0;align-items:flex-start;flex-direction:column}nav{gap:13px}.layout{grid-template-columns:1fr}.row{grid-template-columns:1fr}.formbox,.side{padding:23px}.intro{padding:50px 0 25px}}
+</style></head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="index.html">VORTEX<span>.</span></a><nav><a href="index.html">Início</a><a href="servicos.html">Serviços</a><a href="precos.html">Preços</a><a class="active" href="marcacoes.html">Marcações</a></nav></div></header>
+<main class="wrap">
+<section class="intro"><div class="tag">RESERVA DE ATENDIMENTO</div><h1>Marque a sua lavagem.</h1><p>Preencha os dados da sua viatura e indique quando pretende receber o serviço. Vamos preparar o pedido para enviar pelo WhatsApp.</p></section>
+<section class="layout">
+<aside class="side"><div class="tag">VORTEX AUTO CARE</div><h2>O seu tempo também importa.</h2><p>Envie o pedido de marcação com antecedência. A disponibilidade será confirmada pela equipa através do WhatsApp.</p><p><strong>Contacto</strong><br>+258 87 879 2335</p><p><strong>Localização</strong><br>Insira aqui o endereço real do centro de lavagem.</p><p><strong>Horário</strong><br>Personalize com os dias e horários reais de funcionamento.</p></aside>
+<div class="formbox">
+<form id="booking">
+<div class="row"><div><label for="nome">Nome *</label><input id="nome" required minlength="2" placeholder="O seu nome"></div><div><label for="telefone">Telefone *</label><input id="telefone" required inputmode="tel" placeholder="+258 ..."></div></div>
+<label for="viatura">Marca e modelo da viatura *</label><input id="viatura" required placeholder="Ex.: Toyota Corolla">
+<div class="row"><div><label for="tipo">Tipo de viatura *</label><select id="tipo" required><option value="">Selecione</option><option>Pequeno automóvel</option><option>Sedan</option><option>SUV / 4x4</option><option>Carrinha</option><option>Minibus</option><option>Outro</option></select></div><div><label for="matricula">Matrícula (opcional)</label><input id="matricula" placeholder="ABC-123-MC"></div></div>
+<label for="pacote">Serviço pretendido *</label><select id="pacote" required><option value="">Escolha um serviço</option><option>Lavagem exterior</option><option>Limpeza interior</option><option>Lavagem completa</option><option>Detailing automóvel</option><option>Limpeza de frotas</option><option>Outro / Quero aconselhamento</option></select>
+<div class="row"><div><label for="data">Data pretendida *</label><input id="data" type="date" required></div><div><label for="hora">Hora preferida *</label><select id="hora" required><option value="">Selecione</option><option>08:00</option><option>09:00</option><option>10:00</option><option>11:00</option><option>12:00</option><option>13:00</option><option>14:00</option><option>15:00</option><option>16:00</option></select></div></div>
+<label for="detalhes">Observações</label><textarea id="detalhes" placeholder="Descreva algum cuidado especial ou informação adicional."></textarea>
+<button class="btn" type="submit">ENVIAR PEDIDO PELO WHATSAPP</button><div id="feedback" role="status"></div>
+<p class="note">O pedido não confirma automaticamente a reserva. A equipa deverá confirmar a disponibilidade e o preço pelo WhatsApp.</p>
+</form>
+</div></section>
+</main>
+<footer><div class="wrap">© 2026 VORTEX Auto Care · Modelo demonstrativo · +258 87 879 2335</div></footer>
+<script>
+const dateField=document.getElementById('data');
+const today=new Date();
+const localDate=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);
+dateField.min=localDate;
+const params=new URLSearchParams(location.search);
+const pacote=params.get('pacote');
+if(pacote){const select=document.getElementById('pacote');const option=[...select.options].find(o=>o.text.toLowerCase().includes(pacote.toLowerCase()));if(option)select.value=option.value;}
+document.getElementById('booking').addEventListener('submit',function(e){
+e.preventDefault();
+if(!this.reportValidity())return;
+const get=id=>document.getElementById(id).value.trim();
+if(get('data')<localDate){document.getElementById('feedback').textContent='Escolha uma data válida.';return;}
+const message=[
+'PEDIDO DE MARCAÇÃO — VORTEX AUTO CARE',
+'Nome: '+get('nome'),
+'Telefone: '+get('telefone'),
+'Viatura: '+get('viatura'),
+'Tipo: '+get('tipo'),
+'Matrícula: '+(get('matricula')||'Não indicada'),
+'Serviço: '+get('pacote'),
+'Data: '+get('data'),
+'Hora preferida: '+get('hora'),
+'Observações: '+(get('detalhes')||'Nenhuma')
+].join('\n');
+document.getElementById('feedback').textContent='A abrir o WhatsApp para confirmar o envio...';
+window.open('https://wa.me/258878792335?text='+encodeURIComponent(message),'_blank','noopener');
+});
+</script>
+</body>
+</html>

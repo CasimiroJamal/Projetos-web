@@ -1,0 +1,165 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maison Belle | Marcações</title>
+<style>
+:root{--rose:#b96e78;--dark:#49343a;--cream:#faf5f0;--pink:#f1dfdc;--muted:#86777a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:var(--cream);color:var(--dark);line-height:1.65}
+a{text-decoration:none;color:inherit}
+header{background:white;position:sticky;top:0;z-index:10}
+.nav{max-width:1150px;margin:auto;padding:18px 22px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.logo{font-family:Georgia,serif;font-size:26px;font-weight:bold}.logo span{color:var(--rose)}
+nav{display:flex;gap:22px;flex-wrap:wrap}
+nav a{font-size:13px;font-weight:bold;color:#68565b}
+nav a:hover,nav a.active{color:var(--rose)}
+.hero{background:var(--dark);padding:75px 22px;color:white}
+.inner{max-width:1150px;margin:auto}
+small{color:#efb9bf;font-weight:800;letter-spacing:3px}
+h1{font-family:Georgia,serif;font-size:clamp(38px,6vw,60px);margin:12px 0}
+.hero p{color:#e3d6d7;max-width:600px}
+.layout{max-width:1150px;margin:auto;padding:65px 22px;display:grid;grid-template-columns:.8fr 1.2fr;gap:25px}
+.panel{background:white;padding:30px;border:1px solid #eadbd8}
+h2{font-family:Georgia,serif;font-size:27px;margin-bottom:10px}
+p{color:var(--muted)}
+.info-item{padding:18px 0;border-bottom:1px solid #eee3e0}
+.info-item:last-child{border:0}
+.info-item strong{display:block;margin-bottom:5px}
+.info-item a{color:var(--rose);font-weight:bold}
+label{display:block;margin:16px 0 7px;font-size:13px;font-weight:bold}
+input,select,textarea{width:100%;padding:13px;border:1px solid #e1d4d1;background:#fffdfa;color:var(--dark);font:inherit;font-size:14px;border-radius:3px}
+textarea{min-height:115px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid #d99da4}
+button{width:100%;border:0;background:var(--rose);color:white;padding:15px;margin-top:20px;font-weight:800;text-transform:uppercase;cursor:pointer}
+.note{font-size:12px;margin-top:12px}
+footer{background:var(--dark);padding:35px 22px;color:white}
+.footer-inner{max-width:1150px;margin:auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer p{font-size:13px;color:#d9c9cb;margin-top:8px}
+@media(max-width:760px){.nav{flex-direction:column;align-items:flex-start}nav{gap:13px}.layout{grid-template-columns:1fr;padding-top:35px}}
+</style>
+</head>
+<body>
+<header><div class="nav">
+<a class="logo" href="index.html">MAISON <span>BELLE</span></a>
+<nav><a href="index.html">Início</a><a href="sobre.html">Sobre</a><a href="servicos.html">Serviços</a><a class="active" href="contacto.html">Marcações</a></nav>
+</div></header>
+
+<section class="hero"><div class="inner">
+<small>RESERVA O TEU MOMENTO</small>
+<h1>Vamos cuidar de ti.</h1>
+<p>Preenche o formulário com o serviço desejado. A nossa equipa irá receber o teu pedido pelo WhatsApp para confirmar o horário.</p>
+</div></section>
+
+<main class="layout">
+<aside class="panel">
+<h2>Informações</h2>
+<p>Para marcações, dúvidas ou informações sobre os serviços, entra em contacto connosco.</p>
+<div class="info-item"><strong>WhatsApp</strong><a href="https://wa.me/258878792335" target="_blank" rel="noopener">+258 87 879 2335</a></div>
+<div class="info-item"><strong>Localização</strong><p>Moçambique — inserir endereço do salão.</p></div>
+<div class="info-item"><strong>Horário</strong><p>Inserir dias e horários reais de funcionamento.</p></div>
+<div class="info-item"><strong>Marcações</strong><p>Todos os pedidos dependem de confirmação de disponibilidade.</p></div>
+</aside>
+
+<section class="panel">
+<h2>Pedido de marcação</h2>
+<p>Indica os teus dados e o serviço pretendido.</p>
+<form id="bookingForm">
+<label for="name">Nome completo</label>
+<input id="name" required placeholder="O teu nome">
+
+<label for="phone">Telefone</label>
+<input id="phone" type="tel" required placeholder="+258 ...">
+
+<label for="service">Serviço pretendido</label>
+<select id="service" required>
+<option value="">Escolhe um serviço</option>
+<option>Lavagem e secagem</option>
+<option>Corte de cabelo</option>
+<option>Maquilhagem</option>
+<option>Manicure</option>
+<option>Pedicure</option>
+<option>Penteados</option>
+<option>Outro serviço</option>
+</select>
+
+<label for="date">Data pretendida</label>
+<input id="date" type="date" required>
+
+<label for="time">Horário preferido</label>
+<select id="time" required>
+<option value="">Escolhe um horário</option>
+<option>08:00 - 10:00</option>
+<option>10:00 - 12:00</option>
+<option>12:00 - 14:00</option>
+<option>14:00 - 16:00</option>
+<option>16:00 - 18:00</option>
+</select>
+
+<label for="message">Observações</label>
+<textarea id="message" placeholder="Indica preferências ou outros detalhes."></textarea>
+
+<button type="submit">Solicitar marcação pelo WhatsApp</button>
+<p class="note">O pedido será preparado no WhatsApp. A data e o horário só ficam confirmados depois da resposta do salão.</p>
+</form>
+</section>
+</main>
+
+<footer><div class="footer-inner">
+<div><strong>MAISON BELLE</strong><p>Beleza e cuidado em cada detalhe.</p></div>
+<div><a href="index.html">Início</a> · <a href="sobre.html">Sobre</a> · <a href="servicos.html">Serviços</a></div>
+<div><p>WhatsApp: +258 87 879 2335</p></div>
+</div></footer>
+
+<script>
+const WHATSAPP = "258878792335";
+
+const params = new URLSearchParams(window.location.search);
+const selectedService = params.get("servico");
+if(selectedService){
+  const select = document.getElementById("service");
+  const option = [...select.options].find(item => item.text.toLowerCase() === selectedService.toLowerCase());
+  if(option) select.value = option.value;
+}
+
+const dateInput = document.getElementById("date");
+const today = new Date();
+const localToday = new Date(today.getTime() - today.getTimezoneOffset() * 60000)
+  .toISOString().split("T")[0];
+dateInput.min = localToday;
+
+document.getElementById("bookingForm").addEventListener("submit", function(event){
+  event.preventDefault();
+
+  const name = document.getElementById("name").value.trim();
+  const phone = document.getElementById("phone").value.trim();
+  const service = document.getElementById("service").value;
+  const date = dateInput.value;
+  const time = document.getElementById("time").value;
+  const message = document.getElementById("message").value.trim();
+
+  if(!name || !phone || !service || !date || !time){
+    alert("Preenche todos os campos obrigatórios.");
+    return;
+  }
+
+  const text = `PEDIDO DE MARCAÇÃO - MAISON BELLE
+
+Nome: ${name}
+Telefone: ${phone}
+Serviço: ${service}
+Data pretendida: ${date}
+Horário preferido: ${time}
+
+Observações: ${message || "Nenhuma."}
+
+Aguardo confirmação da disponibilidade.`;
+
+  const url = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(text);
+  window.open(url, "_blank", "noopener");
+});
+</script>
+</body>
+</html>

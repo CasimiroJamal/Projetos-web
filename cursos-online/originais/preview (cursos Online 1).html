@@ -1,0 +1,119 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SkillUp Academy | Formação Online</title>
+<style>
+:root{--dark:#17152e;--purple:#6654df;--blue:#39a5ff;--light:#f4f3fb;--text:#25233b;--muted:#77758b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:white;color:var(--text);line-height:1.6}
+a{text-decoration:none;color:inherit}
+header{padding:18px 7%;background:var(--dark);color:white;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.logo{font-size:23px;font-weight:900;letter-spacing:1px}
+.logo span{color:var(--blue)}
+nav{display:flex;gap:20px;flex-wrap:wrap}
+nav a{font-size:13px;color:#eee}
+nav a:hover{color:var(--blue)}
+.hero{background:linear-gradient(115deg,#17152e,#29245b 65%,#3d3a88);color:white;padding:100px 9%;min-height:570px;display:flex;align-items:center}
+.hero-content{max-width:700px}
+.tag{color:var(--blue);font-size:12px;font-weight:bold;letter-spacing:3px;text-transform:uppercase}
+h1{font:clamp(45px,7vw,76px) Georgia;line-height:1.08;margin:20px 0}
+.hero p{color:#deddf0;max-width:560px;font-size:17px}
+.btn{display:inline-block;background:var(--purple);color:white;padding:15px 23px;margin-top:25px;font-weight:bold;border:0;cursor:pointer}
+.btn:hover{background:#5140c5}
+section{padding:75px 8%}
+.heading{text-align:center;max-width:680px;margin:0 auto 40px}
+.heading h2{font:40px Georgia;margin:10px 0}
+.heading p{color:var(--muted)}
+.courses{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.course{border:1px solid #e9e7f1;background:white}
+.course img{width:100%;height:200px;object-fit:cover}
+.course-content{padding:22px}
+.course-content small{color:var(--purple);font-weight:bold;text-transform:uppercase}
+.course-content h3{font:25px Georgia;margin:8px 0}
+.course-content p{font-size:14px;color:var(--muted)}
+.price{color:var(--purple);font-weight:bold;font-size:19px;margin-top:12px}
+.course-content a{display:inline-block;margin-top:12px;color:var(--purple);font-weight:bold}
+.why{background:var(--light)}
+.benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.benefit{background:white;padding:28px;border-left:4px solid var(--purple)}
+.benefit h3{font:23px Georgia;margin-bottom:10px}
+.benefit p{font-size:14px;color:var(--muted)}
+.cta{background:var(--dark);color:white;text-align:center}
+.cta h2{font:40px Georgia}
+.cta p{color:#d6d5e4;max-width:620px;margin:12px auto}
+footer{background:#100f20;color:#ccc;padding:28px 8%;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13px}
+@media(max-width:750px){.courses,.benefits{grid-template-columns:1fr}.hero{padding:70px 7%;min-height:500px}section{padding:55px 7%}}
+</style>
+</head>
+<body>
+<header>
+<a class="logo" href="index.html">SKILLUP <span>ACADEMY</span></a>
+<nav>
+<a href="index.html">Início</a>
+<a href="cursos.html">Cursos</a>
+<a href="curso.html">Detalhes</a>
+<a href="inscricao.html">Inscrição</a>
+<a href="contacto.html">Contacto</a>
+</nav>
+</header>
+<main>
+<section class="hero">
+<div class="hero-content">
+<div class="tag">Aprendizagem sem fronteiras</div>
+<h1>Aprenda hoje. Prepare-se para o futuro.</h1>
+<p>Desenvolva competências, aprenda ao seu ritmo e descubra novas oportunidades através de cursos online práticos e acessíveis.</p>
+<a class="btn" href="cursos.html">Explorar cursos</a>
+</div>
+</section>
+
+<section>
+<div class="heading">
+<div class="tag">Formação em destaque</div>
+<h2>Conhecimento que abre caminhos.</h2>
+<p>Explore algumas áreas de formação. Os cursos, preços e conteúdos apresentados são exemplos editáveis.</p>
+</div>
+<div class="courses">
+<article class="course">
+<img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80" alt="Formação em informática">
+<div class="course-content"><small>Tecnologia</small><h3>Informática Essencial</h3><p>Aprenda os fundamentos da utilização do computador e das ferramentas digitais.</p><div class="price">1.500 MZN</div><a href="curso.html?id=informatica">Ver curso</a></div>
+</article>
+<article class="course">
+<img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=800&q=80" alt="Formação em negócios">
+<div class="course-content"><small>Empreendedorismo</small><h3>Gestão de Pequenos Negócios</h3><p>Aprenda a organizar, planear e desenvolver um pequeno negócio.</p><div class="price">2.000 MZN</div><a href="curso.html?id=gestao">Ver curso</a></div>
+</article>
+<article class="course">
+<img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=800&q=80" alt="Formação em marketing digital">
+<div class="course-content"><small>Marketing</small><h3>Marketing Digital</h3><p>Conheça estratégias para promover serviços e produtos na Internet.</p><div class="price">1.800 MZN</div><a href="curso.html?id=marketing">Ver curso</a></div>
+</article>
+</div>
+</section>
+
+<section class="why">
+<div class="heading">
+<div class="tag">A nossa abordagem</div>
+<h2>Aprender com flexibilidade.</h2>
+<p>Uma experiência de formação pensada para diferentes objetivos e ritmos de aprendizagem.</p>
+</div>
+<div class="benefits">
+<article class="benefit"><h3>Aprenda ao seu ritmo</h3><p>Organize os seus momentos de estudo de acordo com a sua disponibilidade.</p></article>
+<article class="benefit"><h3>Conteúdo organizado</h3><p>Estruture a aprendizagem por módulos e objetivos claros.</p></article>
+<article class="benefit"><h3>Orientação</h3><p>Solicite informações sobre acompanhamento, avaliações e certificados disponíveis.</p></article>
+</div>
+</section>
+
+<section class="cta">
+<h2>O próximo passo começa com uma inscrição.</h2>
+<p>Escolha uma formação e entre em contacto para conhecer os conteúdos, condições e datas disponíveis.</p>
+<a class="btn" href="inscricao.html">Inscrever-me</a>
+</section>
+</main>
+<footer>
+<div>SKILLUP ACADEMY — Formação Online</div>
+<div>WhatsApp: +258 87 879 2335</div>
+<div>© 2026 Todos os direitos reservados.</div>
+</footer>
+</body>
+</html>

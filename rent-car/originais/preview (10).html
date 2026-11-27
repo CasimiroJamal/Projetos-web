@@ -1,0 +1,38 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Viaturas | Driveway Rentals</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:Arial,sans-serif;color:#18263a;background:#f5f3ee;line-height:1.6}
+header{background:#101d32;padding:19px 7%;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}.logo{font-size:22px;font-weight:900;color:white;text-decoration:none}.logo span{color:#c8a45d}nav{display:flex;gap:18px;flex-wrap:wrap}nav a{color:white;text-decoration:none;font-size:13px;font-weight:bold}
+.intro{padding:60px 7%;background:#e9e3d7}.intro small{color:#987437;letter-spacing:3px;font-weight:bold}.intro h1{font-size:clamp(35px,5vw,54px);margin:10px 0}.intro p{max-width:680px;color:#66717d}
+.wrap{padding:50px 7%}.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px}.filters button{padding:10px 17px;border:1px solid #c9c5ba;background:white;border-radius:3px;font-weight:bold;cursor:pointer}.filters button.active,.filters button:hover{background:#101d32;color:white}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.vehicle{background:white;border:1px solid #e4e0d7}.vehicle[hidden]{display:none}.visual{height:190px;background:linear-gradient(145deg,#dce1e5,#aebbc7);display:flex;align-items:center;justify-content:center;overflow:hidden}.mini-car{width:75%;height:57px;background:linear-gradient(170deg,#fff,#718197);border-radius:45px 65px 17px 17px;position:relative;box-shadow:0 18px 20px #101d3230}.mini-car:before{content:"";position:absolute;width:48%;height:48px;top:-35px;left:26%;background:#71869c;clip-path:polygon(18% 0,80% 0,100% 100%,0 100%)}.mini-car:after{content:"";position:absolute;left:20%;bottom:-16px;width:38px;height:38px;background:radial-gradient(circle,#adb6bf 0 25%,#18263a 28% 70%);border-radius:50%;box-shadow:145px 0 0 -1px #18263a}.visual.suv{background:linear-gradient(145deg,#d5dce3,#8d9cae)}.visual.pickup{background:linear-gradient(145deg,#e6dfd1,#c4b69b)}.details{padding:22px}.details small{color:#9a783b;font-weight:bold;text-transform:uppercase;letter-spacing:1px}.details h2{font-size:21px;margin:7px 0}.details p{font-size:14px;color:#687482;min-height:44px}.specs{display:flex;gap:12px;flex-wrap:wrap;padding:14px 0;border-top:1px solid #eee;margin-top:15px;color:#596777;font-size:12px}.details a{display:block;text-align:center;background:#101d32;color:white;padding:12px;text-decoration:none;font-weight:bold}.note{margin-top:25px;padding:17px;background:#fff7e6;border-left:4px solid #c8a45d;color:#6e592e}
+footer{background:#0b1423;color:white;padding:30px 7%}footer a{color:#c8a45d;text-decoration:none}
+@media(max-width:850px){.grid{grid-template-columns:1fr 1fr}}@media(max-width:560px){.grid{grid-template-columns:1fr}header{padding:17px 5%}.intro,.wrap{padding-left:5%;padding-right:5%}}
+</style>
+</head>
+<body>
+<header><a class="logo" href="index.html">DRIVEWAY <span>RENTALS</span></a><nav><a href="index.html">Início</a><a href="viaturas.html">Viaturas</a><a href="servicos.html">Serviços</a><a href="reservas.html">Reservas</a><a href="contacto.html">Contacto</a></nav></header>
+<section class="intro"><small>A NOSSA FROTA</small><h1>Encontre a viatura ideal.</h1><p>Consulte os exemplos de categorias e envie um pedido para confirmar os modelos realmente disponíveis.</p></section>
+<main class="wrap">
+<div class="filters"><button class="active" data-filter="all">Todas</button><button data-filter="economico">Económicas</button><button data-filter="suv">SUV</button><button data-filter="pickup">Pick-up</button></div>
+<div class="grid">
+<article class="vehicle" data-type="economico"><div class="visual"><div class="mini-car"></div></div><div class="details"><small>Categoria económica</small><h2>Compacto urbano</h2><p>Uma opção para deslocações na cidade e viagens curtas.</p><div class="specs"><span>4-5 lugares</span><span>Caixa a confirmar</span><span>Combustível a confirmar</span></div><a href="reservas.html?viatura=Compacto%20urbano">Solicitar esta viatura</a></div></article>
+<article class="vehicle" data-type="economico"><div class="visual"><div class="mini-car"></div></div><div class="details"><small>Categoria económica</small><h2>Sedan familiar</h2><p>Conforto para deslocações familiares e profissionais.</p><div class="specs"><span>5 lugares</span><span>Bagageira</span><span>Características a confirmar</span></div><a href="reservas.html?viatura=Sedan%20familiar">Solicitar esta viatura</a></div></article>
+<article class="vehicle" data-type="suv"><div class="visual suv"><div class="mini-car" style="height:75px;width:82%"></div></div><div class="details"><small>Categoria SUV</small><h2>SUV de passageiros</h2><p>Espaço e altura para diferentes tipos de deslocação.</p><div class="specs"><span>5-7 lugares</span><span>Tração a confirmar</span><span>Bagagem</span></div><a href="reservas.html?viatura=SUV%20de%20passageiros">Solicitar esta viatura</a></div></article>
+<article class="vehicle" data-type="suv"><div class="visual suv"><div class="mini-car" style="height:78px;width:85%"></div></div><div class="details"><small>Categoria SUV</small><h2>4x4</h2><p>Consulte a disponibilidade para viagens que exigem uma viatura adequada ao percurso.</p><div class="specs"><span>Capacidade a confirmar</span><span>4x4 a confirmar</span></div><a href="reservas.html?viatura=4x4">Solicitar esta viatura</a></div></article>
+<article class="vehicle" data-type="pickup"><div class="visual pickup"><div class="mini-car" style="width:80%;border-radius:30px 35px 12px 12px"></div></div><div class="details"><small>Categoria utilitária</small><h2>Pick-up</h2><p>Para necessidades de transporte compatíveis com a capacidade da viatura.</p><div class="specs"><span>Cabine a confirmar</span><span>Carga permitida a confirmar</span></div><a href="reservas.html?viatura=Pick-up">Solicitar esta viatura</a></div></article>
+<article class="vehicle" data-type="economico"><div class="visual"><div class="mini-car"></div></div><div class="details"><small>Categoria executiva</small><h2>Viatura executiva</h2><p>Uma opção para reuniões, compromissos e deslocações profissionais.</p><div class="specs"><span>Conforto</span><span>Modelo a confirmar</span></div><a href="reservas.html?viatura=Viatura%20executiva">Solicitar esta viatura</a></div></article>
+</div>
+<div class="note"><strong>Nota:</strong> nomes, imagens ilustrativas, capacidade e características são exemplos. Preços, marca, modelo, ano, seguro, quilometragem e disponibilidade devem ser confirmados antes de publicar.</div>
+</main>
+<footer><strong>DRIVEWAY RENTALS</strong><br><a href="reservas.html">Pedir uma reserva</a></footer>
+<script>
+document.querySelectorAll(".filters button").forEach(button=>button.addEventListener("click",()=>{document.querySelectorAll(".filters button").forEach(b=>b.classList.remove("active"));button.classList.add("active");const filter=button.dataset.filter;document.querySelectorAll(".vehicle").forEach(card=>{card.hidden=filter!=="all"&&card.dataset.type!==filter})}));
+</script>
+</body>
+</html>

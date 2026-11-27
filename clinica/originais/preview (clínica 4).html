@@ -1,0 +1,68 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marcações | MedCare</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f3f8f7;color:#263c49}a{text-decoration:none;color:inherit}
+header{background:#123047;color:white;padding:19px 6%;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.logo{font-size:23px;font-weight:bold}nav{display:flex;gap:17px;flex-wrap:wrap}nav a{font-size:13px}
+main{max-width:1000px;margin:auto;padding:55px 22px}
+.layout{display:grid;grid-template-columns:.8fr 1.2fr;gap:25px;align-items:start}
+aside{background:#123047;color:white;padding:30px;border-radius:13px}
+aside h2{font-size:26px;margin:10px 0}aside p{color:#d4e1e7;font-size:14px}
+form{background:white;border:1px solid #e1ece9;padding:30px;border-radius:13px;box-shadow:0 10px 35px #1230470b}
+h1{color:#123047;margin:0 0 10px}.lead{color:#71818c;margin-bottom:25px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label{display:block;font-size:13px;font-weight:bold;color:#405967;margin-bottom:7px}
+input,select,textarea{width:100%;padding:13px;border:1px solid #d9e4e1;border-radius:7px;font:inherit;background:#fff}
+textarea{min-height:110px;resize:vertical}
+.full{grid-column:1/-1}
+button{width:100%;padding:15px;border:0;border-radius:8px;background:#168b83;color:white;font-size:15px;font-weight:bold;cursor:pointer}
+button:hover{background:#10746e}
+small{display:block;color:#71818c;margin-top:13px;line-height:1.5}
+footer{text-align:center;padding:25px;background:#123047;color:white;margin-top:50px}
+@media(max-width:700px){.layout{grid-template-columns:1fr}.fields{grid-template-columns:1fr}.full{grid-column:auto}}
+</style>
+</head>
+<body>
+<header><a class="logo" href="index.html">MedCare</a><nav><a href="index.html">Início</a><a href="especialidades.html">Especialidades</a><a href="equipa.html">Equipa</a><a href="marcacoes.html">Marcações</a><a href="contacto.html">Contacto</a></nav></header>
+<main>
+<div class="layout">
+<aside><span style="color:#a8e5dc;font-weight:bold">MARCAÇÃO DE CONSULTA</span><h2>Solicite o seu atendimento.</h2><p>Preencha o formulário com os dados necessários para a clínica analisar o seu pedido e responder sobre a disponibilidade.</p><p style="margin-top:25px"><strong>WhatsApp</strong><br>+258 87 879 2335</p><p style="margin-top:15px">O envio do pedido não representa uma consulta confirmada.</p></aside>
+<form id="booking">
+<h1>Pedido de marcação</h1>
+<p class="lead">Preencha os campos abaixo.</p>
+<div class="fields">
+<div><label for="name">Nome completo *</label><input id="name" required maxlength="100" placeholder="O seu nome"></div>
+<div><label for="phone">Telefone *</label><input id="phone" required type="tel" maxlength="25" placeholder="+258 ..."></div>
+<div><label for="specialty">Especialidade *</label><select id="specialty" required><option value="">Selecione</option><option>Medicina Geral</option><option>Pediatria</option><option>Saúde Materna</option><option>Odontologia</option><option>Nutrição</option><option>Análises Clínicas</option><option>Outra</option></select></div>
+<div><label for="professional">Profissional pretendido</label><input id="professional" placeholder="Opcional"></div>
+<div><label for="date">Data pretendida *</label><input id="date" type="date" required></div>
+<div><label for="time">Período preferido</label><select id="time"><option>Qualquer período</option><option>Manhã</option><option>Tarde</option></select></div>
+<div class="full"><label for="reason">Observação administrativa</label><textarea id="reason" maxlength="500" placeholder="Escreva apenas informação necessária para organizar o pedido. Não inclua dados médicos sensíveis."></textarea></div>
+<div class="full"><button type="submit">Enviar pedido pelo WhatsApp</button><small>O formulário abre o WhatsApp com a mensagem preparada. Terá de confirmar o envio na aplicação. Não introduza sintomas, diagnósticos ou informações clínicas confidenciais neste formulário.</small></div>
+</div>
+</form>
+</div>
+</main>
+<footer>MedCare Clínica | Pedido sujeito a confirmação.</footer>
+<script>
+const dateInput=document.getElementById('date');
+const today=new Date();dateInput.min=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);
+const params=new URLSearchParams(location.search);
+if(params.get('especialidade'))document.getElementById('specialty').value=params.get('especialidade');
+document.getElementById('booking').addEventListener('submit',function(e){
+e.preventDefault();
+const name=document.getElementById('name').value.trim();
+const phone=document.getElementById('phone').value.trim();
+const specialty=document.getElementById('specialty').value;
+const date=document.getElementById('date').value;
+if(!name||!phone||!specialty||!date){alert('Preencha todos os campos obrigatórios.');return}
+const message=`PEDIDO DE MARCAÇÃO - MEDCARE\nNome: ${name}\nTelefone: ${phone}\nEspecialidade: ${specialty}\nProfissional pretendido: ${document.getElementById('professional').value||'Não indicado'}\nData pretendida: ${date}\nPeríodo: ${document.getElementById('time').value}\nObservação: ${document.getElementById('reason').value||'Nenhuma'}\n\nSolicito confirmação da disponibilidade.`;
+window.open('https://wa.me/258878792335?text='+encodeURIComponent(message),'_blank');
+});
+</script>
+</body>
+</html>

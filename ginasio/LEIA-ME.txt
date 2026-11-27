@@ -1,0 +1,4 @@
+Projeto: Ginásio
+Pasta: ginasio
+Páginas recebidas: 4
+Os ficheiros originais estão guardados na pasta originais/.

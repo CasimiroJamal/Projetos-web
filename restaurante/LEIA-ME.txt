@@ -1,0 +1,5 @@
+Projeto: Restaurante
+Pasta: restaurante
+Páginas recebidas: 6
+Foi preservada uma segunda versão da página de encomendas como encomendas-alternativa.html.
+Os ficheiros originais estão guardados na pasta originais/.

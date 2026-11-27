@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Solicitar Orçamento | Eixo Engenharia</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:Arial,sans-serif;background:#ecece7;color:#202426;line-height:1.6}a{text-decoration:none;color:inherit}
+header{background:#171a1c;color:white;padding:20px 7%;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}.logo{font-size:21px;font-weight:900}.logo span{color:#f4c430}nav{display:flex;gap:20px;flex-wrap:wrap}nav a{font-size:13px;color:#ddd}
+.hero{background:#202426;color:white;padding:55px 8%}.hero small{color:#f4c430;letter-spacing:3px;font-weight:bold}.hero h1{font-size:clamp(35px,5vw,57px);line-height:1.1;margin:12px 0}.hero p{color:#c5c7c7;max-width:620px}
+.layout{max-width:1100px;margin:45px auto;padding:0 20px;display:grid;grid-template-columns:1.5fr .8fr;gap:25px}
+form,.contact{background:white;padding:30px;border:1px solid #ddd}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:17px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}label{font-size:13px;font-weight:bold}input,select,textarea{width:100%;padding:13px;border:1px solid #ccc;background:#fafafa;font:inherit;font-size:14px}textarea{min-height:130px;resize:vertical}input:focus,select:focus,textarea:focus{outline:2px solid #f4c430;border-color:#b58e13}.submit{margin-top:22px;background:#f4c430;color:#171a1c;border:0;padding:15px 22px;font-weight:bold;cursor:pointer;width:100%;font-size:15px}.contact{background:#171a1c;color:white;height:max-content}.contact h2{font-size:25px;margin-bottom:12px}.contact p{font-size:14px;color:#bbb;margin:12px 0}.contact strong{color:#f4c430}.notice{font-size:12px;color:#777;margin-top:15px}
+footer{background:#101213;color:#aaa;padding:28px 8%;font-size:13px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+@media(max-width:800px){.layout{grid-template-columns:1fr}}@media(max-width:540px){.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}form,.contact{padding:22px}}
+</style>
+</head>
+<body>
+<header><a class="logo" href="index.html">EIXO<span>.</span> ENGENHARIA</a><nav><a href="index.html">Início</a><a href="servicos.html">Serviços</a><a href="projetos.html">Projetos</a><a href="orcamento.html">Orçamento</a></nav></header>
+<section class="hero"><small>FALE CONNOSCO</small><h1>Conte-nos sobre a sua obra.</h1><p>Preencha os dados abaixo. A sua solicitação será organizada numa mensagem para WhatsApp, para que possa confirmar o envio.</p></section>
+<main class="layout">
+<form id="quoteForm">
+<h2 style="margin-bottom:22px">Dados do projeto</h2>
+<div class="form-grid">
+<div class="field"><label for="name">Nome completo *</label><input id="name" name="name" required maxlength="100" placeholder="O seu nome"></div>
+<div class="field"><label for="phone">Telefone *</label><input id="phone" name="phone" required type="tel" maxlength="25" placeholder="+258 ..."></div>
+<div class="field"><label for="email">Email</label><input id="email" name="email" type="email" maxlength="120" placeholder="nome@email.com"></div>
+<div class="field"><label for="service">Tipo de serviço *</label><select id="service" name="service" required><option value="">Selecione</option><option>Construção de edifícios</option><option>Obras de raiz</option><option>Remodelações</option><option>Manutenção de edifícios</option><option>Fiscalização e acompanhamento</option><option>Coordenação de obras</option><option>Levantamento de necessidades</option><option>Outro</option></select></div>
+<div class="field"><label for="location">Localização da obra *</label><input id="location" name="location" required maxlength="120" placeholder="Cidade, bairro ou distrito"></div>
+<div class="field"><label for="size">Dimensão aproximada</label><select id="size" name="size"><option>Não sei informar</option><option>Pequena</option><option>Média</option><option>Grande</option><option>Mais de um edifício</option></select></div>
+<div class="field"><label for="budget">Orçamento estimado (MZN)</label><select id="budget" name="budget"><option>Por definir</option><option>Até 50.000 MZN</option><option>50.000 a 200.000 MZN</option><option>200.000 a 500.000 MZN</option><option>500.000 a 1.000.000 MZN</option><option>Acima de 1.000.000 MZN</option></select></div>
+<div class="field"><label for="deadline">Prazo pretendido</label><select id="deadline" name="deadline"><option>Flexível</option><option>Urgente</option><option>Dentro de 1 mês</option><option>Dentro de 3 meses</option><option>Mais de 3 meses</option></select></div>
+<div class="field full"><label for="description">Descreva o projeto *</label><textarea id="description" name="description" required maxlength="1500" placeholder="Explique o que pretende construir, renovar ou melhorar..."></textarea></div>
+</div>
+<button class="submit" type="submit">Enviar pedido pelo WhatsApp</button>
+<p class="notice">Os campos com * são obrigatórios. Ao continuar, o WhatsApp será aberto com a mensagem preparada. Terá de confirmar o envio na aplicação.</p>
+</form>
+<aside class="contact">
+<h2>Vamos conversar sobre a sua obra.</h2>
+<p>Para uma primeira avaliação, partilhe a localização, o tipo de trabalho e os detalhes que já conhece.</p>
+<p><strong>WhatsApp</strong><br>+258 87 879 2335</p>
+<p><strong>Área de atendimento</strong><br>Moçambique — confirmar disponibilidade conforme a localização do projeto.</p>
+<p><strong>Próximo passo</strong><br>A equipa poderá solicitar informações adicionais, visita ao local ou documentação técnica, conforme a natureza do trabalho.</p>
+</aside>
+</main>
+<footer><span>EIXO. ENGENHARIA</span><span>+258 87 879 2335</span><span>Moçambique</span></footer>
+<script>
+const params=new URLSearchParams(location.search);
+const selected=params.get('servico');
+if(selected){
+ const select=document.getElementById('service');
+ const match=[...select.options].find(option=>option.text.toLowerCase()===selected.toLowerCase());
+ if(match)select.value=match.value;
+}
+document.getElementById('quoteForm').addEventListener('submit',function(event){
+ event.preventDefault();
+ if(!this.reportValidity())return;
+ const data=new FormData(this);
+ const message=[
+  'PEDIDO DE ORÇAMENTO — EIXO ENGENHARIA',
+  '',
+  'Nome: '+data.get('name'),
+  'Telefone: '+data.get('phone'),
+  'Email: '+(data.get('email')||'Não informado'),
+  'Serviço: '+data.get('service'),
+  'Localização: '+data.get('location'),
+  'Dimensão: '+data.get('size'),
+  'Orçamento estimado: '+data.get('budget'),
+  'Prazo: '+data.get('deadline'),
+  '',
+  'Descrição do projeto:',
+  data.get('description')
+ ].join('\n');
+ window.open('https://wa.me/258878792335?text='+encodeURIComponent(message),'_blank','noopener,noreferrer');
+});
+</script>
+</body>
+</html>

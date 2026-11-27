@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Catálogo de Cursos | SkillUp Academy</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;color:#25233b;background:#f7f6fc;line-height:1.6}
+header{background:#17152e;color:white;padding:18px 7%;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
+.logo{color:white;text-decoration:none;font-size:22px;font-weight:900}
+.logo span{color:#39a5ff}
+nav{display:flex;gap:17px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-size:13px}
+main{padding:55px 7%}
+.tag{color:#6654df;font-size:12px;letter-spacing:3px;font-weight:bold}
+h1{font:47px Georgia;margin:10px 0}
+.intro{color:#77758b;max-width:700px}
+.filters{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0}
+input,select{padding:13px;border:1px solid #ddd;background:white;min-width:200px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{background:white;border:1px solid #eceaf4;overflow:hidden}
+.card img{width:100%;height:190px;object-fit:cover}
+.content{padding:20px}
+.content small{color:#6654df;font-weight:bold}
+.content h2{font:24px Georgia;margin:8px 0}
+.content p{color:#77758b;font-size:14px;min-height:62px}
+.price{color:#6654df;font-weight:bold;font-size:19px;margin:10px 0}
+.btn{display:inline-block;background:#6654df;color:white;text-decoration:none;padding:11px 17px;font-weight:bold}
+.btn:hover{background:#5140c5}
+.empty{color:#77758b}
+footer{background:#17152e;color:white;padding:25px 7%;margin-top:50px;font-size:13px}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:550px){.grid{grid-template-columns:1fr}h1{font-size:37px}main{padding:35px 5%}}
+</style>
+</head>
+<body>
+<header>
+<a class="logo" href="index.html">SKILLUP <span>ACADEMY</span></a>
+<nav><a href="index.html">Início</a><a href="cursos.html">Cursos</a><a href="curso.html">Detalhes</a><a href="inscricao.html">Inscrição</a><a href="contacto.html">Contacto</a></nav>
+</header>
+<main>
+<div class="tag">CATÁLOGO DE FORMAÇÃO</div>
+<h1>Encontre o seu próximo curso.</h1>
+<p class="intro">Pesquise por nome ou selecione uma área de formação para encontrar opções adequadas aos seus objetivos.</p>
+<div class="filters">
+<input id="search" type="search" placeholder="Pesquisar cursos...">
+<select id="category">
+<option value="all">Todas as áreas</option>
+<option value="tecnologia">Tecnologia</option>
+<option value="negocios">Negócios</option>
+<option value="marketing">Marketing</option>
+<option value="design">Design</option>
+<option value="desenvolvimento">Desenvolvimento</option>
+</select>
+</div>
+<div class="grid" id="catalog">
+<article class="card" data-category="tecnologia" data-name="informática essencial">
+<img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=700&q=80" alt="Informática">
+<div class="content"><small>TECNOLOGIA</small><h2>Informática Essencial</h2><p>Fundamentos de computador, ficheiros, Internet e ferramentas de produtividade.</p><div class="price">1.500 MZN</div><a class="btn" href="curso.html?id=informatica">Ver detalhes</a></div>
+</article>
+<article class="card" data-category="negocios" data-name="gestão de pequenos negócios">
+<img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=700&q=80" alt="Gestão">
+<div class="content"><small>NEGÓCIOS</small><h2>Gestão de Pequenos Negócios</h2><p>Planeamento, organização, atendimento e controlo básico.</p><div class="price">2.000 MZN</div><a class="btn" href="curso.html?id=gestao">Ver detalhes</a></div>
+</article>
+<article class="card" data-category="marketing" data-name="marketing digital">
+<img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=700&q=80" alt="Marketing">
+<div class="content"><small>MARKETING</small><h2>Marketing Digital</h2><p>Estratégias de comunicação, redes sociais e presença digital.</p><div class="price">1.800 MZN</div><a class="btn" href="curso.html?id=marketing">Ver detalhes</a></div>
+</article>
+<article class="card" data-category="design" data-name="design gráfico">
+<img src="https://images.unsplash.com/photo-1626785774573-4b799315345d?auto=format&fit=crop&w=700&q=80" alt="Design gráfico">
+<div class="content"><small>DESIGN</small><h2>Design Gráfico</h2><p>Princípios de composição, cores e criação de materiais visuais.</p><div class="price">2.200 MZN</div><a class="btn" href="curso.html?id=design">Ver detalhes</a></div>
+</article>
+<article class="card" data-category="desenvolvimento" data-name="criação de websites">
+<img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=700&q=80" alt="Desenvolvimento web">
+<div class="content"><small>DESENVOLVIMENTO</small><h2>Criação de Websites</h2><p>Introdução a HTML, CSS e construção de páginas responsivas.</p><div class="price">2.500 MZN</div><a class="btn" href="curso.html?id=web">Ver detalhes</a></div>
+</article>
+<article class="card" data-category="negocios" data-name="empreendedorismo">
+<img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=700&q=80" alt="Empreendedorismo">
+<div class="content"><small>NEGÓCIOS</small><h2>Empreendedorismo</h2><p>Da identificação de oportunidades à estruturação de uma ideia.</p><div class="price">1.700 MZN</div><a class="btn" href="curso.html?id=empreendedorismo">Ver detalhes</a></div>
+</article>
+</div>
+</main>
+<footer>SKILLUP ACADEMY — Formação Online | +258 87 879 2335</footer>
+<script>
+const search=document.getElementById("search");
+const category=document.getElementById("category");
+const cards=[...document.querySelectorAll(".card")];
+function filter(){
+const term=search.value.toLowerCase().trim();
+const cat=category.value;
+cards.forEach(card=>{
+const matchName=card.dataset.name.includes(term);
+const matchCat=cat==="all"||card.dataset.category===cat;
+card.style.display=matchName&&matchCat?"block":"none";
+});
+}
+search.addEventListener("input",filter);
+category.addEventListener("change",filter);
+</script>
+</body>
+</html>

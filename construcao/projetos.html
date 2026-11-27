@@ -1,0 +1,51 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Projetos | Eixo Engenharia</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:Arial,sans-serif;background:#171a1c;color:white;line-height:1.6}a{text-decoration:none;color:inherit}
+header{padding:20px 7%;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-bottom:1px solid #383d3e}.logo{font-size:21px;font-weight:900}.logo span{color:#f4c430}nav{display:flex;gap:20px;flex-wrap:wrap}nav a{font-size:13px;color:#ccc}
+.intro{padding:75px 8% 45px}.intro small{color:#f4c430;letter-spacing:3px;font-weight:bold}.intro h1{font-size:clamp(38px,6vw,68px);line-height:1.08;max-width:800px;margin:15px 0}.intro p{max-width:650px;color:#bbb}
+main{padding:20px 8% 85px}.filters{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0 35px}.filters button{border:1px solid #555;background:transparent;color:white;padding:11px 17px;cursor:pointer}.filters button.active,.filters button:hover{background:#f4c430;color:#171a1c;border-color:#f4c430}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.item{background:#252a2c;overflow:hidden}.item[hidden]{display:none}.item img{width:100%;height:250px;object-fit:cover;display:block;filter:saturate(.8);transition:.35s}.item:hover img{transform:scale(1.04)}.info{padding:22px}.info small{color:#f4c430;font-size:11px;letter-spacing:2px}.info h2{font-size:21px;margin:7px 0}.info p{font-size:13px;color:#bbb}
+.disclaimer{margin-top:35px;padding:20px;border:1px solid #484d4e;color:#bbb;font-size:13px}
+footer{padding:30px 8%;background:#101213;color:#aaa;display:flex;justify-content:space-between;flex-wrap:wrap;gap:15px;font-size:13px}
+@media(max-width:850px){.gallery{grid-template-columns:1fr 1fr}}@media(max-width:560px){.gallery{grid-template-columns:1fr}.item img{height:230px}main{padding-left:6%;padding-right:6%}}
+</style>
+</head>
+<body>
+<header><a class="logo" href="index.html">EIXO<span>.</span> ENGENHARIA</a><nav><a href="index.html">Início</a><a href="servicos.html">Serviços</a><a href="projetos.html">Projetos</a><a href="orcamento.html">Orçamento</a></nav></header>
+<section class="intro"><small>PORTFÓLIO</small><h1>Espaços pensados para durar.</h1><p>Uma seleção visual de categorias de projetos. Utilize esta página para apresentar obras reais, fotografias próprias e descrições autorizadas.</p></section>
+<main>
+<div class="filters">
+<button class="active" data-filter="todos">Todos</button>
+<button data-filter="residencial">Residencial</button>
+<button data-filter="comercial">Comercial</button>
+<button data-filter="obra">Obras e estruturas</button>
+</div>
+<div class="gallery">
+<article class="item" data-category="residencial"><img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=900&q=80" alt="Casa contemporânea"><div class="info"><small>RESIDENCIAL</small><h2>Habitação contemporânea</h2><p>Exemplo ilustrativo de categoria para projetos residenciais.</p></div></article>
+<article class="item" data-category="comercial"><img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=80" alt="Escritório moderno"><div class="info"><small>COMERCIAL</small><h2>Espaço de escritórios</h2><p>Exemplo ilustrativo de categoria para espaços comerciais.</p></div></article>
+<article class="item" data-category="obra"><img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=900&q=80" alt="Obra de construção"><div class="info"><small>OBRAS E ESTRUTURAS</small><h2>Execução de obra</h2><p>Exemplo ilustrativo de apresentação de trabalhos de construção.</p></div></article>
+<article class="item" data-category="residencial"><img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=900&q=80" alt="Sala residencial"><div class="info"><small>RESIDENCIAL</small><h2>Renovação de interiores</h2><p>Exemplo ilustrativo de remodelação e melhoria de espaços.</p></div></article>
+<article class="item" data-category="comercial"><img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=80" alt="Edifício comercial"><div class="info"><small>COMERCIAL</small><h2>Edifício empresarial</h2><p>Exemplo ilustrativo de categoria para edifícios comerciais.</p></div></article>
+<article class="item" data-category="obra"><img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=900&q=80" alt="Estrutura de construção"><div class="info"><small>OBRAS E ESTRUTURAS</small><h2>Estrutura em construção</h2><p>Exemplo ilustrativo de acompanhamento de execução.</p></div></article>
+</div>
+<div class="disclaimer">As imagens e descrições desta demonstração não comprovam trabalhos realizados pela empresa. Substitua-as por fotografias e informações verdadeiras antes da publicação.</div>
+</main>
+<footer><span>EIXO. ENGENHARIA</span><span>Contacto: +258 87 879 2335</span><span><a href="orcamento.html">Solicitar orçamento</a></span></footer>
+<script>
+const buttons=document.querySelectorAll('[data-filter]');
+const items=document.querySelectorAll('.item');
+buttons.forEach(button=>button.addEventListener('click',()=>{
+buttons.forEach(b=>b.classList.remove('active'));
+button.classList.add('active');
+const filter=button.dataset.filter;
+items.forEach(item=>item.hidden=filter!=='todos'&&item.dataset.category!==filter);
+}));
+</script>
+</body>
+</html>

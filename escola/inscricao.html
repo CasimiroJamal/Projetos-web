@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inscrição | Horizonte Academy</title>
+<style>
+:root{--blue:#163e70;--dark:#102c50;--orange:#ef8a35}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f3f6fa;color:#29394b;line-height:1.6}
+a{text-decoration:none;color:inherit}
+.top{background:var(--dark);color:white;padding:9px 7%;font-size:12px}
+.nav{background:white;padding:18px 7%;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:24px;font-weight:900;color:var(--blue)}
+.logo span{color:var(--orange)}
+.links{display:flex;gap:22px;font-size:14px}
+.hero{background:var(--blue);color:white;padding:48px 7%}
+.hero small{color:#ffb56e;letter-spacing:3px;text-transform:uppercase}
+.hero h1{font-size:40px;margin:8px 0}
+.hero p{color:#dbe6f3}
+.wrap{max-width:850px;margin:40px auto;padding:0 20px}
+.form{background:white;padding:32px;border:1px solid #e8edf2;box-shadow:0 7px 24px #00000008}
+.form h2{color:var(--blue);font-size:25px;margin-bottom:5px}
+.form>p{font-size:13px;color:#788697;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.field label{display:block;font-size:12px;font-weight:bold;margin:12px 0 6px}
+.field input,.field select,.field textarea{width:100%;padding:13px;border:1px solid #dce2e8;font:14px Arial;background:white}
+.field textarea{min-height:110px;resize:vertical}
+.full{grid-column:1/-1}
+.btn{width:100%;padding:15px;background:var(--orange);color:white;border:0;margin-top:22px;font-weight:bold;cursor:pointer}
+.hint{font-size:11px;color:#8793a0;margin-top:11px}
+.footer{background:var(--dark);color:#d4dfeb;padding:28px 7%;margin-top:50px;font-size:13px}
+@media(max-width:650px){.nav{align-items:flex-start;flex-direction:column;gap:12px}.links{flex-wrap:wrap}.grid{grid-template-columns:1fr}.full{grid-column:auto}.hero h1{font-size:34px}.form{padding:22px}}
+</style>
+</head>
+<body>
+<div class="top">Inscrições e informações | +258 87 879 2335</div>
+<nav class="nav"><a class="logo" href="index.html">HORIZONTE <span>ACADEMY</span></a><div class="links"><a href="index.html">Início</a><a href="cursos.html">Cursos</a><a href="contacto.html">Contactos</a></div></nav>
+<header class="hero"><small>Faça parte da nossa comunidade</small><h1>Pedido de inscrição</h1><p>Preencha os seus dados para receber informações sobre o curso escolhido.</p></header>
+<main class="wrap">
+<form class="form" id="registration">
+<h2>Dados do candidato</h2>
+<p>O envio é um pedido de inscrição. A instituição deverá confirmar a vaga, o calendário e as condições.</p>
+<div class="grid">
+<div class="field"><label for="name">Nome completo *</label><input id="name" required placeholder="Nome e apelido"></div>
+<div class="field"><label for="phone">Telefone / WhatsApp *</label><input id="phone" type="tel" required placeholder="+258 ..."></div>
+<div class="field"><label for="email">E-mail</label><input id="email" type="email" placeholder="nome@email.com"></div>
+<div class="field"><label for="course">Curso pretendido *</label><select id="course" required><option value="">Selecione o curso</option><option>Excel para o Trabalho</option><option>Informática Básica</option><option>Gestão e Administração</option><option>Eletricidade Básica</option><option>Marketing Digital</option><option>Word e PowerPoint</option><option>Outro curso</option></select></div>
+<div class="field"><label for="mode">Modalidade preferida</label><select id="mode"><option>Presencial</option><option>Online</option><option>Indiferente</option></select></div>
+<div class="field"><label for="availability">Disponibilidade</label><select id="availability"><option>Manhã</option><option>Tarde</option><option>Noite</option><option>Fim de semana</option><option>Flexível</option></select></div>
+<div class="field full"><label for="notes">Informações adicionais</label><textarea id="notes" placeholder="Indique dúvidas ou objetivos que pretende alcançar..."></textarea></div>
+</div>
+<button class="btn" type="submit">Enviar pedido pelo WhatsApp</button>
+<p class="hint">O WhatsApp será aberto com a mensagem preenchida. Confirme os dados e envie a mensagem na aplicação.</p>
+</form>
+</main>
+<footer class="footer">HORIZONTE ACADEMY · Moçambique · +258 87 879 2335</footer>
+<script>
+const params=new URLSearchParams(location.search);
+if(params.get("curso"))document.getElementById("course").value=params.get("curso");
+document.getElementById("registration").addEventListener("submit",function(e){
+e.preventDefault();
+const name=document.getElementById("name").value.trim(),phone=document.getElementById("phone").value.trim(),email=document.getElementById("email").value.trim(),course=document.getElementById("course").value,mode=document.getElementById("mode").value,availability=document.getElementById("availability").value,notes=document.getElementById("notes").value.trim();
+if(!name||!phone||!course){alert("Preencha os campos obrigatórios.");return;}
+const message=`PEDIDO DE INSCRIÇÃO - HORIZONTE ACADEMY\n\nNome: ${name}\nTelefone: ${phone}\nE-mail: ${email||"Não indicado"}\nCurso: ${course}\nModalidade: ${mode}\nDisponibilidade: ${availability}\nInformações adicionais: ${notes||"Nenhuma"}\n\nSolicito informações sobre vagas, calendário e condições.`;
+window.open("https://wa.me/258878792335?text="+encodeURIComponent(message),"_blank","noopener");
+});
+</script>
+</body>
+</html>

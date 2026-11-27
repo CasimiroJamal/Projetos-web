@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Driveway Rentals | Rent-a-Car</title>
+<style>
+:root{--navy:#101d32;--gold:#c8a45d;--cream:#f5f3ee;--ink:#18263a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.6}
+header{height:auto;padding:20px 7%;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;background:var(--navy);color:white}
+.logo{font-size:23px;font-weight:900;letter-spacing:1px;color:white;text-decoration:none}
+.logo span{color:var(--gold)}
+nav{display:flex;gap:19px;flex-wrap:wrap}
+nav a{color:#e8edf4;text-decoration:none;font-size:13px;font-weight:bold}
+nav a:hover{color:var(--gold)}
+.hero{min-height:590px;padding:85px 7%;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:40px;background:linear-gradient(110deg,#101d32 0%,#1d3451 65%,#263c55);color:white;overflow:hidden}
+.eyebrow{color:var(--gold);font-weight:bold;letter-spacing:3px;font-size:12px}
+.hero h1{font-size:clamp(42px,6vw,70px);line-height:1.02;margin:20px 0}
+.hero p{max-width:560px;color:#d0d9e4;font-size:17px}
+.actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-block;background:var(--gold);color:#101d32;padding:14px 23px;text-decoration:none;font-weight:900;border-radius:4px}
+.btn.outline{background:transparent;color:white;border:1px solid #ffffff70}
+.car-art{height:320px;position:relative;display:flex;align-items:center;justify-content:center}
+.car-art:before{content:"";position:absolute;width:90%;height:130px;background:#c8a45d22;border-radius:50%;filter:blur(25px)}
+.car{position:relative;width:100%;height:110px;background:linear-gradient(165deg,#f5f6f7,#8797a8 55%,#34465a);border-radius:70px 100px 28px 28px;transform:skewX(-8deg);box-shadow:0 30px 35px #0006}
+.car:before{content:"";position:absolute;left:24%;top:-64px;width:48%;height:80px;background:linear-gradient(140deg,#d8e0e8,#52677e);clip-path:polygon(20% 0,78% 0,100% 100%,0 100%);border-radius:35px 35px 0 0}
+.car:after{content:"";position:absolute;left:29%;top:-48px;width:42%;height:53px;background:linear-gradient(120deg,#152c45,#48617b);clip-path:polygon(20% 0,78% 0,100% 100%,0 100%)}
+.wheel{position:absolute;bottom:-25px;width:62px;height:62px;border-radius:50%;background:radial-gradient(circle,#aab4bd 0 20%,#1b2635 22% 55%,#05090f 57%);border:5px solid #202b39}
+.wheel.one{left:17%}.wheel.two{right:15%}
+main{padding:75px 7%}
+.heading{text-align:center;max-width:650px;margin:0 auto 40px}
+.heading h2{font-size:34px;margin-bottom:10px}
+.heading p{color:#687482}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.feature{padding:28px;background:var(--cream);border-bottom:3px solid var(--gold)}
+.feature small{color:#9b7839;font-weight:900;letter-spacing:2px}
+.feature h3{font-size:21px;margin:12px 0 7px}
+.feature p{color:#687482;font-size:14px}
+.callout{background:#eae5d9;padding:45px 7%;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.callout h2{font-size:30px;max-width:550px}
+.callout a{background:var(--navy);color:white;padding:14px 22px;text-decoration:none;font-weight:bold}
+footer{background:#0b1423;color:#d3dce7;padding:35px 7%;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer a{color:var(--gold);text-decoration:none}
+@media(max-width:800px){.hero{grid-template-columns:1fr;padding-top:65px}.car-art{height:230px}.features{grid-template-columns:1fr 1fr}}
+@media(max-width:550px){.features{grid-template-columns:1fr}header{padding:18px 5%}.hero,main{padding-left:5%;padding-right:5%}}
+</style>
+</head>
+<body>
+<header>
+<a class="logo" href="index.html">DRIVEWAY <span>RENTALS</span></a>
+<nav><a href="index.html">Início</a><a href="viaturas.html">Viaturas</a><a href="servicos.html">Serviços</a><a href="reservas.html">Reservas</a><a href="contacto.html">Contacto</a></nav>
+</header>
+<section class="hero">
+<div>
+<div class="eyebrow">MOBILIDADE AO SEU RITMO</div>
+<h1>O caminho certo começa com a viatura certa.</h1>
+<p>Aluguer de viaturas para viagens, negócios, deslocações e necessidades especiais. Consulte a frota e solicite uma proposta.</p>
+<div class="actions"><a class="btn" href="reservas.html">Solicitar reserva</a><a class="btn outline" href="viaturas.html">Explorar viaturas</a></div>
+</div>
+<div class="car-art"><div class="car"><i class="wheel one"></i><i class="wheel two"></i></div></div>
+</section>
+<main>
+<div class="heading"><h2>Aluguer simples. Mais liberdade.</h2><p>Uma experiência de mobilidade organizada, com condições explicadas antes da confirmação.</p></div>
+<div class="features">
+<article class="feature"><small>01 / ESCOLHA</small><h3>Viaturas para diferentes necessidades</h3><p>Consulte modelos, características, capacidade e disponibilidade da frota.</p></article>
+<article class="feature"><small>02 / FLEXIBILIDADE</small><h3>Períodos de aluguer</h3><p>Solicite propostas para aluguer diário, semanal ou mensal, conforme a oferta.</p></article>
+<article class="feature"><small>03 / ATENDIMENTO</small><h3>Reserva assistida</h3><p>Envie os dados da sua viagem e receba confirmação das condições por WhatsApp.</p></article>
+</div>
+</main>
+<section class="callout"><h2>Já sabe quando precisa da sua próxima viatura?</h2><a href="reservas.html">Pedir uma proposta</a></section>
+<footer><div><strong>DRIVEWAY RENTALS</strong><br><small>Website demonstrativo. Dados e frota ilustrativos.</small></div><div><a href="contacto.html">Contactos</a><br><small>WhatsApp: +258 87 879 2335</small></div></footer>
+</body>
+</html>

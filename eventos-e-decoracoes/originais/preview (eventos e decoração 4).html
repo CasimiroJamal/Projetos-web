@@ -1,0 +1,80 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Solicitar Orçamento | Éclat Eventos</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f8f3ed;color:#403438}
+a{text-decoration:none;color:inherit}
+header{background:#562b3b;color:white;padding:20px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
+.logo{font: bold 23px Georgia,serif;letter-spacing:2px}nav{display:flex;gap:20px;flex-wrap:wrap}nav a{font-size:13px}
+main{max-width:1050px;margin:auto;padding:55px 22px}
+.layout{display:grid;grid-template-columns:.8fr 1.2fr;gap:25px;align-items:start}
+aside{background:#562b3b;color:white;padding:30px;border-radius:5px}
+aside h2{font:30px Georgia,serif;margin:15px 0}
+aside p{font-size:14px;line-height:1.8;color:#eadde0}
+form{background:white;padding:30px;border:1px solid #e9ded5;border-radius:5px}
+h1{font:36px Georgia,serif;color:#562b3b;margin-bottom:8px}
+.lead{color:#827579;font-size:14px;line-height:1.7;margin-bottom:25px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label{display:block;font-weight:bold;font-size:13px;margin-bottom:7px;color:#59474c}
+input,select,textarea{width:100%;padding:13px;border:1px solid #e0d6ce;border-radius:4px;font:14px Arial,sans-serif}
+textarea{min-height:105px;resize:vertical}
+.full{grid-column:1/-1}
+button{width:100%;padding:15px;background:#562b3b;color:white;border:0;font-weight:bold;cursor:pointer;border-radius:4px}
+button:hover{background:#714456}
+small{display:block;color:#827579;font-size:11px;line-height:1.6;margin-top:12px}
+footer{background:#281720;color:white;text-align:center;padding:28px;margin-top:50px}
+@media(max-width:720px){.layout{grid-template-columns:1fr}.fields{grid-template-columns:1fr}.full{grid-column:auto}}
+</style>
+</head>
+<body>
+<header><a class="logo" href="index.html">ÉCLAT EVENTOS</a><nav><a href="index.html">Início</a><a href="servicos.html">Serviços</a><a href="galeria.html">Galeria</a><a href="orcamento.html">Orçamento</a></nav></header>
+<main>
+<div class="layout">
+<aside>
+<span style="color:#e2bd85;font-size:11px;letter-spacing:2px;font-weight:bold">O SEU EVENTO COMEÇA AQUI</span>
+<h2>Conte-nos o que está a planear.</h2>
+<p>Partilhe os detalhes da sua celebração. Com essas informações, poderemos compreender melhor o projeto e preparar uma proposta inicial.</p>
+<p style="margin-top:25px"><strong>Contacto direto</strong><br>WhatsApp: +258 87 879 2335</p>
+<p style="margin-top:20px">O orçamento final depende dos serviços, materiais, local e disponibilidade.</p>
+</aside>
+<form id="quoteForm">
+<h1>Solicitar orçamento</h1>
+<p class="lead">Os campos assinalados com * são obrigatórios.</p>
+<div class="fields">
+<div><label for="name">Nome completo *</label><input id="name" required maxlength="100" placeholder="O seu nome"></div>
+<div><label for="phone">Telefone *</label><input id="phone" type="tel" required maxlength="25" placeholder="+258 ..."></div>
+<div><label for="type">Tipo de evento *</label><select id="type" required><option value="">Selecionar</option><option>Casamento</option><option>Aniversário</option><option>Evento corporativo</option><option>Batizado</option><option>Festa familiar</option><option>Aluguer de materiais</option><option>Outro</option></select></div>
+<div><label for="date">Data do evento *</label><input id="date" type="date" required></div>
+<div><label for="guests">Número de convidados</label><input id="guests" type="number" min="1" max="10000" placeholder="Ex.: 100"></div>
+<div><label for="budget">Orçamento estimado</label><select id="budget"><option value="">Prefiro conversar</option><option>Até 10.000 MZN</option><option>10.000 a 30.000 MZN</option><option>30.000 a 60.000 MZN</option><option>60.000 a 100.000 MZN</option><option>Acima de 100.000 MZN</option></select></div>
+<div class="full"><label for="location">Local do evento</label><input id="location" maxlength="150" placeholder="Cidade, bairro ou espaço"></div>
+<div class="full"><label for="details">Descreva a sua ideia *</label><textarea id="details" required maxlength="1000" placeholder="Conte-nos sobre o estilo, decoração e serviços que procura..."></textarea></div>
+<div class="full"><button type="submit">Enviar pedido pelo WhatsApp</button><small>Este formulário prepara uma mensagem e abre o WhatsApp. O pedido só será enviado quando confirmar na aplicação. Os valores apresentados são faixas de referência ilustrativas, não preços oficiais.</small></div>
+</div>
+</form>
+</div>
+</main>
+<footer>Éclat Eventos | WhatsApp: +258 87 879 2335</footer>
+<script>
+const date=document.getElementById('date');
+const now=new Date();
+date.min=new Date(now.getTime()-now.getTimezoneOffset()*60000).toISOString().slice(0,10);
+const params=new URLSearchParams(location.search);
+if(params.get('tipo'))document.getElementById('type').value=params.get('tipo');
+document.getElementById('quoteForm').addEventListener('submit',function(e){
+e.preventDefault();
+const name=document.getElementById('name').value.trim();
+const phone=document.getElementById('phone').value.trim();
+const type=document.getElementById('type').value;
+const eventDate=document.getElementById('date').value;
+const details=document.getElementById('details').value.trim();
+if(!name||!phone||!type||!eventDate||!details){alert('Preencha os campos obrigatórios.');return}
+const message=`PEDIDO DE ORÇAMENTO - ÉCLAT EVENTOS\nNome: ${name}\nTelefone: ${phone}\nEvento: ${type}\nData: ${eventDate}\nConvidados: ${document.getElementById('guests').value||'Não indicado'}\nOrçamento: ${document.getElementById('budget').value||'A combinar'}\nLocal: ${document.getElementById('location').value||'A definir'}\nDetalhes: ${details}`;
+window.open('https://wa.me/258878792335?text='+encodeURIComponent(message),'_blank');
+});
+</script>
+</body>
+</html>

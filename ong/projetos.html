@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Projetos | Impacto Vivo</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f4f7f5;color:#203438;line-height:1.6}
+header{background:#123b45;color:white;padding:18px 7%;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
+.logo{color:white;text-decoration:none;font-size:22px;font-weight:900}
+.logo span{color:#e47759}
+nav{display:flex;gap:18px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-size:13px}
+main{padding:55px 7%}
+.tag{color:#e47759;font-size:12px;letter-spacing:3px;font-weight:bold}
+h1{font:48px Georgia;margin:10px 0}
+.intro{color:#687b7b;max-width:650px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin:30px 0}
+.filters button{padding:11px 17px;border:1px solid #1e6570;background:white;color:#1e6570;cursor:pointer}
+.filters button.active,.filters button:hover{background:#1e6570;color:white}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.project{background:white;box-shadow:0 5px 20px #163a4010;overflow:hidden}
+.project img{width:100%;height:210px;object-fit:cover}
+.content{padding:22px}
+.category{color:#e47759;font-size:11px;font-weight:bold;text-transform:uppercase;letter-spacing:1px}
+.content h2{font:25px Georgia;margin:8px 0}
+.content p{color:#687b7b;font-size:14px}
+.content a{display:inline-block;color:#1e6570;font-weight:bold;margin-top:16px}
+.empty{color:#687b7b;padding:20px}
+footer{background:#123b45;color:white;padding:25px 7%;margin-top:50px;font-size:13px}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:550px){.grid{grid-template-columns:1fr}h1{font-size:38px}main{padding:35px 5%}}
+</style>
+</head>
+<body>
+<header>
+<a class="logo" href="index.html">IMPACTO <span>VIVO</span></a>
+<nav><a href="index.html">Início</a><a href="projetos.html">Projetos</a><a href="participar.html">Participar</a><a href="contacto.html">Contacto</a></nav>
+</header>
+<main>
+<div class="tag">O QUE FAZEMOS</div>
+<h1>Projetos com propósito.</h1>
+<p class="intro">Conheça algumas áreas de intervenção que uma organização pode apresentar. Os exemplos abaixo são ilustrativos e devem ser substituídos por projetos reais.</p>
+<div class="filters">
+<button class="active" data-filter="all">Todos</button>
+<button data-filter="educacao">Educação</button>
+<button data-filter="saude">Saúde</button>
+<button data-filter="inclusao">Inclusão</button>
+<button data-filter="ambiente">Ambiente</button>
+</div>
+<div class="grid" id="projects">
+<article class="project" data-category="educacao">
+<img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=800&q=80" alt="Atividade educativa">
+<div class="content"><span class="category">Educação</span><h2>Aprender para crescer</h2><p>Iniciativas de apoio escolar, leitura e capacitação para jovens.</p><a href="participar.html?interesse=Projeto%20de%20educacao">Participar no projeto</a></div>
+</article>
+<article class="project" data-category="saude">
+<img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=800&q=80" alt="Ação de saúde">
+<div class="content"><span class="category">Saúde</span><h2>Comunidade informada</h2><p>Sensibilização e educação comunitária sobre prevenção e bem-estar.</p><a href="participar.html?interesse=Projeto%20de%20saude">Participar no projeto</a></div>
+</article>
+<article class="project" data-category="inclusao">
+<img src="https://images.unsplash.com/photo-1531206715517-5c0ba140b2b8?auto=format&fit=crop&w=800&q=80" alt="Grupo de voluntários">
+<div class="content"><span class="category">Inclusão</span><h2>Todos têm lugar</h2><p>Promoção da participação e de oportunidades para diferentes grupos sociais.</p><a href="participar.html?interesse=Projeto%20de%20inclusao">Participar no projeto</a></div>
+</article>
+<article class="project" data-category="ambiente">
+<img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=800&q=80" alt="Proteção ambiental">
+<div class="content"><span class="category">Ambiente</span><h2>Comunidade sustentável</h2><p>Educação ambiental, limpeza comunitária e proteção dos espaços comuns.</p><a href="participar.html?interesse=Projeto%20ambiental">Participar no projeto</a></div>
+</article>
+<article class="project" data-category="educacao">
+<img src="https://images.unsplash.com/photo-1529390079861-591de354faf5?auto=format&fit=crop&w=800&q=80" alt="Formação de jovens">
+<div class="content"><span class="category">Educação</span><h2>Competências para o futuro</h2><p>Formação prática e partilha de conhecimentos para jovens e adultos.</p><a href="participar.html?interesse=Capacitacao">Participar no projeto</a></div>
+</article>
+<article class="project" data-category="inclusao">
+<img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=800&q=80" alt="Ação comunitária">
+<div class="content"><span class="category">Inclusão</span><h2>Rede de apoio local</h2><p>Mobilização de pessoas e parceiros para responder a necessidades comunitárias.</p><a href="participar.html?interesse=Rede%20de%20apoio">Participar no projeto</a></div>
+</article>
+</div>
+</main>
+<footer>IMPACTO VIVO — Projetos sociais | +258 87 879 2335</footer>
+<script>
+const buttons=document.querySelectorAll("[data-filter]");
+const cards=document.querySelectorAll(".project");
+buttons.forEach(button=>button.addEventListener("click",()=>{
+buttons.forEach(b=>b.classList.remove("active"));
+button.classList.add("active");
+const filter=button.dataset.filter;
+cards.forEach(card=>card.style.display=filter==="all"||card.dataset.category===filter?"block":"none");
+}));
+</script>
+</body>
+</html>

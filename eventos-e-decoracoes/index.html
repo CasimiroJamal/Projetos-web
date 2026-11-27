@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Éclat Eventos | Decoração e Organização</title>
+<style>
+:root{--wine:#562b3b;--gold:#bd9660;--cream:#f7f1e9;--ink:#352b2c}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;color:var(--ink);background:#fff}
+a{text-decoration:none;color:inherit}
+header{background:var(--wine);color:#fff;padding:20px 6%;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.logo{font-size:25px;letter-spacing:2px;font-weight:bold}
+.logo span{color:#e2bd85}
+nav{display:flex;gap:22px;flex-wrap:wrap}
+nav a{font:13px Arial,sans-serif}
+nav a:hover{color:#e2bd85}
+.hero{min-height:570px;background:linear-gradient(90deg,#281720d9,#28172055),url('https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1800&q=85') center/cover;display:flex;align-items:center;color:white}
+.hero-content{max-width:1150px;width:100%;margin:auto;padding:80px 25px}
+.hero small,.eyebrow{color:#e5c18e;letter-spacing:3px;text-transform:uppercase;font:700 11px Arial,sans-serif}
+h1{font-size:clamp(42px,6vw,75px);max-width:750px;line-height:1.08;margin:20px 0}
+.hero p{font:16px Arial,sans-serif;max-width:530px;line-height:1.8;color:#eee}
+.btn{display:inline-block;background:var(--gold);color:#fff;padding:15px 23px;margin-top:25px;font:700 13px Arial,sans-serif;border-radius:3px}
+.section{max-width:1150px;margin:auto;padding:80px 25px}
+.section h2{font-size:clamp(30px,4vw,45px);color:var(--wine);margin:12px 0}
+.section-intro{font:15px Arial,sans-serif;color:#817477;max-width:650px;line-height:1.8}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:35px}
+.card{background:var(--cream);padding:30px;border-bottom:3px solid var(--gold)}
+.card h3{font-size:22px;color:var(--wine);margin:12px 0}
+.card p{font:14px Arial,sans-serif;line-height:1.8;color:#75696c}
+.card a{display:inline-block;margin-top:18px;color:var(--wine);font:700 12px Arial,sans-serif}
+.gallery{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:12px;margin-top:30px}
+.gallery img{width:100%;height:260px;object-fit:cover}
+.gallery img:first-child{height:100%;grid-row:span 2}
+.cta{background:var(--wine);color:#fff}
+.cta .section{display:flex;justify-content:space-between;align-items:center;gap:25px}
+.cta h2{color:#fff;max-width:650px}
+.cta p{font:14px Arial,sans-serif;color:#e5d9dc}
+footer{background:#281720;color:#eee;padding:35px 6%;font:13px Arial,sans-serif}
+.foot{max-width:1150px;margin:auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+@media(max-width:750px){.cards{grid-template-columns:1fr 1fr}.gallery{grid-template-columns:1fr 1fr}.gallery img:first-child{grid-row:auto;height:260px}.cta .section{display:block}}
+@media(max-width:500px){.cards,.gallery{grid-template-columns:1fr}.hero{min-height:500px}}
+</style>
+</head>
+<body>
+<header>
+<a class="logo" href="index.html">ÉCLAT <span>EVENTOS</span></a>
+<nav>
+<a href="index.html">Início</a>
+<a href="servicos.html">Serviços</a>
+<a href="galeria.html">Galeria</a>
+<a href="orcamento.html">Orçamento</a>
+</nav>
+</header>
+
+<section class="hero">
+<div class="hero-content">
+<small>Momentos que merecem ser inesquecíveis</small>
+<h1>Transformamos ocasiões em experiências especiais.</h1>
+<p>Planeamento, decoração e organização de eventos com atenção aos detalhes, criatividade e elegância.</p>
+<a class="btn" href="orcamento.html">Solicitar orçamento</a>
+</div>
+</section>
+
+<section class="section">
+<span class="eyebrow" style="color:#bd9660">O que fazemos</span>
+<h2>Criamos ambientes com identidade.</h2>
+<p class="section-intro">Cada celebração tem uma história. Trabalhamos para transformar a sua ideia num ambiente acolhedor, bonito e adequado à ocasião.</p>
+<div class="cards">
+<article class="card"><h3>Casamentos</h3><p>Decoração de cerimónias, receções e ambientes especiais para celebrar o amor.</p><a href="servicos.html">Conhecer serviço</a></article>
+<article class="card"><h3>Aniversários</h3><p>Decorações personalizadas para festas infantis, adultos e celebrações familiares.</p><a href="servicos.html">Conhecer serviço</a></article>
+<article class="card"><h3>Eventos corporativos</h3><p>Organização visual de conferências, reuniões, inaugurações e encontros empresariais.</p><a href="servicos.html">Conhecer serviço</a></article>
+</div>
+</section>
+
+<section class="section" style="padding-top:15px">
+<span class="eyebrow" style="color:#bd9660">Inspiração</span>
+<h2>Detalhes que fazem a diferença.</h2>
+<div class="gallery">
+<img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=900&q=85" alt="Mesa decorada para evento">
+<img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=800&q=85" alt="Decoração de casamento">
+<img src="https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=800&q=85" alt="Espaço preparado para evento">
+<img src="https://images.unsplash.com/photo-1507504031003-b417219a0fde?auto=format&fit=crop&w=800&q=85" alt="Mesa de celebração">
+<img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=800&q=85" alt="Decoração festiva">
+</div>
+<p style="margin-top:20px"><a class="btn" href="galeria.html">Explorar galeria</a></p>
+</section>
+
+<section class="cta">
+<div class="section">
+<div><span class="eyebrow">Vamos planear juntos</span><h2>O próximo grande momento pode começar aqui.</h2><p>Conte-nos a sua ideia e solicite uma proposta.</p></div>
+<a class="btn" href="orcamento.html">Pedir orçamento</a>
+</div>
+</section>
+
+<footer><div class="foot"><div><strong>ÉCLAT EVENTOS</strong><p>Decoração e organização de eventos.</p></div><div><p>WhatsApp: +258 87 879 2335</p><p>Endereço: inserir localização real.</p></div><div><p>© 2026 Éclat Eventos. Modelo demonstrativo.</p></div></div></footer>
+</body>
+</html>

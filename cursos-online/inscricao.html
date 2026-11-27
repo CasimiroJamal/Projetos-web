@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inscrição | SkillUp Academy</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f4f3fb;color:#25233b;line-height:1.6}
+header{background:#17152e;color:white;padding:18px 7%;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
+.logo{font-size:22px;font-weight:900;color:white;text-decoration:none}
+.logo span{color:#39a5ff}
+nav{display:flex;gap:16px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-size:13px}
+main{max-width:850px;margin:50px auto;padding:0 20px}
+.tag{color:#6654df;font-size:12px;letter-spacing:3px;font-weight:bold}
+h1{font:45px Georgia;margin:10px 0}
+.intro{color:#77758b;margin-bottom:25px}
+.panel{background:white;padding:30px;box-shadow:0 8px 30px #17152e0b}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+label{display:block;font-size:13px;margin:12px 0 5px}
+input,select,textarea{width:100%;padding:13px;border:1px solid #ddd;font:inherit;background:white}
+textarea{min-height:110px;resize:vertical}
+.full{grid-column:1/-1}
+button{width:100%;padding:15px;background:#6654df;color:white;border:0;font-weight:bold;margin-top:20px;cursor:pointer}
+button:hover{background:#5140c5}
+.note{font-size:12px;color:#77758b;margin-top:12px}
+footer{background:#17152e;color:white;padding:25px 7%;margin-top:50px;font-size:13px}
+@media(max-width:600px){.form-grid{grid-template-columns:1fr}.full{grid-column:auto}h1{font-size:36px}}
+</style>
+</head>
+<body>
+<header>
+<a class="logo" href="index.html">SKILLUP <span>ACADEMY</span></a>
+<nav><a href="index.html">Início</a><a href="cursos.html">Cursos</a><a href="curso.html">Detalhes</a><a href="inscricao.html">Inscrição</a><a href="contacto.html">Contacto</a></nav>
+</header>
+<main>
+<div class="tag">COMECE A APRENDER</div>
+<h1>Pedido de inscrição.</h1>
+<p class="intro">Preencha os seus dados para solicitar informações e condições de inscrição no curso escolhido.</p>
+<section class="panel">
+<form id="form">
+<div class="form-grid">
+<div><label>Nome completo</label><input id="name" required placeholder="Nome completo"></div>
+<div><label>Telefone</label><input id="phone" type="tel" required placeholder="Número de contacto"></div>
+<div><label>Email</label><input id="email" type="email" placeholder="Email (opcional)"></div>
+<div><label>Localidade</label><input id="location" required placeholder="Cidade ou distrito"></div>
+<div class="full">
+<label>Curso pretendido</label>
+<select id="course" required>
+<option value="">Selecione um curso</option>
+<option>Informática Essencial</option>
+<option>Gestão de Pequenos Negócios</option>
+<option>Marketing Digital</option>
+<option>Design Gráfico</option>
+<option>Criação de Websites</option>
+<option>Empreendedorismo</option>
+</select>
+</div>
+<div class="full">
+<label>Experiência na área</label>
+<select id="experience"><option>Iniciante</option><option>Conhecimentos básicos</option><option>Já tenho experiência</option></select>
+</div>
+<div class="full">
+<label>Mensagem ou dúvida</label>
+<textarea id="message" placeholder="O que gostaria de saber sobre o curso?"></textarea>
+</div>
+<div class="full">
+<button type="submit">Enviar pedido de inscrição</button>
+</div>
+</div>
+<p class="note">Este formulário envia um pedido pelo WhatsApp. A inscrição só será confirmada depois da resposta da academia.</p>
+</form>
+</section>
+</main>
+<footer>SKILLUP ACADEMY — Formação Online | +258 87 879 2335</footer>
+<script>
+const params=new URLSearchParams(location.search);
+const selected=params.get("curso");
+if(selected){
+const select=document.getElementById("course");
+const exists=[...select.options].some(o=>o.value===selected||o.text===selected);
+if(exists)select.value=selected;
+}
+document.getElementById("form").addEventListener("submit",function(e){
+e.preventDefault();
+const v=id=>document.getElementById(id).value.trim();
+const message=`PEDIDO DE INSCRIÇÃO - SKILLUP ACADEMY
+
+Nome: ${v("name")}
+Telefone: ${v("phone")}
+Email: ${v("email")||"Não indicado"}
+Localidade: ${v("location")}
+Curso: ${v("course")}
+Experiência: ${v("experience")}
+Mensagem: ${v("message")}`;
+window.open("https://wa.me/258878792335?text="+encodeURIComponent(message),"_blank");
+});
+</script>
+</body>
+</html>

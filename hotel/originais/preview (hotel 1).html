@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maré Alta Hotel | Alojamento</title>
+<style>
+:root{--navy:#142d40;--blue:#21465b;--sand:#d7b98b;--cream:#f6f2eb;--white:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;color:#263b49;background:#fff;line-height:1.6}
+a{text-decoration:none;color:inherit}
+.top{background:var(--navy);color:#eee;padding:9px 7%;display:flex;justify-content:space-between;font-size:12px;flex-wrap:wrap}
+.nav{padding:20px 7%;display:flex;align-items:center;justify-content:space-between;background:white;position:sticky;top:0;z-index:5;box-shadow:0 2px 12px #0000000d}
+.logo{font:30px Georgia,serif;color:var(--navy);letter-spacing:1px}
+.logo span{color:#b18b58}
+.links{display:flex;align-items:center;gap:25px;font-size:14px}
+.links a:hover{color:#b18b58}
+.btn{display:inline-block;background:var(--sand);color:var(--navy);padding:13px 21px;font-weight:bold;border:0;cursor:pointer;font-size:13px}
+.hero{min-height:590px;background:linear-gradient(90deg,#102b3bd9,#102b3b35),url('https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1800&q=85') center/cover;display:flex;align-items:center;padding:70px 9%;color:white}
+.hero-content{max-width:650px}
+.eyebrow{text-transform:uppercase;letter-spacing:3px;font-size:11px;color:#e0c69f;font-weight:bold}
+.hero h1{font:clamp(43px,6vw,72px) Georgia,serif;line-height:1.08;margin:20px 0}
+.hero p{max-width:520px;color:#edf0ef;margin-bottom:28px}
+.booking{background:white;position:relative;margin:-35px auto 0;max-width:1050px;padding:22px;box-shadow:0 10px 35px #00000017;display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:12px}
+.booking label{display:block;font-size:11px;color:#777;margin-bottom:6px}
+.booking input,.booking select{width:100%;padding:13px;border:1px solid #ddd;background:white}
+.section{padding:85px 7%}
+.head{text-align:center;margin-bottom:35px}
+.head h2{font:39px Georgia,serif;color:var(--navy);margin:8px 0}
+.head p{color:#777;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.card{background:white;border:1px solid #eee}
+.card img{width:100%;height:235px;object-fit:cover;display:block}
+.card-body{padding:21px}
+.card h3{font:24px Georgia,serif;color:var(--navy);margin:6px 0}
+.card p{font-size:13px;color:#777}
+.price{font-size:19px;color:#a47d4d;font-weight:bold;margin:12px 0}
+.more{color:#a47d4d;font-size:13px;font-weight:bold}
+.about{background:var(--cream);display:grid;grid-template-columns:1fr 1fr;gap:45px;align-items:center}
+.about img{width:100%;height:390px;object-fit:cover}
+.about h2{font:39px Georgia,serif;color:var(--navy);margin:10px 0}
+.about p{color:#68747b;margin:15px 0}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;text-align:center}
+.feature{padding:25px;background:#f8f6f1}
+.feature h3{font:22px Georgia,serif;color:var(--navy);margin-bottom:7px}
+.feature p{font-size:13px;color:#777}
+.callout{background:var(--navy);color:white;padding:65px 8%;display:flex;justify-content:space-between;align-items:center;gap:25px}
+.callout h2{font:35px Georgia,serif}
+.callout p{color:#d5dfe4;margin-top:8px}
+.footer{background:#0d2230;color:#d4dce0;padding:45px 7%;display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px}
+.footer h3{font:23px Georgia,serif;color:white;margin-bottom:12px}
+.footer p,.footer a{display:block;font-size:13px;color:#b8c6ce;margin:7px 0}
+.copy{background:#091a24;color:#91a2ab;text-align:center;padding:14px;font-size:11px}
+@media(max-width:800px){.cards{grid-template-columns:1fr 1fr}.booking{grid-template-columns:1fr 1fr}.about{grid-template-columns:1fr}.callout{display:block}.callout .btn{margin-top:20px}}
+@media(max-width:560px){.nav{align-items:flex-start;flex-direction:column;gap:13px}.links{flex-wrap:wrap;gap:13px}.hero{min-height:500px;padding:45px 7%}.cards,.booking,.features{grid-template-columns:1fr}.section{padding:60px 6%}.head h2{font-size:32px}.footer{grid-template-columns:1fr}.about img{height:260px}}
+</style>
+</head>
+<body>
+<div class="top"><span>Hospitalidade e conforto em Moçambique</span><span>Reservas: +258 87 879 2335</span></div>
+<nav class="nav">
+<a class="logo" href="index.html">MARÉ <span>ALTA</span></a>
+<div class="links"><a href="index.html">Início</a><a href="quartos.html">Acomodações</a><a href="contacto.html">Contactos</a><a class="btn" href="reserva.html">Reservar estadia</a></div>
+</nav>
+<header class="hero"><div class="hero-content">
+<div class="eyebrow">Uma estadia memorável</div>
+<h1>O conforto que merece. A experiência que procura.</h1>
+<p>Desfrute de um ambiente acolhedor, quartos preparados para o seu descanso e atendimento dedicado durante a sua estadia.</p>
+<a class="btn" href="quartos.html">Descobrir acomodações</a>
+</div></header>
+<form class="booking" action="reserva.html" method="get">
+<div><label for="checkin">Entrada</label><input type="date" id="checkin" name="entrada" required></div>
+<div><label for="checkout">Saída</label><input type="date" id="checkout" name="saida" required></div>
+<div><label for="guests">Hóspedes</label><select name="hospedes" id="guests"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div>
+<button class="btn">Consultar disponibilidade</button>
+</form>
+<section class="section">
+<div class="head"><div class="eyebrow">A nossa seleção</div><h2>Escolha a sua acomodação</h2><p>Opções de exemplo para diferentes necessidades e estilos de viagem.</p></div>
+<div class="cards">
+<article class="card"><img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=900&q=80" alt="Quarto standard"><div class="card-body"><h3>Quarto Standard</h3><p>Ambiente confortável para uma estadia tranquila.</p><div class="price">3.500 MT / noite</div><a class="more" href="quartos.html">Ver detalhes →</a></div></article>
+<article class="card"><img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=900&q=80" alt="Quarto executivo"><div class="card-body"><h3>Quarto Executivo</h3><p>Mais espaço e comodidade para viagens de trabalho.</p><div class="price">5.500 MT / noite</div><a class="more" href="quartos.html">Ver detalhes →</a></div></article>
+<article class="card"><img src="https://images.unsplash.com/photo-1611892440504-47c1f2c1a0c0?auto=format&fit=crop&w=900&q=80" alt="Suite"><div class="card-body"><h3>Suite Premium</h3><p>Uma experiência de alojamento mais exclusiva.</p><div class="price">8.000 MT / noite</div><a class="more" href="quartos.html">Ver detalhes →</a></div></article>
+</div>
+</section>
+<section class="section about">
+<img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1000&q=85" alt="Área de hotel">
+<div><div class="eyebrow">Bem-vindo ao Maré Alta</div><h2>Mais do que alojamento, uma experiência de hospitalidade.</h2><p>O nosso conceito combina conforto, simplicidade e atenção aos detalhes. Quer esteja em viagem de negócios ou lazer, queremos tornar a sua estadia agradável.</p><p>Consulte os serviços disponíveis e envie o seu pedido de reserva para confirmar as condições da sua estadia.</p><a class="btn" href="contacto.html">Conhecer o hotel</a></div>
+</section>
+<section class="section">
+<div class="head"><div class="eyebrow">A sua estadia</div><h2>O que encontra connosco</h2></div>
+<div class="features">
+<div class="feature"><h3>Conforto</h3><p>Quartos preparados para descanso e privacidade.</p></div>
+<div class="feature"><h3>Atendimento</h3><p>Acompanhamento antes e durante a estadia.</p></div>
+<div class="feature"><h3>Flexibilidade</h3><p>Pedidos de reserva adaptados à sua viagem.</p></div>
+</div>
+</section>
+<section class="callout"><div><h2>Planeie a sua próxima estadia.</h2><p>Envie as datas pretendidas e consulte as opções de alojamento.</p></div><a class="btn" href="reserva.html">Fazer pedido de reserva</a></section>
+<footer class="footer">
+<div><h3>MARÉ ALTA HOTEL</h3><p>Um espaço de conforto, tranquilidade e hospitalidade.</p></div>
+<div><h3>Explorar</h3><a href="index.html">Início</a><a href="quartos.html">Acomodações</a><a href="reserva.html">Reservas</a></div>
+<div><h3>Contactos</h3><p>Moçambique</p><p>+258 87 879 2335</p><a href="contacto.html">Fale connosco</a></div>
+</footer>
+<div class="copy">© 2026 Maré Alta Hotel. Modelo demonstrativo.</div>
+<script>
+const today=new Date();const localToday=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);
+document.getElementById("checkin").min=localToday;document.getElementById("checkout").min=localToday;
+document.getElementById("checkin").addEventListener("change",function(){document.getElementById("checkout").min=this.value;if(document.getElementById("checkout").value&&document.getElementById("checkout").value<=this.value)document.getElementById("checkout").value="";});
+</script>
+</body>
+</html>

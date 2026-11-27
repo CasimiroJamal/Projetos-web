@@ -1,0 +1,4 @@
+Projeto: Serviços de Limpeza
+Pasta: servicos-de-limpeza
+Páginas recebidas: 4
+Os ficheiros originais estão guardados na pasta originais/.

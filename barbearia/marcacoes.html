@@ -1,0 +1,49 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Marcações | Black Crown</title>
+<style>
+:root{--gold:#c9a45c;--bg:#101010;--panel:#1c1c1c}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:Arial,sans-serif;background:var(--bg);color:white;line-height:1.6}a{color:inherit;text-decoration:none}
+header{padding:22px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #333;position:sticky;top:0;background:#101010;z-index:5}.logo{font:25px Georgia;color:var(--gold);letter-spacing:3px}nav{display:flex;gap:22px}nav a{font-size:13px;color:#ddd}nav a:hover,nav a.active{color:var(--gold)}.menu{display:none;background:none;color:white;border:1px solid #555;padding:8px}
+main{padding:65px 7%;max-width:1000px;margin:auto}.intro{text-align:center;margin-bottom:35px}.eyebrow{color:var(--gold);letter-spacing:3px;font-size:12px;text-transform:uppercase}h1{font:clamp(40px,6vw,60px) Georgia;margin:12px 0}.intro p{color:#aaa}.formbox{background:var(--panel);border:1px solid #333;padding:35px;max-width:700px;margin:auto}.fields{display:grid;grid-template-columns:1fr 1fr;gap:20px}.field{display:flex;flex-direction:column;gap:8px}.field.full{grid-column:1/-1}label{color:#ddd;font-size:14px}input,select,textarea{background:#111;border:1px solid #444;color:white;padding:14px;font:inherit;width:100%;border-radius:0}input:focus,select:focus,textarea:focus{outline:1px solid var(--gold)}textarea{min-height:100px;resize:vertical}.btn{background:var(--gold);color:#111;padding:15px 22px;border:0;font-weight:bold;cursor:pointer;width:100%;margin-top:22px}.notice{color:#999;font-size:12px;margin-top:15px}.message{display:none;margin-top:15px;padding:12px;background:#30291b;color:#f0d69d}
+footer{padding:25px 8%;border-top:1px solid #333;color:#999;display:flex;justify-content:space-between;flex-wrap:wrap;gap:15px}
+@media(max-width:700px){nav{display:none;position:absolute;top:70px;left:0;width:100%;background:#171717;padding:20px;flex-direction:column}.menu{display:block}nav.open{display:flex}.fields{grid-template-columns:1fr}.field.full{grid-column:auto}.formbox{padding:23px}main{padding:45px 6%}}
+</style>
+</head>
+<body>
+<header><a class="logo" href="index.html">BLACK CROWN</a><button class="menu" onclick="document.querySelector('nav').classList.toggle('open')">MENU</button><nav><a href="index.html">Início</a><a href="servicos.html">Serviços</a><a href="galeria.html">Galeria</a><a class="active" href="marcacoes.html">Marcações</a><a href="contacto.html">Contacto</a></nav></header>
+<main>
+<div class="intro"><div class="eyebrow">Reserve o seu momento</div><h1>Faça a sua marcação</h1><p>Preencha os dados para solicitar um horário. A equipa confirmará a disponibilidade pelo WhatsApp.</p></div>
+<form class="formbox" id="booking">
+<div class="fields">
+<div class="field"><label for="nome">Nome completo</label><input id="nome" required placeholder="O seu nome"></div>
+<div class="field"><label for="telefone">Seu telefone</label><input id="telefone" required type="tel" placeholder="+258..."></div>
+<div class="field"><label for="servico">Serviço pretendido</label><select id="servico" required><option value="">Escolha um serviço</option><option>Corte clássico</option><option>Degradê / Fade</option><option>Barba completa</option><option>Contorno</option><option>Corte infantil</option><option>Pacote completo</option></select></div>
+<div class="field"><label for="barbeiro">Barbeiro (opcional)</label><select id="barbeiro"><option>Qualquer profissional</option><option>Profissional 1</option><option>Profissional 2</option></select></div>
+<div class="field"><label for="data">Data pretendida</label><input id="data" type="date" required></div>
+<div class="field"><label for="hora">Hora pretendida</label><select id="hora" required><option value="">Escolha a hora</option><option>08:00</option><option>09:00</option><option>10:00</option><option>11:00</option><option>12:00</option><option>13:00</option><option>14:00</option><option>15:00</option><option>16:00</option><option>17:00</option></select></div>
+<div class="field full"><label for="observacao">Observações</label><textarea id="observacao" placeholder="Descreva algum detalhe adicional (opcional)"></textarea></div>
+</div>
+<button class="btn" type="submit">Enviar pedido pelo WhatsApp</button>
+<div class="message" id="message">A abrir o WhatsApp para concluir o pedido.</div>
+<p class="notice">O envio abre o WhatsApp com a mensagem preenchida. Terá de confirmar o envio na aplicação. A marcação depende da confirmação da barbearia.</p>
+</form>
+</main>
+<footer><span>© 2026 Black Crown Barbearia.</span><a href="contacto.html">Contacto</a></footer>
+<script>
+const dateInput=document.getElementById('data');
+const today=new Date();
+dateInput.min=[today.getFullYear(),String(today.getMonth()+1).padStart(2,'0'),String(today.getDate()).padStart(2,'0')].join('-');
+document.getElementById('booking').addEventListener('submit',function(e){
+ e.preventDefault();
+ if(!this.reportValidity())return;
+ const v=id=>document.getElementById(id).value.trim();
+ const msg=`PEDIDO DE MARCAÇÃO - BLACK CROWN\n\nNome: ${v('nome')}\nTelefone: ${v('telefone')}\nServiço: ${v('servico')}\nBarbeiro: ${v('barbeiro')}\nData: ${v('data')}\nHora: ${v('hora')}\nObservações: ${v('observacao')||'Nenhuma'}\n\nAguardo confirmação da disponibilidade.`;
+ document.getElementById('message').style.display='block';
+ window.open('https://wa.me/258878792335?text='+encodeURIComponent(msg),'_blank');
+});
+</script>
+</body></html>

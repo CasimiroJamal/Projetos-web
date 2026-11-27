@@ -1,0 +1,4 @@
+Projeto: Oficina Tech Auto
+Pasta: oficina-tech-auto
+Páginas recebidas: 5
+Os ficheiros originais estão guardados na pasta originais/.

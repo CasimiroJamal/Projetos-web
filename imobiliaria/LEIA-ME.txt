@@ -1,0 +1,5 @@
+Projeto: Imobiliária
+Pasta: imobiliaria
+Páginas recebidas: 4
+A página de detalhe do imóvel foi preservada como imovel-detalhe.html.
+Os ficheiros originais estão guardados na pasta originais/.

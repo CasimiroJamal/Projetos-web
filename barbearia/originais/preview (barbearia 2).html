@@ -1,0 +1,33 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Serviços | Black Crown</title>
+<style>
+:root{--gold:#c9a45c;--bg:#101010;--panel:#1b1b1b}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:Arial,sans-serif;background:var(--bg);color:white;line-height:1.6}a{color:inherit;text-decoration:none}
+header{padding:22px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #333;position:sticky;top:0;background:#101010;z-index:5}.logo{font:25px Georgia;color:var(--gold);letter-spacing:3px}nav{display:flex;gap:22px}nav a{font-size:13px;color:#ddd}nav a:hover,nav a.active{color:var(--gold)}.menu{display:none;background:none;color:white;border:1px solid #555;padding:8px}
+.hero{padding:85px 8%;background:linear-gradient(90deg,#111,rgba(17,17,17,.65)),url('https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=1600&q=85') center/cover}.eyebrow{color:var(--gold);letter-spacing:3px;font-size:12px;text-transform:uppercase}h1{font:clamp(42px,6vw,65px) Georgia;margin:12px 0}.hero p,.desc{color:#bbb;max-width:650px}
+main{padding:65px 8%}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}.item{background:var(--panel);padding:28px;border:1px solid #303030;display:flex;justify-content:space-between;gap:20px}.item h2{font:25px Georgia;color:var(--gold)}.item p{color:#aaa;margin-top:8px}.price{white-space:nowrap;color:var(--gold);font-weight:bold;font-size:18px}.note{margin-top:30px;padding:20px;border-left:3px solid var(--gold);background:#191919;color:#bbb}.btn{display:inline-block;background:var(--gold);color:#111;padding:14px 22px;margin-top:25px;font-weight:bold}
+footer{padding:25px 8%;border-top:1px solid #333;color:#999;display:flex;justify-content:space-between;flex-wrap:wrap;gap:15px}
+@media(max-width:700px){nav{display:none;position:absolute;top:70px;left:0;width:100%;background:#171717;padding:20px;flex-direction:column}.menu{display:block}nav.open{display:flex}.grid{grid-template-columns:1fr}.item{padding:20px}.hero{padding:65px 7%}main{padding:45px 7%}}
+</style>
+</head>
+<body>
+<header><a class="logo" href="index.html">BLACK CROWN</a><button class="menu" onclick="document.querySelector('nav').classList.toggle('open')">MENU</button><nav><a href="index.html">Início</a><a class="active" href="servicos.html">Serviços</a><a href="galeria.html">Galeria</a><a href="marcacoes.html">Marcações</a><a href="contacto.html">Contacto</a></nav></header>
+<div class="hero"><div class="eyebrow">O nosso menu de cuidados</div><h1>Serviços & preços</h1><p>Escolha o serviço ideal. Os preços apresentados são exemplos e devem ser ajustados pela barbearia.</p></div>
+<main>
+<div class="grid">
+<article class="item"><div><h2>Corte clássico</h2><p>Corte tradicional, acabamento e finalização.</p></div><span class="price">250 MZN</span></article>
+<article class="item"><div><h2>Degradê / Fade</h2><p>Transição gradual com acabamento detalhado.</p></div><span class="price">300 MZN</span></article>
+<article class="item"><div><h2>Barba completa</h2><p>Aparar, desenhar e alinhar a barba.</p></div><span class="price">200 MZN</span></article>
+<article class="item"><div><h2>Contorno</h2><p>Acabamento de linhas e definição.</p></div><span class="price">150 MZN</span></article>
+<article class="item"><div><h2>Corte infantil</h2><p>Corte adaptado para crianças.</p></div><span class="price">200 MZN</span></article>
+<article class="item"><div><h2>Pacote completo</h2><p>Corte, barba e finalização.</p></div><span class="price">450 MZN</span></article>
+</div>
+<div class="note">Os valores são ilustrativos. Confirme os preços, horários e serviços disponíveis diretamente com a barbearia.</div>
+<a class="btn" href="marcacoes.html">Solicitar marcação</a>
+</main>
+<footer><span>© 2026 Black Crown Barbearia.</span><a href="contacto.html">Contactar</a></footer>
+</body></html>

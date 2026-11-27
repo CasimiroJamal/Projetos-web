@@ -1,0 +1,118 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marcação | Torque Auto</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#eef1f3;color:#172b35;line-height:1.6}
+a{text-decoration:none;color:inherit}
+header{background:#102b3a;color:white;padding:19px 7%;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.logo{font-size:22px;font-weight:900}.logo span{color:#e34c42}
+nav{display:flex;gap:20px;flex-wrap:wrap}nav a{font-size:13px;color:#dbe3e7}
+.hero{background:#17475d;color:white;padding:55px 8%}
+.hero small{color:#ff827a;font-weight:bold;letter-spacing:3px}
+h1{font-size:clamp(36px,5vw,56px);margin:12px 0;line-height:1.1}
+.hero p{color:#d6e0e4;max-width:650px}
+.layout{max-width:1100px;margin:45px auto;padding:0 20px;display:grid;grid-template-columns:1.5fr .8fr;gap:25px}
+form,.aside{background:white;padding:30px;border:1px solid #dce2e5}
+h2{font-size:24px;margin-bottom:20px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:17px}
+.field{display:flex;flex-direction:column;gap:6px}
+.full{grid-column:1/-1}
+label{font-size:13px;font-weight:bold}
+input,select,textarea{width:100%;padding:13px;border:1px solid #cbd3d7;background:#fafbfb;font:inherit;font-size:14px}
+textarea{min-height:120px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid #e34c42;border-color:#e34c42}
+button{margin-top:22px;width:100%;background:#e34c42;color:white;border:0;padding:15px;font-size:15px;font-weight:bold;cursor:pointer}
+button:hover{background:#c63830}
+.aside{background:#102b3a;color:white;height:max-content}
+.aside p{font-size:14px;color:#c9d4d9;margin:13px 0}
+.aside strong{color:#ff827a}
+.note{font-size:12px;color:#687780;margin-top:15px}
+footer{background:#0b1d27;color:#bdc9ce;padding:30px 8%;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13px}
+@media(max-width:800px){.layout{grid-template-columns:1fr}}
+@media(max-width:540px){.fields{grid-template-columns:1fr}.full{grid-column:auto}form,.aside{padding:22px}}
+</style>
+</head>
+<body>
+<header>
+<a class="logo" href="index.html">TORQUE<span>.</span> AUTO</a>
+<nav><a href="index.html">Início</a><a href="servicos.html">Serviços</a><a href="oficina.html">A Oficina</a><a href="marcacao.html">Marcação</a></nav>
+</header>
+
+<section class="hero">
+<small>MARCAÇÃO DE ASSISTÊNCIA</small>
+<h1>Vamos conhecer o seu veículo.</h1>
+<p>Preencha os dados para solicitar uma marcação. A oficina poderá confirmar a disponibilidade e o horário pelo WhatsApp.</p>
+</section>
+
+<main class="layout">
+<form id="booking">
+<h2>Informações do cliente e do veículo</h2>
+<div class="fields">
+<div class="field"><label for="name">Nome completo *</label><input id="name" name="name" required maxlength="100" placeholder="O seu nome"></div>
+<div class="field"><label for="phone">Telefone *</label><input id="phone" name="phone" required type="tel" maxlength="25" placeholder="+258 ..."></div>
+<div class="field"><label for="brand">Marca do veículo *</label><input id="brand" name="brand" required maxlength="50" placeholder="Ex.: Toyota"></div>
+<div class="field"><label for="model">Modelo *</label><input id="model" name="model" required maxlength="50" placeholder="Ex.: Corolla"></div>
+<div class="field"><label for="year">Ano do veículo</label><input id="year" name="year" type="number" min="1950" max="2100" placeholder="Ex.: 2018"></div>
+<div class="field"><label for="plate">Matrícula</label><input id="plate" name="plate" maxlength="20" placeholder="Matrícula do veículo"></div>
+<div class="field"><label for="service">Serviço pretendido *</label><select id="service" name="service" required><option value="">Selecione o serviço</option><option>Motor</option><option>Travões</option><option>Suspensão</option><option>Sistema elétrico</option><option>Bateria e arranque</option><option>Mudança de óleo</option><option>Revisão periódica</option><option>Diagnóstico eletrónico</option><option>Inspeção geral</option><option>Outro</option></select></div>
+<div class="field"><label for="date">Data pretendida *</label><input id="date" name="date" type="date" required></div>
+<div class="field full"><label for="problem">Descreva o problema ou serviço necessário *</label><textarea id="problem" name="problem" required maxlength="1200" placeholder="Descreva os sintomas, ruídos, luzes no painel ou outros detalhes..."></textarea></div>
+</div>
+<button type="submit">Solicitar marcação pelo WhatsApp</button>
+<p class="note">A marcação só fica confirmada depois da resposta da oficina. O formulário abre o WhatsApp com os dados preenchidos; confirme o envio na aplicação.</p>
+</form>
+
+<aside class="aside">
+<h2>Contacto da oficina</h2>
+<p><strong>WhatsApp</strong><br>+258 87 879 2335</p>
+<p><strong>Atendimento</strong><br>Solicite a disponibilidade antes de se deslocar à oficina.</p>
+<p><strong>Importante</strong><br>Se o veículo apresentar uma falha que comprometa a segurança, evite conduzi-lo até receber orientação adequada.</p>
+<p><strong>Localização</strong><br>Adicionar endereço verdadeiro da oficina antes da publicação.</p>
+</aside>
+</main>
+
+<footer><span>TORQUE. AUTO</span><span>+258 87 879 2335</span><span>Moçambique</span></footer>
+
+<script>
+const dateInput=document.getElementById('date');
+const today=new Date();
+const localToday=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);
+dateInput.min=localToday;
+
+const params=new URLSearchParams(location.search);
+const service=params.get('servico');
+if(service){
+ const select=document.getElementById('service');
+ const option=[...select.options].find(item=>item.text.toLowerCase()===service.toLowerCase());
+ if(option)select.value=option.value;
+}
+
+document.getElementById('booking').addEventListener('submit',function(event){
+ event.preventDefault();
+ if(!this.reportValidity())return;
+ const data=new FormData(this);
+ const message=[
+  'PEDIDO DE MARCAÇÃO — TORQUE AUTO',
+  '',
+  'Cliente: '+data.get('name'),
+  'Telefone: '+data.get('phone'),
+  'Marca: '+data.get('brand'),
+  'Modelo: '+data.get('model'),
+  'Ano: '+(data.get('year')||'Não informado'),
+  'Matrícula: '+(data.get('plate')||'Não informada'),
+  'Serviço: '+data.get('service'),
+  'Data pretendida: '+data.get('date'),
+  '',
+  'Descrição:',
+  data.get('problem')
+ ].join('\n');
+ window.open('https://wa.me/258878792335?text='+encodeURIComponent(message),'_blank','noopener,noreferrer');
+});
+</script>
+</body>
+</html>

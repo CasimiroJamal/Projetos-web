@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IRON HOUSE | Planos e modalidades</title>
+<style>
+:root{--orange:#ff642e;--dark:#101114;--panel:#1a1c21;--muted:#a4a7ae}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:var(--dark);color:#f7f7f7;line-height:1.65}
+a{text-decoration:none;color:inherit}
+header{background:#101114;position:sticky;top:0;z-index:10;border-bottom:1px solid #292b30}
+.nav{max-width:1200px;margin:auto;padding:17px 22px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.logo{font-size:25px;font-weight:900}.logo span{color:var(--orange)}
+nav{display:flex;gap:23px;flex-wrap:wrap}
+nav a{font-size:13px;font-weight:700;color:#c5c5c5;text-transform:uppercase}
+nav a:hover,nav a.active{color:var(--orange)}
+.hero{padding:90px 22px;background:linear-gradient(100deg,#101114eF,#10111480),url('https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=1800&q=85') center/cover}
+.inner{max-width:1200px;margin:auto}
+small{color:var(--orange);font-weight:900;letter-spacing:3px}
+h1{font-size:clamp(40px,7vw,68px);text-transform:uppercase;line-height:1.05;margin:15px 0}
+.hero p{max-width:600px;color:#ddd}
+.container{max-width:1200px;margin:auto;padding:80px 22px}
+.intro{text-align:center;max-width:680px;margin:0 auto 42px}
+h2{font-size:clamp(29px,5vw,42px);text-transform:uppercase;margin:12px 0}
+p{color:var(--muted)}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.plan{background:var(--panel);padding:32px;border:1px solid #30333a;position:relative}
+.plan.featured{border:2px solid var(--orange)}
+.plan .label{color:var(--orange);font-size:12px;font-weight:900;letter-spacing:2px}
+.plan h3{font-size:25px;margin:15px 0}
+.price{font-size:34px;font-weight:900;color:white;margin:15px 0}
+.price span{font-size:13px;color:var(--muted);font-weight:400}
+.plan ul{list-style:none;margin:20px 0}
+.plan li{padding:10px 0;border-bottom:1px solid #30333a;color:#c4c7cc;font-size:14px}
+.plan li:before{content:"— ";color:var(--orange);font-weight:900}
+.btn{display:block;text-align:center;background:var(--orange);padding:13px;color:white;font-weight:900;font-size:13px;text-transform:uppercase}
+.activities{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.activity{background:#1a1c21;padding:25px}
+.activity h3{margin-bottom:8px}
+.activity p{font-size:14px}
+.note{background:#1a1c21;padding:24px;margin-top:30px;border-left:3px solid var(--orange);font-size:13px;color:#c4c7cc}
+.cta{text-align:center;background:var(--orange);padding:60px 22px}
+.cta h2{margin:0 0 10px}
+.cta p{color:white}
+.cta a{display:inline-block;background:#101114;padding:13px 23px;margin-top:20px;font-weight:800}
+footer{background:#090a0c;padding:35px 22px}
+.footer-inner{max-width:1200px;margin:auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer p{font-size:13px;margin-top:8px}
+@media(max-width:800px){.nav{flex-direction:column;align-items:flex-start}nav{gap:13px}.plans,.activities{grid-template-columns:1fr}.plan{padding:25px}}
+</style>
+</head>
+<body>
+<header><div class="nav">
+<a class="logo" href="index.html">IRON<span>HOUSE</span></a>
+<nav><a href="index.html">Início</a><a href="sobre.html">Sobre</a><a class="active" href="planos.html">Planos</a><a href="contacto.html">Contacto</a></nav>
+</div></header>
+
+<section class="hero"><div class="inner">
+<small>ESCOLHE O TEU CAMINHO</small>
+<h1>O plano certo para o teu objetivo.</h1>
+<p>Conhece as modalidades e opções de adesão. Os valores e condições podem ser ajustados pelo ginásio.</p>
+</div></section>
+
+<main>
+<section class="container">
+<div class="intro"><small>PLANOS DE ADESÃO</small><h2>Treina ao teu ritmo.</h2><p>Exemplo de planos comerciais para personalizar de acordo com os serviços e preços reais.</p></div>
+<div class="plans">
+<article class="plan">
+<div class="label">FLEXIBILIDADE</div>
+<h3>Diário</h3>
+<div class="price">300 MT <span>/ sessão</span></div>
+<p>Para quem deseja experimentar ou treinar ocasionalmente.</p>
+<ul><li>Acesso por uma sessão</li><li>Treino livre</li><li>Orientação inicial</li></ul>
+<a class="btn" href="contacto.html?plano=Diario">Escolher plano</a>
+</article>
+<article class="plan featured">
+<div class="label">MAIS PROCURADO</div>
+<h3>Mensal</h3>
+<div class="price">1.500 MT <span>/ mês</span></div>
+<p>Uma opção para desenvolver consistência e disciplina.</p>
+<ul><li>Acesso durante um mês</li><li>Treino livre</li><li>Acompanhamento inicial</li><li>Avaliação de objetivos</li></ul>
+<a class="btn" href="contacto.html?plano=Mensal">Escolher plano</a>
+</article>
+<article class="plan">
+<div class="label">ACOMPANHAMENTO</div>
+<h3>Personal</h3>
+<div class="price">Sob consulta</div>
+<p>Orientação individual de acordo com os objetivos definidos.</p>
+<ul><li>Plano individualizado</li><li>Acompanhamento personalizado</li><li>Orientação técnica</li><li>Avaliação de progresso</li></ul>
+<a class="btn" href="contacto.html?plano=Personal">Solicitar proposta</a>
+</article>
+</div>
+<div class="note">Nota: os preços apresentados são exemplos ilustrativos. Confirme os valores, horários, condições de adesão e serviços antes de publicar o website.</div>
+</section>
+
+<section class="container">
+<div class="intro"><small>MODALIDADES</small><h2>Várias formas de treinar.</h2></div>
+<div class="activities">
+<article class="activity"><h3>Musculação</h3><p>Exercícios de força e resistência para diferentes grupos musculares.</p></article>
+<article class="activity"><h3>Cardio</h3><p>Atividades orientadas para melhorar a resistência cardiovascular.</p></article>
+<article class="activity"><h3>Aeróbica</h3><p>Exercícios dinâmicos para trabalhar coordenação e condição física.</p></article>
+</div>
+</section>
+
+<section class="cta">
+<h2>Pronto para começar?</h2>
+<p>Fala connosco e recebe informações sobre inscrição e horários.</p>
+<a href="contacto.html">Fazer inscrição</a>
+</section>
+</main>
+
+<footer><div class="footer-inner">
+<div><strong>IRON HOUSE</strong><p>Treino, disciplina e evolução.</p></div>
+<div><a href="index.html">Início</a> · <a href="sobre.html">Sobre</a> · <a href="contacto.html">Contacto</a></div>
+<div><p>WhatsApp: +258 87 879 2335</p></div>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Black Crown | Barbearia</title>
+<style>
+:root{--gold:#c9a45c;--black:#101010;--panel:#191919;--muted:#aaa}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:var(--black);color:#fff;line-height:1.6}
+a{color:inherit;text-decoration:none}
+header{height:76px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #292929;position:sticky;top:0;background:#101010;z-index:10}
+.logo{font-family:Georgia,serif;font-size:25px;letter-spacing:3px;color:var(--gold)}
+nav{display:flex;gap:23px;align-items:center}
+nav a{font-size:13px;color:#ddd}
+nav a:hover,nav a.active{color:var(--gold)}
+.menu{display:none;background:none;border:1px solid #555;color:white;padding:8px}
+.hero{min-height:620px;display:flex;align-items:center;padding:70px 9%;background:linear-gradient(90deg,#090909 5%,rgba(9,9,9,.88) 48%,rgba(9,9,9,.25)),url('https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1800&q=85') center/cover}
+.hero-content{max-width:620px}
+.eyebrow{color:var(--gold);letter-spacing:4px;text-transform:uppercase;font-size:12px}
+h1{font:clamp(45px,7vw,78px)/1.05 Georgia,serif;margin:20px 0}
+h1 span{color:var(--gold)}
+p{color:#c4c4c4}
+.btn{display:inline-block;background:var(--gold);color:#111;padding:14px 24px;margin-top:27px;font-weight:bold;border:0;cursor:pointer}
+.btn.outline{background:transparent;border:1px solid var(--gold);color:var(--gold);margin-left:10px}
+section{padding:75px 8%}
+.section-title{text-align:center;margin-bottom:38px}
+.section-title h2{font:38px Georgia,serif;margin:8px 0}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:var(--panel);border:1px solid #292929;padding:28px}
+.card h3{font:24px Georgia,serif;color:var(--gold);margin-bottom:10px}
+.price{display:block;color:var(--gold);font-size:19px;margin-top:15px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.photo{min-height:350px;background:url('https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=1000&q=85') center/cover}
+footer{padding:30px 8%;border-top:1px solid #292929;color:#999;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer a{color:var(--gold)}
+@media(max-width:760px){nav{display:none;position:absolute;top:76px;left:0;width:100%;background:#151515;padding:20px;flex-direction:column}.menu{display:block}nav.open{display:flex}.cards,.split{grid-template-columns:1fr}.hero{min-height:540px;padding:55px 7%}section{padding:55px 7%}.btn.outline{margin-left:0}}
+</style>
+</head>
+<body>
+<header>
+<a class="logo" href="index.html">BLACK CROWN</a>
+<button class="menu" onclick="document.querySelector('nav').classList.toggle('open')">MENU</button>
+<nav>
+<a class="active" href="index.html">Início</a>
+<a href="servicos.html">Serviços</a>
+<a href="galeria.html">Galeria</a>
+<a href="marcacoes.html">Marcações</a>
+<a href="contacto.html">Contacto</a>
+</nav>
+</header>
+<main>
+<div class="hero">
+<div class="hero-content">
+<div class="eyebrow">Barbearia • Estilo • Atitude</div>
+<h1>O seu estilo.<br><span>A nossa assinatura.</span></h1>
+<p>Mais do que um corte de cabelo, uma experiência de cuidado, precisão e personalidade. Entre e descubra o seu próximo visual.</p>
+<a class="btn" href="marcacoes.html">Marcar horário</a>
+<a class="btn outline" href="servicos.html">Ver serviços</a>
+</div>
+</div>
+<section>
+<div class="section-title"><div class="eyebrow">O que fazemos</div><h2>Excelência em cada detalhe</h2><p>Serviços pensados para valorizar a sua imagem.</p></div>
+<div class="cards">
+<article class="card"><h3>Corte clássico</h3><p>Cortes tradicionais com acabamento cuidado e personalizado.</p><span class="price">Desde 250 MZN</span></article>
+<article class="card"><h3>Barba e contorno</h3><p>Definição, alinhamento e tratamento da barba.</p><span class="price">Desde 150 MZN</span></article>
+<article class="card"><h3>Visual completo</h3><p>Combinação de corte e barba para um resultado harmonioso.</p><span class="price">Desde 350 MZN</span></article>
+</div>
+</section>
+<section class="split">
+<div class="photo"></div>
+<div><div class="eyebrow">A nossa filosofia</div><h2 style="font:38px Georgia,serif;margin:12px 0">A diferença está nos detalhes.</h2><p>Trabalhamos para oferecer um atendimento profissional, ambiente confortável e resultados à altura da sua personalidade.</p><a class="btn" href="contacto.html">Fale connosco</a></div>
+</section>
+</main>
+<footer><span>© 2026 Black Crown Barbearia. Modelo demonstrativo.</span><a href="contacto.html">Contactar a barbearia</a></footer>
+</body>
+</html>

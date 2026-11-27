@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prime Corporate | Sobre nós</title>
+<style>
+:root{--navy:#10243a;--blue:#1769aa;--pale:#eef5fb;--muted:#68798a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;color:#26384a;line-height:1.7}
+a{text-decoration:none;color:inherit}
+header{background:white;box-shadow:0 2px 14px #10243a12;position:sticky;top:0;z-index:5}
+.nav{max-width:1150px;margin:auto;padding:18px 22px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.logo{font-size:22px;font-weight:800;color:var(--navy)}
+.logo span{color:var(--blue)}
+nav{display:flex;gap:22px;flex-wrap:wrap}
+nav a{font-size:14px;font-weight:600;color:#425368}
+nav a:hover,nav a.active{color:var(--blue)}
+.hero{background:var(--navy);color:white;padding:90px 22px}
+.hero-inner{max-width:1150px;margin:auto}
+.hero small,.tag{color:#7dbcf0;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+h1{font-size:clamp(38px,6vw,58px);line-height:1.1;margin:15px 0;max-width:700px}
+.hero p{max-width:620px;color:#d0dce7}
+.container{max-width:1150px;margin:auto;padding:80px 22px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}
+.photo{width:100%;height:390px;object-fit:cover;border-radius:8px}
+h2{color:var(--navy);font-size:clamp(27px,4vw,38px);line-height:1.2;margin:12px 0 18px}
+p{color:var(--muted)}
+.values{background:var(--pale)}
+.value-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:35px}
+.value{background:white;padding:28px;border-radius:7px;border-top:3px solid var(--blue)}
+.value h3{color:var(--navy);margin-bottom:10px}
+.value p{font-size:14px}
+.cta{background:#f8fafc;text-align:center;padding:65px 22px}
+.cta p{max-width:600px;margin:0 auto 22px}
+.btn{display:inline-block;background:var(--blue);color:white;padding:13px 22px;border-radius:5px;font-weight:700}
+footer{background:var(--navy);color:#d8e2eb;padding:35px 22px}
+.footer-inner{max-width:1150px;margin:auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer p{color:#b9c8d5;font-size:13px;margin-top:8px}
+footer a{color:white}
+@media(max-width:750px){.nav{flex-direction:column;align-items:flex-start}nav{gap:13px}.split{grid-template-columns:1fr}.photo{height:270px}.value-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="nav">
+<a class="logo" href="index.html">PRIME<span>.</span></a>
+<nav>
+<a href="index.html">Início</a><a class="active" href="sobre.html">Sobre nós</a>
+<a href="servicos.html">Serviços</a><a href="contacto.html">Contacto</a>
+</nav>
+</div></header>
+
+<section class="hero"><div class="hero-inner">
+<small>Conheça a nossa empresa</small>
+<h1>Profissionalismo que inspira confiança.</h1>
+<p>Conheça a nossa história, os princípios que orientam o nosso trabalho e a forma como procuramos contribuir para o sucesso dos nossos clientes.</p>
+</div></section>
+
+<main>
+<section class="container split">
+<div>
+<div class="tag">Quem somos</div>
+<h2>Uma empresa orientada para soluções e resultados.</h2>
+<p>Somos uma empresa dedicada à prestação de serviços profissionais. A nossa atuação começa por compreender as necessidades de cada cliente e desenvolver respostas adequadas aos seus objetivos.</p>
+<p style="margin-top:14px">Acreditamos que cada organização merece atenção, responsabilidade e soluções ajustadas à sua realidade.</p>
+</div>
+<img class="photo" src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1100&q=85" alt="Equipa profissional numa reunião">
+</section>
+
+<section class="values">
+<div class="container">
+<div class="tag">O que nos orienta</div>
+<h2>Os princípios da nossa atuação</h2>
+<div class="value-grid">
+<article class="value"><h3>Missão</h3><p>Oferecer serviços de qualidade que ajudem os clientes a resolver desafios e alcançar os seus objetivos.</p></article>
+<article class="value"><h3>Visão</h3><p>Ser uma referência de confiança e profissionalismo no nosso setor de atividade.</p></article>
+<article class="value"><h3>Valores</h3><p>Responsabilidade, integridade, respeito, transparência e compromisso com a qualidade.</p></article>
+</div>
+</div>
+</section>
+
+<section class="container split">
+<img class="photo" src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1100&q=85" alt="Espaço de trabalho profissional">
+<div><div class="tag">A nossa diferença</div>
+<h2>Trabalhamos com atenção a cada detalhe.</h2>
+<p>Ouvimos, analisamos e apresentamos propostas claras. Procuramos manter uma comunicação próxima durante todas as etapas do trabalho, respeitando os prazos e os objetivos acordados.</p>
+</div>
+</section>
+
+<section class="cta">
+<h2>Vamos conversar sobre o seu projeto?</h2>
+<p>Partilhe connosco o seu desafio. Teremos todo o gosto em conhecer as suas necessidades.</p>
+<a class="btn" href="contacto.html">Entrar em contacto</a>
+</section>
+</main>
+
+<footer><div class="footer-inner">
+<div><strong>PRIME CORPORATE</strong><p>Soluções profissionais para empresas.</p></div>
+<div><a href="index.html">Início</a> · <a href="servicos.html">Serviços</a> · <a href="contacto.html">Contacto</a></div>
+<div><p>WhatsApp: +258 87 879 2335</p></div>
+</div></footer>
+</body>
+</html>

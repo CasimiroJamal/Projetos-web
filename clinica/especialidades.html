@@ -1,0 +1,51 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Especialidades | MedCare</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f6faf9;color:#253b49}a{text-decoration:none;color:inherit}
+header{background:#123047;color:white;padding:20px 6%;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.logo{font-size:23px;font-weight:bold}nav{display:flex;gap:18px;flex-wrap:wrap}nav a{font-size:13px}
+main{max-width:1100px;margin:auto;padding:65px 22px}.tag{color:#168b83;font-weight:bold;letter-spacing:2px;font-size:12px}
+h1{font-size:42px;color:#123047;margin:10px 0}.lead{color:#71818c;max-width:650px}
+.tools{display:flex;gap:12px;flex-wrap:wrap;margin:30px 0}
+input,select{padding:13px;border:1px solid #d8e4e1;border-radius:8px;font-size:15px;background:white}
+input{flex:1;min-width:210px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:white;border:1px solid #e5eeeb;border-radius:12px;padding:25px}
+.card small{color:#168b83;font-weight:bold}.card h3{color:#123047;margin:12px 0}.card p{color:#71818c;font-size:14px}
+.card a{display:inline-block;margin-top:15px;color:#168b83;font-weight:bold;font-size:14px}
+footer{background:#123047;color:white;text-align:center;padding:28px;margin-top:70px}
+@media(max-width:750px){.grid{grid-template-columns:1fr 1fr}h1{font-size:34px}}
+@media(max-width:500px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><a class="logo" href="index.html">MedCare</a><nav><a href="index.html">Início</a><a href="especialidades.html">Especialidades</a><a href="equipa.html">Equipa</a><a href="marcacoes.html">Marcações</a><a href="contacto.html">Contacto</a></nav></header>
+<main>
+<span class="tag">ÁREAS DE ATENDIMENTO</span>
+<h1>As nossas especialidades</h1>
+<p class="lead">Consulte as áreas de atendimento e selecione a especialidade sobre a qual pretende obter informações. A lista abaixo é demonstrativa e deve ser adaptada aos serviços efetivamente disponíveis.</p>
+<div class="tools">
+<input id="search" type="search" placeholder="Pesquisar especialidade...">
+<select id="category"><option value="">Todas as áreas</option><option>Consultas</option><option>Prevenção</option><option>Diagnóstico</option></select>
+</div>
+<div class="grid" id="grid">
+<article class="card" data-name="medicina geral" data-cat="Consultas"><small>CONSULTAS</small><h3>Medicina Geral</h3><p>Avaliação geral e orientação inicial para diferentes necessidades de saúde.</p><a href="marcacoes.html?especialidade=Medicina%20Geral">Solicitar informação</a></article>
+<article class="card" data-name="pediatria" data-cat="Consultas"><small>CONSULTAS</small><h3>Pediatria</h3><p>Acompanhamento de saúde infantil, conforme disponibilidade clínica.</p><a href="marcacoes.html?especialidade=Pediatria">Solicitar informação</a></article>
+<article class="card" data-name="saude materna" data-cat="Prevenção"><small>PREVENÇÃO</small><h3>Saúde Materna</h3><p>Serviços de acompanhamento e orientação de saúde da mulher.</p><a href="marcacoes.html?especialidade=Saúde%20Materna">Solicitar informação</a></article>
+<article class="card" data-name="odontologia" data-cat="Consultas"><small>CONSULTAS</small><h3>Odontologia</h3><p>Avaliação e cuidados de saúde oral.</p><a href="marcacoes.html?especialidade=Odontologia">Solicitar informação</a></article>
+<article class="card" data-name="nutricao" data-cat="Prevenção"><small>PREVENÇÃO</small><h3>Nutrição</h3><p>Orientação alimentar e acompanhamento nutricional.</p><a href="marcacoes.html?especialidade=Nutrição">Solicitar informação</a></article>
+<article class="card" data-name="analises clinicas" data-cat="Diagnóstico"><small>DIAGNÓSTICO</small><h3>Análises Clínicas</h3><p>Informação sobre exames e procedimentos disponíveis.</p><a href="marcacoes.html?especialidade=Análises%20Clínicas">Solicitar informação</a></article>
+</div>
+</main>
+<footer>MedCare Clínica | Informações demonstrativas. Confirme os serviços disponíveis.</footer>
+<script>
+const search=document.getElementById('search'),category=document.getElementById('category');
+function filter(){document.querySelectorAll('.card').forEach(card=>{const matchName=card.dataset.name.includes(search.value.toLowerCase());const matchCat=!category.value||card.dataset.cat===category.value;card.hidden=!(matchName&&matchCat)})}
+search.addEventListener('input',filter);category.addEventListener('change',filter);
+</script>
+</body>
+</html>

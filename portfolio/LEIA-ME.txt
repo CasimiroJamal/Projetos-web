@@ -1,0 +1,4 @@
+Projeto: Portfólio
+Pasta: portfolio
+Páginas recebidas: 5
+Os ficheiros originais estão guardados na pasta originais/.

@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pedido de Reserva | Maré Alta</title>
+<style>
+:root{--navy:#142d40;--sand:#d7b98b}*{box-sizing:border-box;margin:0;padding:0}body{font-family:Arial,sans-serif;background:#f7f5ef;color:#263b49;line-height:1.6}a{text-decoration:none;color:inherit}.top{background:#102737;color:white;padding:9px 7%;font-size:12px}.nav{background:white;padding:20px 7%;display:flex;justify-content:space-between;align-items:center}.logo{font:30px Georgia;color:var(--navy)}.logo span{color:#b18b58}.links{display:flex;gap:22px;font-size:14px}.hero{background:var(--navy);color:white;padding:50px 7%}.hero small{color:var(--sand);text-transform:uppercase;letter-spacing:3px}.hero h1{font:43px Georgia;margin:8px 0}.hero p{color:#d6dfe3}.wrap{max-width:900px;margin:40px auto;padding:0 20px}.form{background:white;padding:32px;box-shadow:0 7px 25px #0000000b}.form h2{font:29px Georgia;color:var(--navy);margin-bottom:7px}.form>p{font-size:13px;color:#777;margin-bottom:20px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.field label{display:block;font-size:12px;font-weight:bold;margin:12px 0 6px}.field input,.field select,.field textarea{width:100%;padding:13px;border:1px solid #dcdcdc;font:14px Arial;background:white}.field textarea{min-height:100px;resize:vertical}.full{grid-column:1/-1}.btn{width:100%;padding:15px;background:var(--sand);border:0;color:var(--navy);font-weight:bold;margin-top:22px;cursor:pointer}.hint{font-size:11px;color:#888;margin-top:12px}.footer{background:#102737;color:#cbd5da;padding:28px 7%;margin-top:50px;font-size:13px}
+@media(max-width:650px){.nav{align-items:flex-start;flex-direction:column;gap:12px}.links{flex-wrap:wrap}.grid{grid-template-columns:1fr}.full{grid-column:auto}.hero h1{font-size:35px}.form{padding:22px}}
+</style>
+</head>
+<body>
+<div class="top">Reservas e informações | +258 87 879 2335</div>
+<nav class="nav"><a class="logo" href="index.html">MARÉ <span>ALTA</span></a><div class="links"><a href="index.html">Início</a><a href="quartos.html">Acomodações</a><a href="contacto.html">Contactos</a></div></nav>
+<header class="hero"><small>Planeie a sua estadia</small><h1>Pedido de reserva</h1><p>Preencha os dados e envie o seu pedido para confirmação.</p></header>
+<main class="wrap">
+<form class="form" id="reservation">
+<h2>Dados da reserva</h2><p>O envio deste formulário representa um pedido, não uma reserva confirmada.</p>
+<div class="grid">
+<div class="field"><label for="name">Nome completo *</label><input id="name" required placeholder="O seu nome"></div>
+<div class="field"><label for="phone">Telefone / WhatsApp *</label><input id="phone" type="tel" required placeholder="+258 ..."></div>
+<div class="field"><label for="email">E-mail</label><input id="email" type="email" placeholder="nome@email.com"></div>
+<div class="field"><label for="room">Tipo de acomodação *</label><select id="room" required><option value="">Selecione o quarto</option><option>Quarto Standard</option><option>Quarto Executivo</option><option>Suite Premium</option><option>Quarto Familiar</option></select></div>
+<div class="field"><label for="arrival">Data de entrada *</label><input id="arrival" type="date" required></div>
+<div class="field"><label for="departure">Data de saída *</label><input id="departure" type="date" required></div>
+<div class="field"><label for="guests">Número de hóspedes *</label><select id="guests" required><option value="">Selecione</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div>
+<div class="field"><label for="rooms">Número de quartos pretendidos</label><select id="rooms"><option>1</option><option>2</option><option>3</option><option>4</option></select></div>
+<div class="field full"><label for="notes">Pedidos especiais ou observações</label><textarea id="notes" placeholder="Ex.: horário previsto de chegada, necessidades especiais..."></textarea></div>
+</div>
+<button class="btn" type="submit">Enviar pedido pelo WhatsApp</button>
+<p class="hint">O WhatsApp será aberto com os dados preenchidos. Reveja a mensagem e confirme o envio. A disponibilidade será confirmada pelo hotel.</p>
+</form>
+</main>
+<footer class="footer">MARÉ ALTA HOTEL · Moçambique · +258 87 879 2335</footer>
+<script>
+const form=document.getElementById("reservation");
+const today=new Date();const todayString=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);
+const arrival=document.getElementById("arrival"),departure=document.getElementById("departure");
+arrival.min=todayString;departure.min=todayString;
+arrival.addEventListener("change",()=>{departure.min=arrival.value;if(departure.value&&departure.value<=arrival.value)departure.value=""});
+const params=new URLSearchParams(location.search);
+if(params.get("quarto"))document.getElementById("room").value=params.get("quarto");
+if(params.get("entrada"))arrival.value=params.get("entrada");
+if(params.get("saida"))departure.value=params.get("saida");
+if(params.get("hospedes"))document.getElementById("guests").value=params.get("hospedes");
+form.addEventListener("submit",e=>{
+e.preventDefault();
+const name=document.getElementById("name").value.trim(),phone=document.getElementById("phone").value.trim(),email=document.getElementById("email").value.trim(),room=document.getElementById("room").value,guests=document.getElementById("guests").value,rooms=document.getElementById("rooms").value,notes=document.getElementById("notes").value.trim();
+if(!name||!phone||!room||!arrival.value||!departure.value||!guests){alert("Preencha todos os campos obrigatórios.");return;}
+if(new Date(departure.value)<=new Date(arrival.value)){alert("A data de saída deve ser posterior à data de entrada.");return;}
+if(new Date(arrival.value)<new Date(todayString+"T00:00:00")){alert("Escolha uma data de entrada válida.");return;}
+const message=`PEDIDO DE RESERVA - MARÉ ALTA HOTEL\n\nNome: ${name}\nTelefone: ${phone}\nE-mail: ${email||"Não indicado"}\nAcomodação: ${room}\nEntrada: ${arrival.value}\nSaída: ${departure.value}\nHóspedes: ${guests}\nQuartos: ${rooms}\nObservações: ${notes||"Nenhuma"}\n\nSolicito confirmação de disponibilidade e condições.`;
+window.open("https://wa.me/258878792335?text="+encodeURIComponent(message),"_blank","noopener");
+});
+</script>
+</body>
+</html>

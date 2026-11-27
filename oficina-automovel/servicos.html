@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Serviços | Torque Auto</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f3f5f6;color:#172b35;line-height:1.6}
+a{text-decoration:none;color:inherit}
+header{background:#102b3a;color:white;padding:19px 7%;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.logo{font-size:22px;font-weight:900}.logo span{color:#e34c42}
+nav{display:flex;gap:20px;flex-wrap:wrap}nav a{font-size:13px;color:#dbe3e7}
+.hero{padding:70px 8%;background:#17475d;color:white}
+.hero small{color:#ff827a;font-weight:bold;letter-spacing:3px}
+h1{font-size:clamp(38px,5vw,60px);line-height:1.1;margin:13px 0}
+.hero p{max-width:650px;color:#d5e0e4}
+main{padding:55px 8%}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:30px}
+.filters button{padding:11px 17px;background:white;border:1px solid #ccd4d8;cursor:pointer;font-weight:bold}
+.filters button.active,.filters button:hover{background:#e34c42;color:white;border-color:#e34c42}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:white;border:1px solid #e1e5e7;padding:27px;min-height:240px;display:flex;flex-direction:column}
+.card[hidden]{display:none}
+.card small{color:#e34c42;font-weight:bold;letter-spacing:2px}
+.card h2{font-size:21px;margin:13px 0}
+.card p{font-size:14px;color:#66757d;flex:1}
+.card a{font-size:13px;font-weight:bold;margin-top:18px;border-bottom:2px solid #e34c42;width:max-content}
+.info{margin-top:35px;padding:25px;background:#e2e8eb;border-left:4px solid #e34c42;color:#53616a}
+footer{background:#0b1d27;color:#bdc9ce;padding:30px 8%;display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px;font-size:13px}
+@media(max-width:850px){.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:550px){.grid{grid-template-columns:1fr}main{padding:40px 6%}}
+</style>
+</head>
+<body>
+<header>
+<a class="logo" href="index.html">TORQUE<span>.</span> AUTO</a>
+<nav><a href="index.html">Início</a><a href="servicos.html">Serviços</a><a href="oficina.html">A Oficina</a><a href="marcacao.html">Marcação</a></nav>
+</header>
+
+<section class="hero">
+<small>ÁREAS DE ASSISTÊNCIA</small>
+<h1>Serviços para diferentes necessidades automóveis.</h1>
+<p>Escolha uma categoria para conhecer os serviços disponíveis e solicitar uma avaliação.</p>
+</section>
+
+<main>
+<div class="filters">
+<button class="active" data-filter="todos">Todos</button>
+<button data-filter="mecanica">Mecânica</button>
+<button data-filter="eletrica">Elétrica</button>
+<button data-filter="manutencao">Manutenção</button>
+<button data-filter="diagnostico">Diagnóstico</button>
+</div>
+
+<div class="grid">
+<article class="card" data-category="mecanica"><small>MECÂNICA</small><h2>Motor</h2><p>Inspeção e avaliação de problemas relacionados com o funcionamento do motor.</p><a href="marcacao.html?servico=Motor">Solicitar serviço</a></article>
+<article class="card" data-category="mecanica"><small>MECÂNICA</small><h2>Travões</h2><p>Verificação do sistema de travagem e avaliação do estado dos seus componentes.</p><a href="marcacao.html?servico=Travões">Solicitar serviço</a></article>
+<article class="card" data-category="mecanica"><small>MECÂNICA</small><h2>Suspensão</h2><p>Inspeção de componentes da suspensão e direção.</p><a href="marcacao.html?servico=Suspensão">Solicitar serviço</a></article>
+<article class="card" data-category="eletrica"><small>ELÉTRICA</small><h2>Sistema elétrico</h2><p>Avaliação de falhas elétricas, ligações, fusíveis e circuitos.</p><a href="marcacao.html?servico=Sistema%20elétrico">Solicitar serviço</a></article>
+<article class="card" data-category="eletrica"><small>ELÉTRICA</small><h2>Bateria e arranque</h2><p>Verificação da bateria, alternador e sistema de arranque.</p><a href="marcacao.html?servico=Bateria%20e%20arranque">Solicitar serviço</a></article>
+<article class="card" data-category="manutencao"><small>MANUTENÇÃO</small><h2>Mudança de óleo</h2><p>Substituição de óleo e filtros conforme as recomendações aplicáveis ao veículo.</p><a href="marcacao.html?servico=Mudança%20de%20óleo">Solicitar serviço</a></article>
+<article class="card" data-category="manutencao"><small>MANUTENÇÃO</small><h2>Revisão periódica</h2><p>Inspeção preventiva de componentes e sistemas do automóvel.</p><a href="marcacao.html?servico=Revisão%20periódica">Solicitar serviço</a></article>
+<article class="card" data-category="diagnostico"><small>DIAGNÓSTICO</small><h2>Diagnóstico eletrónico</h2><p>Leitura e avaliação de códigos de avaria com equipamento compatível.</p><a href="marcacao.html?servico=Diagnóstico%20eletrónico">Solicitar serviço</a></article>
+<article class="card" data-category="diagnostico"><small>DIAGNÓSTICO</small><h2>Inspeção geral</h2><p>Avaliação inicial do estado geral do veículo e identificação de necessidades.</p><a href="marcacao.html?servico=Inspeção%20geral">Solicitar serviço</a></article>
+</div>
+
+<div class="info"><strong>Informação:</strong> os serviços disponíveis dependem dos equipamentos, técnicos e capacidade real da oficina. Confirme previamente a disponibilidade e o preço de cada intervenção.</div>
+</main>
+
+<footer><span>TORQUE. AUTO</span><span>+258 87 879 2335</span><span>Moçambique</span></footer>
+
+<script>
+const buttons=document.querySelectorAll('[data-filter]');
+const cards=document.querySelectorAll('.card');
+buttons.forEach(button=>button.addEventListener('click',()=>{
+buttons.forEach(item=>item.classList.remove('active'));
+button.classList.add('active');
+const filter=button.dataset.filter;
+cards.forEach(card=>card.hidden=filter!=='todos'&&card.dataset.category!==filter);
+}));
+</script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+Projeto: Eng de Construção
+Pasta: eng-de-construcao
+Páginas recebidas: 4
+PENDENTE: index.html (não veio no ZIP).
+Os ficheiros originais estão guardados na pasta originais/.

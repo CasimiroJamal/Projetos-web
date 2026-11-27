@@ -1,0 +1,42 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Galeria | Black Crown</title>
+<style>
+:root{--gold:#c9a45c;--bg:#101010}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:Arial,sans-serif;background:var(--bg);color:#fff;line-height:1.6}a{color:inherit;text-decoration:none}
+header{padding:22px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #333;position:sticky;top:0;background:#101010;z-index:5}.logo{font:25px Georgia;color:var(--gold);letter-spacing:3px}nav{display:flex;gap:22px}nav a{font-size:13px;color:#ddd}nav a:hover,nav a.active{color:var(--gold)}.menu{display:none;background:none;color:white;border:1px solid #555;padding:8px}
+main{padding:65px 8%}.eyebrow{color:var(--gold);letter-spacing:3px;font-size:12px;text-transform:uppercase}.intro{text-align:center;margin-bottom:35px}h1{font:clamp(40px,6vw,62px) Georgia;margin:12px 0}.intro p{color:#aaa}.filters{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:30px 0}.filters button{background:#202020;border:1px solid #444;color:#ddd;padding:10px 18px;cursor:pointer}.filters button.active,.filters button:hover{background:var(--gold);color:#111;border-color:var(--gold)}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.tile{position:relative;min-height:290px;overflow:hidden;background:#222}.tile img{width:100%;height:100%;min-height:290px;object-fit:cover;display:block;transition:transform .4s}.tile:hover img{transform:scale(1.06)}.tile span{position:absolute;bottom:0;left:0;right:0;padding:20px;background:linear-gradient(transparent,rgba(0,0,0,.9));font:22px Georgia}.tile.hide{display:none}.call{text-align:center;margin-top:55px;padding:35px;background:#1b1b1b}.call p{color:#aaa}.btn{display:inline-block;background:var(--gold);color:#111;padding:13px 22px;margin-top:18px;font-weight:bold}
+footer{padding:25px 8%;border-top:1px solid #333;color:#999;display:flex;justify-content:space-between;flex-wrap:wrap;gap:15px}
+@media(max-width:760px){nav{display:none;position:absolute;top:70px;left:0;width:100%;background:#171717;padding:20px;flex-direction:column}.menu{display:block}nav.open{display:flex}.gallery{grid-template-columns:repeat(2,1fr)}main{padding:45px 6%}}
+@media(max-width:480px){.gallery{grid-template-columns:1fr}.tile,.tile img{min-height:330px}}
+</style>
+</head>
+<body>
+<header><a class="logo" href="index.html">BLACK CROWN</a><button class="menu" onclick="document.querySelector('nav').classList.toggle('open')">MENU</button><nav><a href="index.html">Início</a><a href="servicos.html">Serviços</a><a class="active" href="galeria.html">Galeria</a><a href="marcacoes.html">Marcações</a><a href="contacto.html">Contacto</a></nav></header>
+<main>
+<div class="intro"><div class="eyebrow">Inspiração e personalidade</div><h1>O nosso trabalho</h1><p>Explore alguns estilos de corte e cuidado masculino. As fotografias são ilustrativas.</p></div>
+<div class="filters"><button class="active" data-filter="all">Todos</button><button data-filter="fade">Fade</button><button data-filter="classico">Clássico</button><button data-filter="barba">Barba</button></div>
+<div class="gallery">
+<div class="tile" data-type="fade"><img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=700&q=85" alt="Exemplo de corte masculino"><span>Fade moderno</span></div>
+<div class="tile" data-type="classico"><img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=700&q=85" alt="Interior de barbearia"><span>Estilo clássico</span></div>
+<div class="tile" data-type="barba"><img src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?auto=format&fit=crop&w=700&q=85" alt="Cuidado de barba"><span>Barba definida</span></div>
+<div class="tile" data-type="fade"><img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=700&q=85" alt="Corte de cabelo"><span>Acabamento preciso</span></div>
+<div class="tile" data-type="classico"><img src="https://images.unsplash.com/photo-1517832606299-7ae9b720a186?auto=format&fit=crop&w=700&q=85" alt="Barbeiro a trabalhar"><span>Corte personalizado</span></div>
+<div class="tile" data-type="barba"><img src="https://images.unsplash.com/photo-1620331311520-246422fd82f9?auto=format&fit=crop&w=700&q=85" alt="Estilo masculino"><span>Cuidado masculino</span></div>
+</div>
+<div class="call"><h2 style="font:30px Georgia">Gostou de algum estilo?</h2><p>Entre em contacto e solicite a sua marcação.</p><a class="btn" href="marcacoes.html">Marcar agora</a></div>
+</main>
+<footer><span>© 2026 Black Crown Barbearia.</span><a href="contacto.html">Contacto</a></footer>
+<script>
+document.querySelectorAll('.filters button').forEach(button=>button.addEventListener('click',()=>{
+ document.querySelectorAll('.filters button').forEach(b=>b.classList.remove('active'));
+ button.classList.add('active');
+ const filter=button.dataset.filter;
+ document.querySelectorAll('.tile').forEach(tile=>tile.classList.toggle('hide',filter!=='all'&&tile.dataset.type!==filter));
+}));
+</script>
+</body></html>

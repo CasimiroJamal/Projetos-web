@@ -1,0 +1,65 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FORMA — Loja Online</title>
+<style>
+:root{--blue:#2448e8;--ink:#17191f;--paper:#f5f5f2;--line:#deded8}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:Arial,sans-serif;background:var(--paper);color:var(--ink)}a{text-decoration:none;color:inherit}
+.top{background:var(--blue);color:white;text-align:center;padding:9px;font-size:11px;letter-spacing:2px}
+header{padding:22px 6%;display:flex;align-items:center;justify-content:space-between;background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.logo{font-size:30px;font-weight:900;letter-spacing:-2px}.logo span{color:var(--blue)}
+nav{display:flex;gap:25px}nav a{font-size:13px;font-weight:bold}nav a:hover,nav a.active{color:var(--blue)}
+.cart{border:1px solid var(--ink);padding:10px 15px;font-size:12px;font-weight:bold}
+.menu{display:none;background:var(--ink);color:white;border:0;padding:9px}
+.hero{padding:75px 8% 65px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;min-height:570px}
+.kicker{font-size:11px;letter-spacing:3px;color:var(--blue);font-weight:bold}
+h1{font-size:clamp(50px,7vw,88px);line-height:.94;letter-spacing:-5px;margin:25px 0}
+.hero p{max-width:430px;color:#64666c;line-height:1.8;font-size:15px}
+.btn{display:inline-block;background:var(--blue);color:white;padding:16px 25px;margin-top:27px;font-size:12px;font-weight:bold;letter-spacing:1px}
+.hero-image{height:440px;background:url('https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1200&q=85') center/cover;position:relative}
+.hero-image:after{content:"NOVA COLEÇÃO / 2026";position:absolute;bottom:18px;left:18px;background:white;padding:12px;font-size:10px;letter-spacing:2px}
+.strip{background:var(--ink);color:white;padding:18px 6%;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;font-size:11px;letter-spacing:2px}
+section{padding:75px 7%}.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:30px;gap:20px}.section-head h2{font-size:38px;letter-spacing:-2px}.section-head a{color:var(--blue);font-weight:bold;font-size:13px}
+.products{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.product img{width:100%;height:320px;object-fit:cover;display:block;background:#e7e7e3}.product-info{padding:14px 0}.product-info small{color:#888;font-size:10px;letter-spacing:2px}.product-info h3{font-size:18px;margin:6px 0}.product-info strong{color:var(--blue)}
+.about{background:#e8e9ee;display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}.about h2{font-size:44px;letter-spacing:-3px;line-height:1.05}.about p{color:#666;line-height:1.8;margin-top:18px}.about img{width:100%;height:350px;object-fit:cover}
+footer{background:var(--ink);color:white;padding:35px 7%;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:12px}
+@media(max-width:760px){header{flex-wrap:wrap}.menu{display:block}nav{display:none;order:4;width:100%;flex-direction:column;padding-top:20px}nav.open{display:flex}.hero{grid-template-columns:1fr;padding:50px 7%}.hero-image{height:330px}.products{grid-template-columns:repeat(2,1fr)}.product img{height:230px}.about{grid-template-columns:1fr}.section-head h2{font-size:30px}}
+@media(max-width:480px){.products{grid-template-columns:1fr}.product img{height:300px}h1{letter-spacing:-3px}.strip{font-size:9px}}
+</style>
+</head>
+<body>
+<div class="top">ENTREGA SOB CONSULTA · NOVIDADES TODAS AS SEMANAS</div>
+<header>
+<a class="logo" href="index.html">FORMA<span>.</span></a>
+<button class="menu" onclick="document.querySelector('nav').classList.toggle('open')">MENU</button>
+<nav><a class="active" href="index.html">Início</a><a href="produtos.html">Produtos</a><a href="carrinho.html">Carrinho</a><a href="contacto.html">Contacto</a></nav>
+<a class="cart" href="carrinho.html">SACO (<span id="count">0</span>)</a>
+</header>
+<main>
+<section class="hero">
+<div><div class="kicker">CURADORIA CONTEMPORÂNEA / 001</div><h1>Menos ruído.<br>Mais estilo.</h1><p>Uma seleção de produtos escolhidos para quem valoriza design, funcionalidade e personalidade. Descubra uma nova forma de comprar.</p><a class="btn" href="produtos.html">EXPLORAR PRODUTOS →</a></div>
+<div class="hero-image"></div>
+</section>
+<div class="strip"><span>DESIGN COM INTENÇÃO</span><span>QUALIDADE NO DETALHE</span><span>COMPRA SIMPLES</span></div>
+<section>
+<div class="section-head"><div><div class="kicker">SELEÇÃO DA SEMANA</div><h2>Escolhas em destaque.</h2></div><a href="produtos.html">VER CATÁLOGO →</a></div>
+<div class="products">
+<a class="product" href="produto.html?id=1"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=85" alt="Ténis vermelho"><div class="product-info"><small>CALÇADO</small><h3>Ténis Urban One</h3><strong>2.450 MZN</strong></div></a>
+<a class="product" href="produto.html?id=2"><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=85" alt="Relógio"><div class="product-info"><small>ACESSÓRIOS</small><h3>Relógio Minimal</h3><strong>3.200 MZN</strong></div></a>
+<a class="product" href="produto.html?id=3"><img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=85" alt="Auscultadores"><div class="product-info"><small>TECNOLOGIA</small><h3>Headphones Studio</h3><strong>2.800 MZN</strong></div></a>
+</div>
+</section>
+<section class="about">
+<div><div class="kicker">A NOSSA IDEIA</div><h2>Comprar melhor começa por escolher melhor.</h2><p>Na FORMA, cada produto tem uma função, uma identidade e uma razão para estar na coleção. Queremos tornar a experiência de compra clara, simples e agradável.</p><a class="btn" href="sobre.html">CONHECER A LOJA</a></div>
+<img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1000&q=85" alt="Espaço comercial moderno">
+</section>
+</main>
+<footer><span>FORMA. — Loja demonstrativa</span><span>WhatsApp +258 87 879 2335</span><a href="contacto.html">Contactar</a></footer>
+<script>
+const cart=()=>{try{return JSON.parse(localStorage.getItem('formaCart')||'[]')}catch{return []}};
+document.getElementById('count').textContent=cart().reduce((s,p)=>s+p.qty,0);
+</script>
+</body>
+</html>

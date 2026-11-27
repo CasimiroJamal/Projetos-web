@@ -1,0 +1,55 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Marcação | AutoTech Garage</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#252729;color:white}a{text-decoration:none;color:inherit}
+header{padding:20px 7%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px;border-bottom:1px solid #454545}.logo{font-weight:900;font-size:21px}nav{display:flex;gap:18px;flex-wrap:wrap;font-size:13px}nav a:hover{color:#d19b72}
+.layout{display:grid;grid-template-columns:.8fr 1.2fr;min-height:calc(100vh - 75px)}.side{padding:70px 12%;background:#a52b32}.side small{letter-spacing:3px}.side h1{font-size:48px;line-height:1.05}.side p{color:#f4dddd;line-height:1.7}
+.form-area{padding:55px 9%;max-width:800px}.form-area h2{font-size:30px;margin-top:0}.form-area>p{color:#bbb;margin-bottom:25px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:18px}.field{display:flex;flex-direction:column;gap:8px}.full{grid-column:1/-1}label{font-size:13px;color:#ddd}input,select,textarea{width:100%;padding:14px;border:1px solid #555;background:#33373a;color:white;border-radius:3px;font:inherit}textarea{min-height:115px;resize:vertical}input:focus,select:focus,textarea:focus{outline:2px solid #c18a61;border-color:transparent}.btn{grid-column:1/-1;background:#c18a61;border:0;color:#211f1d;padding:16px;font-weight:bold;font-size:15px;cursor:pointer}.hint{font-size:12px;color:#aaa;grid-column:1/-1;line-height:1.5}
+footer{padding:20px 7%;color:#aaa;font-size:12px}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.side{padding:45px 8%}.side h1{font-size:40px}.form-area{padding:40px 7%}}@media(max-width:520px){form{grid-template-columns:1fr}.full,.btn,.hint{grid-column:1}}
+</style>
+</head>
+<body>
+<header><a class="logo" href="index.html">AUTOTECH GARAGE</a><nav><a href="index.html">Início</a><a href="servicos.html">Serviços</a><a href="oficina.html">A oficina</a><a href="marcacao.html">Marcação</a><a href="contacto.html">Contacto</a></nav></header>
+<main class="layout">
+<section class="side"><small>ATENDIMENTO</small><h1>Vamos cuidar do seu veículo.</h1><p>Preencha os dados para solicitar uma marcação. A oficina poderá confirmar a disponibilidade e combinar o horário pelo WhatsApp.</p></section>
+<section class="form-area">
+<h2>Solicitar marcação</h2><p>Os campos assinalados são necessários para preparar o pedido.</p>
+<form id="booking">
+<div class="field"><label for="nome">Nome completo *</label><input id="nome" required placeholder="O seu nome"></div>
+<div class="field"><label for="telefone">Telefone *</label><input id="telefone" required type="tel" placeholder="+258 ..."></div>
+<div class="field"><label for="marca">Marca do veículo *</label><input id="marca" required placeholder="Ex.: Toyota"></div>
+<div class="field"><label for="modelo">Modelo *</label><input id="modelo" required placeholder="Ex.: Corolla"></div>
+<div class="field"><label for="ano">Ano do veículo</label><input id="ano" type="number" min="1950" max="2035" placeholder="Ex.: 2015"></div>
+<div class="field"><label for="matricula">Matrícula</label><input id="matricula" placeholder="Matrícula do veículo"></div>
+<div class="field full"><label for="servico">Serviço pretendido *</label><select id="servico" required><option value="">Selecione</option><option>Diagnóstico automóvel</option><option>Manutenção preventiva</option><option>Reparação mecânica</option><option>Sistema elétrico</option><option>Travões e suspensão</option><option>Ar condicionado</option><option>Outro / Não sei</option></select></div>
+<div class="field"><label for="data">Data pretendida</label><input id="data" type="date"></div>
+<div class="field"><label for="hora">Horário preferido</label><select id="hora"><option>Manhã</option><option>Tarde</option><option>Qualquer horário</option></select></div>
+<div class="field full"><label for="problema">Descreva o problema</label><textarea id="problema" placeholder="Explique os sintomas ou o serviço de que precisa"></textarea></div>
+<button class="btn" type="submit">Enviar pedido pelo WhatsApp</button>
+<p class="hint">O pedido será preparado no WhatsApp. A marcação só fica confirmada depois da resposta da oficina.</p>
+</form>
+</section>
+</main>
+<footer>AutoTech Garage — Contacto demonstrativo: +258 87 879 2335</footer>
+<script>
+const form=document.getElementById('booking');
+form.addEventListener('submit',function(e){
+e.preventDefault();
+if(!form.reportValidity())return;
+const ids=['nome','telefone','marca','modelo','ano','matricula','servico','data','hora','problema'];
+const labels=['Nome','Telefone','Marca','Modelo','Ano','Matrícula','Serviço','Data pretendida','Horário','Descrição'];
+let message='PEDIDO DE MARCAÇÃO - AUTOTECH GARAGE\n\n';
+ids.forEach((id,i)=>{const value=document.getElementById(id).value.trim();if(value)message+=labels[i]+': '+value+'\n';});
+message+='\nSolicito confirmação da disponibilidade e do horário.';
+window.open('https://wa.me/258878792335?text='+encodeURIComponent(message),'_blank');
+});
+document.getElementById('data').min=new Date().toISOString().split('T')[0];
+</script>
+</body>
+</html>

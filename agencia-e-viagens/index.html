@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Horizonte Travel | Viagens e Turismo</title>
+<style>
+:root{--ocean:#07566b;--deep:#063b4b;--sand:#f3eadb;--green:#8ba98a;--ink:#18333b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.6}
+a{text-decoration:none;color:inherit}
+header{position:absolute;top:0;left:0;width:100%;z-index:5;padding:22px 7%;display:flex;justify-content:space-between;align-items:center;gap:20px;color:white}
+.logo{font-size:23px;font-weight:900;letter-spacing:1px}.logo span{color:#b7d9c0}
+nav{display:flex;gap:22px;flex-wrap:wrap}
+nav a{font-size:13px;color:#f2f5f5}
+nav a:hover{color:#b7d9c0}
+.hero{min-height:680px;background:linear-gradient(90deg,rgba(3,42,54,.78),rgba(3,42,54,.12)),url('https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1900&q=85') center/cover;display:flex;align-items:center;padding:120px 9% 80px;color:white}
+.hero-content{max-width:700px}
+.hero small{letter-spacing:4px;color:#c6e2ca;font-weight:bold}
+h1{font-size:clamp(44px,7vw,82px);line-height:1.02;margin:20px 0}
+.hero p{font-size:17px;color:#e4eeee;max-width:550px}
+.btn{display:inline-block;background:#b7d9c0;color:#063b4b;padding:14px 23px;font-weight:bold;margin-top:28px}
+.section{padding:85px 8%}
+.heading{max-width:700px;margin-bottom:38px}
+.heading small{color:var(--ocean);font-weight:bold;letter-spacing:3px}
+h2{font-size:clamp(30px,4vw,45px);line-height:1.15;margin:12px 0}
+.heading p{color:#687b80}
+.destinations{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.destination{height:390px;position:relative;overflow:hidden;background:#ddd}
+.destination img{width:100%;height:100%;object-fit:cover;transition:.4s}
+.destination:hover img{transform:scale(1.06)}
+.destination-info{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:25px;color:white;background:linear-gradient(transparent,rgba(0,0,0,.8))}
+.destination-info small{color:#c6e2ca;letter-spacing:2px}
+.destination-info h3{font-size:25px}
+.destination-info a{font-size:13px;font-weight:bold;margin-top:10px}
+.experience{background:var(--sand);display:grid;grid-template-columns:1fr 1fr;gap:45px;align-items:center}
+.experience img{width:100%;height:400px;object-fit:cover}
+.experience p{color:#657579;margin-top:15px}
+.points{margin-top:24px;display:grid;gap:12px}
+.points div{padding:12px 15px;border-left:3px solid var(--ocean);background:#fff}
+.banner{background:var(--ocean);color:white;padding:55px 8%;display:flex;justify-content:space-between;align-items:center;gap:25px;flex-wrap:wrap}
+.banner h2{max-width:650px;margin:0}
+.banner .btn{background:#c6e2ca;margin:0}
+footer{background:var(--deep);color:#d2e0e3;padding:35px 8%;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13px}
+@media(max-width:800px){header{position:relative;background:var(--deep);align-items:flex-start;flex-direction:column}.hero{min-height:560px;padding:75px 7%}.destinations{grid-template-columns:1fr 1fr}.experience{grid-template-columns:1fr}}
+@media(max-width:540px){.destinations{grid-template-columns:1fr}.destination{height:330px}.section{padding:60px 7%}.experience img{height:270px}}
+</style>
+</head>
+<body>
+<header>
+<a class="logo" href="index.html">HORIZONTE<span>.</span> TRAVEL</a>
+<nav>
+<a href="index.html">Início</a>
+<a href="destinos.html">Destinos</a>
+<a href="pacotes.html">Pacotes</a>
+<a href="reservas.html">Reservas</a>
+</nav>
+</header>
+
+<main>
+<section class="hero">
+<div class="hero-content">
+<small>DESCUBRA NOVOS HORIZONTES</small>
+<h1>O mundo tem lugares à sua espera.</h1>
+<p>Explore destinos, conheça novas culturas e planeie a sua próxima viagem com acompanhamento desde o primeiro contacto.</p>
+<a class="btn" href="destinos.html">Explorar destinos</a>
+</div>
+</section>
+
+<section class="section">
+<div class="heading">
+<small>DESTINOS EM DESTAQUE</small>
+<h2>Encontre o lugar que combina consigo.</h2>
+<p>Uma seleção de destinos de exemplo para apresentar as experiências que a sua agência poderá organizar.</p>
+</div>
+<div class="destinations">
+<article class="destination"><img src="https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=900&q=80" alt="Praia tropical"><div class="destination-info"><small>PRAIAS</small><h3>Ilhas e praias</h3><a href="destinos.html">Descobrir destinos</a></div></article>
+<article class="destination"><img src="https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=900&q=80" alt="Safari africano"><div class="destination-info"><small>NATUREZA</small><h3>Safari e aventura</h3><a href="destinos.html">Descobrir destinos</a></div></article>
+<article class="destination"><img src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=900&q=80" alt="Cidade iluminada"><div class="destination-info"><small>CIDADES</small><h3>Viagens urbanas</h3><a href="destinos.html">Descobrir destinos</a></div></article>
+</div>
+</section>
+
+<section class="section experience">
+<div>
+<small style="color:#07566b;font-weight:bold;letter-spacing:3px">VIAGENS PERSONALIZADAS</small>
+<h2>Uma viagem começa muito antes da partida.</h2>
+<p>Partilhe o seu destino, as datas pretendidas e o tipo de experiência que procura. A agência poderá preparar uma proposta adequada às suas necessidades.</p>
+<div class="points">
+<div>Orientação na escolha do destino.</div>
+<div>Planeamento de viagens individuais ou em grupo.</div>
+<div>Informações sobre alojamento e transporte.</div>
+<div>Apoio na organização do itinerário.</div>
+</div>
+<a class="btn" href="reservas.html">Planear a minha viagem</a>
+</div>
+<img src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=1000&q=85" alt="Passaporte e mapa de viagem">
+</section>
+
+<section class="banner">
+<h2>O próximo destino pode ser o início de uma grande história.</h2>
+<a class="btn" href="pacotes.html">Ver pacotes de viagem</a>
+</section>
+</main>
+
+<footer>
+<div><strong>HORIZONTE. TRAVEL</strong><br>Viagens e experiências.</div>
+<div>WhatsApp: +258 87 879 2335<br>Moçambique</div>
+<div>© <span id="year"></span> Horizonte Travel.</div>
+</footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>

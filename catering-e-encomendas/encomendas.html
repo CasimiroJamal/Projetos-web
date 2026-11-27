@@ -1,0 +1,121 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Finalizar Encomenda | Sabor & Mesa</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial;background:#f5efe5;color:#211d19;line-height:1.6}
+header{background:#211d19;color:white;padding:18px 7%;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.logo{color:white;text-decoration:none;font-weight:900;font-size:23px}
+.logo span{color:#d8a46d}
+nav{display:flex;gap:16px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-size:13px}
+main{max-width:1050px;margin:50px auto;padding:0 20px}
+h1{font:43px Georgia}
+.intro{color:#786e64;margin:8px 0 30px}
+.layout{display:grid;grid-template-columns:1fr 350px;gap:25px}
+.panel{background:white;padding:25px;margin-bottom:20px}
+h2{font:25px Georgia;margin-bottom:17px}
+label{font-size:13px;display:block;margin-bottom:5px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #ddd;margin-bottom:15px;font:inherit}
+textarea{min-height:85px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.item{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid #eee}
+.item button{background:#211d19;color:white;border:0;padding:5px 9px;cursor:pointer}
+.total{display:flex;justify-content:space-between;font-weight:bold;font-size:21px;padding:18px 0}
+.btn{background:#bd572e;color:white;border:0;padding:15px;width:100%;font-weight:bold;cursor:pointer}
+.btn:hover{background:#963e20}
+.note{font-size:12px;color:#777;margin-top:12px}
+.empty{color:#777;padding:12px 0}
+@media(max-width:750px){.layout{grid-template-columns:1fr}.row{grid-template-columns:1fr}main{margin:30px auto}h1{font-size:35px}}
+</style>
+</head>
+<body>
+<header>
+<a class="logo" href="index.html">SABOR <span>&</span> MESA</a>
+<nav><a href="index.html">Início</a><a href="menu.html">Menu</a><a href="eventos.html">Eventos</a><a href="encomendas.html">Encomendas</a><a href="contacto.html">Contacto</a></nav>
+</header>
+<main>
+<h1>Finalizar encomenda</h1>
+<p class="intro">Revise os produtos e indique como pretende receber o seu pedido.</p>
+<div class="layout">
+<div>
+<section class="panel">
+<h2>Os seus produtos</h2>
+<div id="items"></div>
+<div class="total"><span>Total dos produtos</span><span id="total">0 MZN</span></div>
+<a href="menu.html" style="color:#bd572e">Adicionar mais produtos</a>
+</section>
+<section class="panel">
+<h2>Dados da encomenda</h2>
+<form id="orderForm">
+<label>Nome completo</label><input id="name" required placeholder="Nome do cliente">
+<div class="row">
+<div><label>Telefone</label><input id="phone" required type="tel" placeholder="Número de contacto"></div>
+<div><label>Data pretendida</label><input id="date" type="date" required></div>
+</div>
+<div class="row">
+<div><label>Hora pretendida</label><input id="time" type="time" required></div>
+<div><label>Receção</label><select id="method"><option>Entrega</option><option>Levantamento</option></select></div>
+</div>
+<label>Endereço ou local de levantamento</label><input id="address" required placeholder="Bairro, rua ou referência">
+<label>Observações</label><textarea id="notes" placeholder="Instruções especiais para a encomenda"></textarea>
+<button class="btn" type="submit">Enviar encomenda pelo WhatsApp</button>
+<p class="note">O pedido será preparado como mensagem. Confirme o envio dentro do WhatsApp. A encomenda só fica confirmada após resposta do estabelecimento.</p>
+</form>
+</section>
+</div>
+<aside class="panel">
+<h2>Resumo</h2>
+<p>Produtos selecionados:</p>
+<div id="summary"></div>
+<div class="total"><span>Total</span><span id="sideTotal">0 MZN</span></div>
+<p class="note">Os preços apresentados são exemplos. Custos de entrega, disponibilidade e preço final devem ser confirmados pelo estabelecimento.</p>
+</aside>
+</div>
+</main>
+<script>
+let cart=JSON.parse(localStorage.getItem("saborMesaCart")||"[]");
+const money=n=>n.toLocaleString("pt-PT")+" MZN";
+function total(){return cart.reduce((s,p)=>s+p.price*p.qty,0)}
+function save(){localStorage.setItem("saborMesaCart",JSON.stringify(cart));render()}
+function change(id,d){const p=cart.find(x=>x.id===id);if(!p)return;p.qty+=d;if(p.qty<=0)cart=cart.filter(x=>x.id!==id);save()}
+function render(){
+const html=cart.map(p=>`<div class="item"><div><strong>${p.name}</strong><br><small>${money(p.price)} × ${p.qty}</small><br><button onclick="change(${p.id},-1)">−</button> <button onclick="change(${p.id},1)">+</button></div><strong>${money(p.price*p.qty)}</strong></div>`).join("");
+document.getElementById("items").innerHTML=html||'<p class="empty">Ainda não adicionou produtos. Visite o menu para escolher.</p>';
+document.getElementById("summary").innerHTML=cart.map(p=>`<p>${p.qty} × ${p.name}</p>`).join("")||'<p class="empty">Sem produtos.</p>';
+document.getElementById("total").textContent=money(total());
+document.getElementById("sideTotal").textContent=money(total());
+}
+document.getElementById("date").min=new Date().toISOString().split("T")[0];
+document.getElementById("orderForm").addEventListener("submit",function(e){
+e.preventDefault();
+if(!cart.length){alert("Adicione produtos antes de enviar a encomenda.");return}
+const v=id=>document.getElementById(id).value.trim();
+const lines=cart.map(p=>`${p.qty} x ${p.name} - ${money(p.price*p.qty)}`).join("\n");
+const message=`ENCOMENDA - SABOR & MESA
+
+Cliente: ${v("name")}
+Telefone: ${v("phone")}
+Data: ${v("date")}
+Hora: ${v("time")}
+Receção: ${v("method")}
+Endereço: ${v("address")}
+
+PRODUTOS:
+${lines}
+
+TOTAL DOS PRODUTOS: ${money(total())}
+
+Observações: ${v("notes")}
+
+Solicito confirmação da disponibilidade, do preço final e das condições de entrega.`;
+window.open("https://wa.me/258878792335?text="+encodeURIComponent(message),"_blank");
+});
+render();
+</script>
+</body>
+</html>

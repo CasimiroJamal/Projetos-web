@@ -1,0 +1,44 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contacto — Atelier</title>
+<style>
+:root{--bg:#f3f0e8;--ink:#18252b;--orange:#e65d35;--muted:#687477;--line:#d8d5cc}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,sans-serif}a{color:inherit;text-decoration:none}.wrap{width:min(1120px,90%);margin:auto}header{padding:24px 0;border-bottom:1px solid var(--line)}.nav{display:flex;justify-content:space-between;align-items:center;gap:20px}.logo{font:bold 28px Georgia,serif;letter-spacing:-2px}.logo span{color:var(--orange)}nav{display:flex;gap:22px;flex-wrap:wrap;font-size:13px}nav a:hover,.active{color:var(--orange)}.eyebrow{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--orange);font-weight:bold}.intro{padding:70px 0 35px}.intro h1{font:clamp(48px,8vw,84px)/1 Georgia,serif;letter-spacing:-4px;margin:15px 0}.intro p{max-width:570px;color:var(--muted);line-height:1.8}.layout{display:grid;grid-template-columns:.8fr 1.2fr;gap:50px;padding:25px 0 70px}.info{background:var(--ink);color:white;padding:35px;height:max-content}.info h2{font:32px Georgia,serif}.info p{color:#c6cecc;line-height:1.8;font-size:14px}.info a{color:white;text-decoration:underline}.formbox{background:#e8e4da;padding:35px}label{display:block;font-size:12px;font-weight:bold;margin:17px 0 7px}input,select,textarea{width:100%;padding:14px;border:1px solid #c9c5bb;background:#f8f6f0;color:var(--ink);font:14px Arial;outline:none}input:focus,select:focus,textarea:focus{border-color:var(--orange)}textarea{min-height:130px;resize:vertical}.btn{width:100%;margin-top:22px;padding:16px;background:var(--orange);color:white;border:0;font-weight:bold;cursor:pointer}.btn:hover{background:var(--ink)}.notice{font-size:12px;color:var(--muted);line-height:1.6;margin-top:14px}#feedback{font-size:13px;color:#a13c26;margin-top:12px;min-height:18px}footer{padding:25px 0;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}@media(max-width:700px){.nav{align-items:flex-start;flex-direction:column}nav{gap:13px}.layout{grid-template-columns:1fr;gap:20px}.formbox,.info{padding:24px}}
+</style></head>
+<body>
+<header><div class="wrap nav"><a class="logo" href="index.html">atelier<span>.</span></a><nav><a href="index.html">Início</a><a href="projetos.html">Projetos</a><a href="servicos.html">Serviços</a><a href="sobre.html">Sobre</a><a class="active" href="contacto.html">Contacto</a></nav></div></header>
+<main class="wrap">
+<section class="intro"><div class="eyebrow">Vamos conversar</div><h1>Conte-me a sua ideia.</h1><p>Preencha os dados abaixo para apresentar o seu projeto. A mensagem será preparada para enviar pelo WhatsApp.</p></section>
+<section class="layout">
+<aside class="info"><div class="eyebrow">Contacto direto</div><h2>Uma boa conversa pode ser o início de algo grande.</h2><p>Para questões, propostas ou pedidos de colaboração, entre em contacto.</p><p><strong>WhatsApp</strong><br><a href="https://wa.me/258878792335" target="_blank" rel="noopener">+258 87 879 2335</a></p><p><strong>Disponibilidade</strong><br>Mediante agendamento e confirmação.</p><p><strong>Localização</strong><br>Moçambique</p></aside>
+<div class="formbox">
+<form id="contactForm">
+<label for="nome">Nome completo *</label><input id="nome" name="nome" required minlength="2" placeholder="O seu nome">
+<label for="telefone">O seu contacto *</label><input id="telefone" name="telefone" required placeholder="+258 ..." inputmode="tel">
+<label for="email">E-mail</label><input id="email" name="email" type="email" placeholder="nome@exemplo.com">
+<label for="servico">Que serviço procura? *</label><select id="servico" name="servico" required><option value="">Selecione uma opção</option><option>Identidade visual</option><option>Web design</option><option>Design gráfico</option><option>Consultoria criativa</option><option>Outro projeto</option></select>
+<label for="orcamento">Orçamento estimado</label><select id="orcamento" name="orcamento"><option value="Ainda não definido">Ainda não definido</option><option>Menos de 5.000 MZN</option><option>5.000 a 15.000 MZN</option><option>15.000 a 30.000 MZN</option><option>Mais de 30.000 MZN</option></select>
+<label for="mensagem">Descreva o seu projeto *</label><textarea id="mensagem" name="mensagem" required minlength="10" placeholder="O que pretende criar ou melhorar?"></textarea>
+<button class="btn" type="submit">Preparar mensagem no WhatsApp</button><div id="feedback" role="alert"></div>
+<p class="notice">Ao continuar, o WhatsApp será aberto com a mensagem preenchida. Reveja os dados e confirme o envio dentro da aplicação.</p>
+</form>
+</div></section>
+</main><footer class="wrap">© 2026 Atelier — Portfólio demonstrativo.</footer>
+<script>
+document.getElementById('contactForm').addEventListener('submit',function(event){
+event.preventDefault();
+const form=this;
+if(!form.reportValidity())return;
+const nome=document.getElementById('nome').value.trim();
+const telefone=document.getElementById('telefone').value.trim();
+const email=document.getElementById('email').value.trim();
+const servico=document.getElementById('servico').value;
+const orcamento=document.getElementById('orcamento').value;
+const mensagem=document.getElementById('mensagem').value.trim();
+const texto=`Olá! Gostaria de apresentar um projeto.%0A%0ANome: ${encodeURIComponent(nome)}%0AContacto: ${encodeURIComponent(telefone)}%0AE-mail: ${encodeURIComponent(email||'Não indicado')}%0AServiço: ${encodeURIComponent(servico)}%0AOrçamento: ${encodeURIComponent(orcamento)}%0A%0ADetalhes: ${encodeURIComponent(mensagem)}`;
+document.getElementById('feedback').textContent='A abrir o WhatsApp para confirmar o envio...';
+window.open('https://wa.me/258878792335?text='+texto,'_blank','noopener');
+});
+</script></body></html>

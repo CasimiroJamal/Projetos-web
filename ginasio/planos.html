@@ -1,0 +1,154 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IRON HOUSE | Inscrição</title>
+<style>
+:root{--orange:#ff642e;--dark:#101114;--panel:#1a1c21;--muted:#a4a7ae}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:var(--dark);color:#f7f7f7;line-height:1.65}
+a{text-decoration:none;color:inherit}
+header{background:#101114;position:sticky;top:0;z-index:10;border-bottom:1px solid #292b30}
+.nav{max-width:1200px;margin:auto;padding:17px 22px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.logo{font-size:25px;font-weight:900}.logo span{color:var(--orange)}
+nav{display:flex;gap:23px;flex-wrap:wrap}
+nav a{font-size:13px;font-weight:700;color:#c5c5c5;text-transform:uppercase}
+nav a:hover,nav a.active{color:var(--orange)}
+.hero{padding:75px 22px;background:linear-gradient(100deg,#101114,#20242b)}
+.inner{max-width:1200px;margin:auto}
+small{color:var(--orange);font-weight:900;letter-spacing:3px}
+h1{font-size:clamp(38px,6vw,60px);text-transform:uppercase;margin:12px 0}
+.hero p{color:#bbb;max-width:600px}
+.layout{max-width:1200px;margin:auto;padding:65px 22px;display:grid;grid-template-columns:.8fr 1.2fr;gap:25px}
+.info,.form-box{background:var(--panel);padding:30px;border:1px solid #30333a}
+h2{font-size:27px;margin-bottom:12px}
+p{color:var(--muted)}
+.item{padding:18px 0;border-bottom:1px solid #33363c}
+.item:last-child{border:0}
+.item strong{display:block;margin-bottom:5px}
+.item a{color:var(--orange)}
+label{display:block;margin:17px 0 7px;font-size:13px;font-weight:800}
+input,select,textarea{width:100%;padding:13px;background:#101114;border:1px solid #3a3d44;color:white;border-radius:3px;font:inherit;font-size:14px}
+textarea{min-height:120px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--orange)}
+button{width:100%;border:0;background:var(--orange);padding:15px;color:white;font-weight:900;text-transform:uppercase;cursor:pointer;margin-top:20px}
+.note{font-size:12px;margin-top:12px}
+footer{background:#090a0c;padding:35px 22px}
+.footer-inner{max-width:1200px;margin:auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer p{font-size:13px;margin-top:8px}
+@media(max-width:760px){.nav{flex-direction:column;align-items:flex-start}nav{gap:13px}.layout{grid-template-columns:1fr;padding-top:35px}}
+</style>
+</head>
+<body>
+<header><div class="nav">
+<a class="logo" href="index.html">IRON<span>HOUSE</span></a>
+<nav><a href="index.html">Início</a><a href="sobre.html">Sobre</a><a href="planos.html">Planos</a><a class="active" href="contacto.html">Contacto</a></nav>
+</div></header>
+
+<section class="hero"><div class="inner">
+<small>COMEÇA A TUA EVOLUÇÃO</small>
+<h1>Inscreve-te e começa a treinar.</h1>
+<p>Preenche os dados para receber informações sobre adesão, modalidades e horários.</p>
+</div></section>
+
+<main class="layout">
+<aside class="info">
+<h2>Fala connosco</h2>
+<p>Estamos disponíveis para esclarecer dúvidas e apresentar as condições de adesão.</p>
+<div class="item"><strong>WhatsApp</strong><a href="https://wa.me/258878792335" target="_blank" rel="noopener">+258 87 879 2335</a></div>
+<div class="item"><strong>Localização</strong><p>Moçambique — inserir endereço do ginásio.</p></div>
+<div class="item"><strong>Horários</strong><p>Inserir horários reais de funcionamento.</p></div>
+<div class="item"><strong>Modalidades</strong><p>Musculação, cardio, aeróbica e treino personalizado.</p></div>
+</aside>
+
+<section class="form-box">
+<h2>Pedido de inscrição</h2>
+<p>Preenche os campos e continua no WhatsApp.</p>
+<form id="registration">
+<label for="name">Nome completo</label>
+<input id="name" required placeholder="O teu nome">
+
+<label for="phone">Número de telefone</label>
+<input id="phone" type="tel" required placeholder="+258 ...">
+
+<label for="age">Idade</label>
+<input id="age" type="number" min="14" max="100" required placeholder="A tua idade">
+
+<label for="plan">Plano pretendido</label>
+<select id="plan" required>
+<option value="">Seleciona um plano</option>
+<option value="Diário">Diário</option>
+<option value="Mensal">Mensal</option>
+<option value="Personal">Treino Personalizado</option>
+<option value="Informações">Quero apenas informações</option>
+</select>
+
+<label for="goal">Objetivo principal</label>
+<select id="goal" required>
+<option value="">Seleciona o teu objetivo</option>
+<option>Ganhar massa muscular</option>
+<option>Perder peso</option>
+<option>Melhorar resistência física</option>
+<option>Melhorar saúde e condição física</option>
+<option>Outro objetivo</option>
+</select>
+
+<label for="message">Mensagem adicional</label>
+<textarea id="message" placeholder="Indica alguma informação que consideres importante."></textarea>
+
+<button type="submit">Enviar pedido pelo WhatsApp</button>
+<p class="note">O formulário abre o WhatsApp com os dados preenchidos. Confirma a mensagem antes de enviar. Os dados não são guardados neste website.</p>
+</form>
+</section>
+</main>
+
+<footer><div class="footer-inner">
+<div><strong>IRON HOUSE</strong><p>Treino, disciplina e evolução.</p></div>
+<div><a href="index.html">Início</a> · <a href="sobre.html">Sobre</a> · <a href="planos.html">Planos</a></div>
+<div><p>WhatsApp: +258 87 879 2335</p></div>
+</div></footer>
+
+<script>
+const WHATSAPP = "258878792335";
+
+const params = new URLSearchParams(window.location.search);
+const selectedPlan = params.get("plano");
+if(selectedPlan){
+  const plan = document.getElementById("plan");
+  const option = [...plan.options].find(item => item.value.toLowerCase() === selectedPlan.toLowerCase());
+  if(option) plan.value = option.value;
+}
+
+document.getElementById("registration").addEventListener("submit", function(event){
+  event.preventDefault();
+
+  const name = document.getElementById("name").value.trim();
+  const phone = document.getElementById("phone").value.trim();
+  const age = document.getElementById("age").value;
+  const plan = document.getElementById("plan").value;
+  const goal = document.getElementById("goal").value;
+  const message = document.getElementById("message").value.trim();
+
+  if(!name || !phone || !age || !plan || !goal){
+    alert("Preenche todos os campos obrigatórios.");
+    return;
+  }
+
+  const text = `PEDIDO DE INSCRIÇÃO - IRON HOUSE
+
+Nome: ${name}
+Telefone: ${phone}
+Idade: ${age}
+Plano: ${plan}
+Objetivo: ${goal}
+
+Mensagem adicional: ${message || "Sem mensagem adicional."}`;
+
+  const url = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(text);
+  window.open(url, "_blank", "noopener");
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contactos | Maré Alta Hotel</title>
+<style>
+:root{--navy:#142d40;--sand:#d7b98b}*{box-sizing:border-box;margin:0;padding:0}body{font-family:Arial,sans-serif;color:#263b49;background:#faf9f6;line-height:1.6}a{text-decoration:none;color:inherit}.top{background:#102737;color:white;padding:9px 7%;font-size:12px}.nav{background:white;padding:20px 7%;display:flex;justify-content:space-between;align-items:center}.logo{font:30px Georgia;color:var(--navy)}.logo span{color:#b18b58}.links{display:flex;gap:22px;font-size:14px}.hero{background:var(--navy);color:white;padding:55px 7%}.hero small{color:var(--sand);letter-spacing:3px;text-transform:uppercase}.hero h1{font:44px Georgia;margin:9px 0}.hero p{color:#d6dfe3;max-width:580px}.wrap{max-width:1100px;margin:45px auto;padding:0 20px;display:grid;grid-template-columns:1fr 1.3fr;gap:28px}.info,.form{background:white;padding:30px;border:1px solid #eee}.info h2,.form h2{font:28px Georgia;color:var(--navy);margin-bottom:12px}.info p{font-size:14px;color:#777}.item{padding:16px 0;border-bottom:1px solid #eee}.item strong{color:var(--navy);font-size:14px}.item p{margin-top:5px}.form label{display:block;font-size:12px;font-weight:bold;margin:13px 0 6px}.form input,.form textarea{width:100%;padding:13px;border:1px solid #ddd;font:14px Arial}.form textarea{min-height:130px;resize:vertical}.btn{width:100%;background:var(--sand);color:var(--navy);padding:15px;border:0;margin-top:18px;font-weight:bold;cursor:pointer}.hint{font-size:11px;color:#888;margin-top:10px}.footer{background:#102737;color:#cbd5da;padding:30px 7%;margin-top:50px;font-size:13px}
+@media(max-width:700px){.nav{align-items:flex-start;flex-direction:column;gap:12px}.links{flex-wrap:wrap}.wrap{grid-template-columns:1fr}.hero h1{font-size:36px}}
+</style>
+</head>
+<body>
+<div class="top">Maré Alta Hotel | +258 87 879 2335</div>
+<nav class="nav"><a class="logo" href="index.html">MARÉ <span>ALTA</span></a><div class="links"><a href="index.html">Início</a><a href="quartos.html">Acomodações</a><a href="reserva.html">Reservas</a><a href="contacto.html">Contactos</a></div></nav>
+<header class="hero"><small>Estamos disponíveis</small><h1>Entre em contacto.</h1><p>Tem alguma dúvida sobre o alojamento, os serviços ou a sua próxima estadia? Envie-nos uma mensagem.</p></header>
+<main class="wrap">
+<section class="info">
+<h2>Informações</h2><p>Entre em contacto para obter informações sobre serviços, localização, condições e disponibilidade.</p>
+<div class="item"><strong>Telefone e WhatsApp</strong><p>+258 87 879 2335</p></div>
+<div class="item"><strong>Localização</strong><p>Moçambique. Inserir aqui a morada real do hotel.</p></div>
+<div class="item"><strong>Atendimento</strong><p>Consulte os horários e condições diretamente com a receção.</p></div>
+<div class="item"><strong>Reservas</strong><p>Todos os pedidos estão sujeitos a confirmação de disponibilidade.</p></div>
+</section>
+<section class="form">
+<h2>Enviar mensagem</h2>
+<form id="contactForm">
+<label for="name">Nome completo *</label><input id="name" required placeholder="O seu nome">
+<label for="phone">Telefone *</label><input id="phone" type="tel" required placeholder="+258 ...">
+<label for="subject">Assunto *</label><input id="subject" required placeholder="Ex.: Informações sobre quartos">
+<label for="message">Mensagem *</label><textarea id="message" required placeholder="Escreva a sua mensagem..."></textarea>
+<button class="btn" type="submit">Continuar pelo WhatsApp</button>
+<p class="hint">Será aberta uma conversa no WhatsApp com a mensagem preparada. Confirme o envio na aplicação.</p>
+</form>
+</section>
+</main>
+<footer class="footer">MARÉ ALTA HOTEL · Moçambique · +258 87 879 2335</footer>
+<script>
+document.getElementById("contactForm").addEventListener("submit",function(e){
+e.preventDefault();
+const name=document.getElementById("name").value.trim(),phone=document.getElementById("phone").value.trim(),subject=document.getElementById("subject").value.trim(),message=document.getElementById("message").value.trim();
+if(!name||!phone||!subject||!message){alert("Preencha os campos obrigatórios.");return;}
+const text=`CONTACTO - MARÉ ALTA HOTEL\n\nNome: ${name}\nTelefone: ${phone}\nAssunto: ${subject}\nMensagem: ${message}`;
+window.open("https://wa.me/258878792335?text="+encodeURIComponent(text),"_blank","noopener");
+});
+</script>
+</body>
+</html>

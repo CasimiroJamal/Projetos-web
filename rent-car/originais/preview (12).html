@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reservas | Driveway Rentals</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:Arial,sans-serif;background:#f1efe9;color:#18263a;line-height:1.5}
+header{background:#101d32;color:white;padding:18px 7%;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}.logo{font-size:22px;font-weight:900;color:white;text-decoration:none}.logo span{color:#c8a45d}nav{display:flex;gap:17px;flex-wrap:wrap}nav a{color:white;text-decoration:none;font-size:13px;font-weight:bold}
+.intro{padding:45px 7% 25px}.intro small{color:#987437;font-weight:bold;letter-spacing:2px}.intro h1{font-size:clamp(35px,5vw,48px);margin:7px 0}.intro p{color:#65717d}
+.layout{padding:20px 7% 65px;display:grid;grid-template-columns:1.15fr .85fr;gap:24px;align-items:start}.panel{background:white;border-radius:7px;padding:28px;box-shadow:0 10px 30px #101d3210}.panel h2{font-size:23px;margin-bottom:20px}
+.field{margin-bottom:16px}.field label{display:block;font-size:14px;font-weight:bold;margin-bottom:7px}.field input,.field select,.field textarea{width:100%;padding:13px;border:1px solid #d3d5d7;border-radius:4px;font:inherit;color:#18263a;background:white}.field textarea{min-height:90px;resize:vertical}.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.btn{width:100%;border:0;background:#c8a45d;color:#101d32;padding:15px;font-size:15px;font-weight:900;border-radius:4px;cursor:pointer}.btn:hover{background:#b58d43}
+.side{background:#101d32;color:white;position:sticky;top:20px}.side h2{color:#c8a45d}.side p{color:#d5dce5;margin:10px 0}.side li{margin:9px 0;color:#d5dce5}.side ul{padding-left:20px}.side .line{border-top:1px solid #ffffff30;margin-top:20px;padding-top:17px}
+.note{font-size:13px;color:#65717d;margin-top:14px}.success{display:none;background:#e2f5e9;color:#205c37;padding:13px;margin-top:15px;border-radius:4px}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.side{position:static}}@media(max-width:520px){header{padding:16px 5%}.intro,.layout{padding-left:5%;padding-right:5%}.panel{padding:20px}.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><a class="logo" href="index.html">DRIVEWAY <span>RENTALS</span></a><nav><a href="index.html">Início</a><a href="viaturas.html">Viaturas</a><a href="servicos.html">Serviços</a><a href="reservas.html">Reservas</a><a href="contacto.html">Contacto</a></nav></header>
+<section class="intro"><small>PEDIDO DE RESERVA</small><h1>Vamos preparar a sua viagem.</h1><p>Preencha o formulário para solicitar disponibilidade e condições de aluguer.</p></section>
+<main class="layout">
+<form class="panel" id="bookingForm">
+<h2>Informações da reserva</h2>
+<div class="field"><label for="nome">Nome completo *</label><input id="nome" required maxlength="100" placeholder="Nome do cliente"></div>
+<div class="row">
+<div class="field"><label for="telefone">Telefone *</label><input id="telefone" type="tel" required maxlength="25" placeholder="+258 ..."></div>
+<div class="field"><label for="email">Email (opcional)</label><input id="email" type="email" maxlength="100" placeholder="nome@email.com"></div>
+</div>
+<div class="field"><label for="viatura">Categoria / viatura pretendida *</label><select id="viatura" required><option value="">Selecione</option><option>Compacto urbano</option><option>Sedan familiar</option><option>SUV de passageiros</option><option>4x4</option><option>Pick-up</option><option>Viatura executiva</option><option>Qualquer viatura disponível</option></select></div>
+<div class="field"><label for="servico">Modalidade de aluguer *</label><select id="servico" required><option value="">Selecione</option><option>Aluguer diário</option><option>Aluguer semanal</option><option>Aluguer mensal</option><option>Aluguer com motorista (se disponível)</option></select></div>
+<div class="row">
+<div class="field"><label for="inicio">Data de levantamento *</label><input id="inicio" type="date" required></div>
+<div class="field"><label for="fim">Data de devolução *</label><input id="fim" type="date" required></div>
+</div>
+<div class="field"><label for="local">Local de levantamento / destino</label><input id="local" maxlength="160" placeholder="Indique a cidade ou local"></div>
+<div class="field"><label for="detalhes">Informações adicionais</label><textarea id="detalhes" maxlength="600" placeholder="Número de passageiros, tipo de viagem ou outras necessidades"></textarea></div>
+<button class="btn" type="submit">Enviar pedido pelo WhatsApp</button>
+<p class="note">Este formulário é um pedido de consulta, não uma reserva confirmada. A empresa deverá confirmar disponibilidade, preço, documentação e contrato.</p>
+<div class="success" id="success">A preparar a mensagem para WhatsApp...</div>
+</form>
+<aside class="panel side"><h2>Antes de enviar</h2><p>Tenha em atenção que a confirmação depende da disponibilidade da frota e das condições da empresa.</p><ul><li>Confirme o modelo e a categoria da viatura.</li><li>Verifique os requisitos de idade e carta de condução.</li><li>Solicite informação sobre seguro e caução.</li><li>Leia o contrato e as condições de utilização.</li></ul><div class="line"><strong>Atendimento</strong><p>WhatsApp: +258 87 879 2335</p></div></aside>
+</main>
+<script>
+const form=document.getElementById("bookingForm");
+const start=document.getElementById("inicio");
+const end=document.getElementById("fim");
+const today=new Date();
+const localToday=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);
+start.min=localToday;end.min=localToday;
+start.addEventListener("change",()=>{end.min=start.value||localToday;if(end.value&&end.value<start.value)end.value=""});
+const params=new URLSearchParams(location.search);
+if(params.get("viatura"))document.getElementById("viatura").value=params.get("viatura");
+if(params.get("servico"))document.getElementById("servico").value=params.get("servico");
+form.addEventListener("submit",event=>{
+event.preventDefault();
+if(!form.reportValidity())return;
+if(end.value<start.value){end.setCustomValidity("A data de devolução deve ser igual ou posterior à data de levantamento.");end.reportValidity();end.setCustomValidity("");return}
+const fields={
+nome:document.getElementById("nome").value.trim(),
+telefone:document.getElementById("telefone").value.trim(),
+email:document.getElementById("email").value.trim(),
+viatura:document.getElementById("viatura").value,
+servico:document.getElementById("servico").value,
+inicio:start.value,
+fim:end.value,
+local:document.getElementById("local").value.trim(),
+detalhes:document.getElementById("detalhes").value.trim()
+};
+const message=[
+"Olá! Gostaria de solicitar uma reserva de viatura.",
+"Nome: "+fields.nome,
+"Telefone: "+fields.telefone,
+"Email: "+(fields.email||"Não indicado"),
+"Viatura: "+fields.viatura,
+"Modalidade: "+fields.servico,
+"Levantamento: "+fields.inicio,
+"Devolução: "+fields.fim,
+"Local/destino: "+(fields.local||"A combinar"),
+"Detalhes: "+(fields.detalhes||"Sem detalhes adicionais"),
+"Por favor, confirmem disponibilidade, preço e condições."
+].join("\n");
+document.getElementById("success").style.display="block";
+window.open("https://wa.me/258878792335?text="+encodeURIComponent(message),"_blank","noopener,noreferrer");
+});
+</script>
+</body>
+</html>

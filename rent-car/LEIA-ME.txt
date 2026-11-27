@@ -1,0 +1,4 @@
+Projeto: Rent Car
+Pasta: rent-car
+Páginas recebidas: 5
+Os ficheiros originais estão guardados na pasta originais/.

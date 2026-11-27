@@ -1,0 +1,64 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contacto | MedCare</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;color:#263c49;background:#fff}a{text-decoration:none;color:inherit}
+header{padding:20px 6%;background:#eaf6f3;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.logo{font-size:23px;font-weight:bold;color:#123047}nav{display:flex;gap:17px;flex-wrap:wrap}nav a{font-size:13px}
+main{max-width:1050px;margin:auto;padding:65px 22px}.tag{color:#168b83;font-size:12px;font-weight:bold;letter-spacing:2px}
+h1{font-size:42px;color:#123047;margin:10px 0}.lead{color:#71818c;max-width:650px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:25px;margin-top:35px}
+.card{background:#f3f8f7;padding:28px;border-radius:12px}.card h2{color:#123047;font-size:22px;margin-bottom:13px}
+.card p{color:#647984;margin:10px 0;font-size:14px}
+input,textarea{width:100%;padding:13px;margin:8px 0 15px;border:1px solid #d5e3df;border-radius:7px;font:inherit}
+textarea{min-height:110px}
+button{background:#168b83;color:white;border:0;padding:14px 20px;border-radius:7px;font-weight:bold;cursor:pointer}
+footer{background:#123047;color:white;text-align:center;padding:28px;margin-top:70px}
+@media(max-width:650px){.grid{grid-template-columns:1fr}h1{font-size:34px}}
+</style>
+</head>
+<body>
+<header><a class="logo" href="index.html">MedCare</a><nav><a href="index.html">Início</a><a href="especialidades.html">Especialidades</a><a href="equipa.html">Equipa</a><a href="marcacoes.html">Marcações</a><a href="contacto.html">Contacto</a></nav></header>
+<main>
+<span class="tag">FALE CONNOSCO</span>
+<h1>Estamos disponíveis para ajudar.</h1>
+<p class="lead">Utilize os nossos canais de contacto para esclarecer questões administrativas, obter informações sobre serviços e solicitar orientações sobre marcações.</p>
+<div class="grid">
+<section class="card">
+<h2>Informações da clínica</h2>
+<p><strong>Telefone / WhatsApp</strong><br>+258 87 879 2335</p>
+<p><strong>Endereço</strong><br>Inserir endereço real da clínica.</p>
+<p><strong>Horário</strong><br>Inserir horário confirmado de atendimento.</p>
+<p><strong>Email</strong><br>Inserir endereço de email oficial.</p>
+<p><strong>Localização</strong><br>Adicionar aqui o mapa ou ligação para a localização real.</p>
+</section>
+<section class="card">
+<h2>Enviar uma mensagem</h2>
+<form id="contact">
+<label for="name">Nome</label><input id="name" required maxlength="100" placeholder="Nome completo">
+<label for="phone">Telefone</label><input id="phone" required type="tel" maxlength="25" placeholder="Contacto">
+<label for="subject">Assunto</label><input id="subject" required maxlength="100" placeholder="Assunto da mensagem">
+<label for="message">Mensagem</label><textarea id="message" required maxlength="500" placeholder="Escreva a sua mensagem administrativa"></textarea>
+<button type="submit">Continuar no WhatsApp</button>
+</form>
+</section>
+</div>
+</main>
+<footer>MedCare Clínica | Informação de contacto demonstrativa.</footer>
+<script>
+document.getElementById('contact').addEventListener('submit',function(e){
+e.preventDefault();
+const name=document.getElementById('name').value.trim();
+const phone=document.getElementById('phone').value.trim();
+const subject=document.getElementById('subject').value.trim();
+const message=document.getElementById('message').value.trim();
+if(!name||!phone||!subject||!message){alert('Preencha todos os campos.');return}
+const text=`CONTACTO - MEDCARE\nNome: ${name}\nTelefone: ${phone}\nAssunto: ${subject}\nMensagem: ${message}`;
+window.open('https://wa.me/258878792335?text='+encodeURIComponent(text),'_blank');
+});
+</script>
+</body>
+</html>

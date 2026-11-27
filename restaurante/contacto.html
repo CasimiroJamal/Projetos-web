@@ -1,0 +1,58 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contacto | Casa do Sabor</title>
+<style>
+:root{--green:#183c32;--orange:#c66b43;--cream:#f6f0e6}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:Arial,sans-serif;background:var(--cream);color:#252720;line-height:1.6}a{text-decoration:none;color:inherit}
+header{padding:20px 7%;display:flex;justify-content:space-between;align-items:center;background:white;position:sticky;top:0;z-index:5}.logo{font:bold 25px Georgia;color:var(--green)}.logo span{color:var(--orange)}nav{display:flex;gap:20px}nav a{font-size:13px;font-weight:bold}nav a.active{color:var(--orange)}.toggle{display:none;background:var(--green);color:white;border:0;padding:9px}
+.hero{background:linear-gradient(90deg,#183c32ee,#183c3270),url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1500&q=85') center/cover;padding:80px 8%;color:white}.hero small{color:#f0b28e;letter-spacing:3px}.hero h1{font:clamp(42px,6vw,62px) Georgia;margin:12px 0}.hero p{color:#eee;max-width:600px}
+main{padding:55px 7%;max-width:1200px;margin:auto}.grid{display:grid;grid-template-columns:1fr 1fr;gap:25px}.panel{background:white;padding:30px;border:1px solid #e6ddcf}.panel h2{font:28px Georgia;color:var(--green);margin-bottom:20px}.info{padding:13px 0;border-bottom:1px solid #eee}.info strong{display:block;color:var(--green)}.info span{color:#777}
+.form{display:grid;gap:14px}.form label{font-size:14px;font-weight:bold}.form input,.form textarea{width:100%;padding:13px;border:1px solid #d8d1c5;font:inherit;background:#fff}.form textarea{min-height:120px}.form button{border:0;background:var(--orange);color:white;padding:14px;font-weight:bold;cursor:pointer}.hours{margin-top:25px;background:#e9e1d4;padding:22px}.hours h3{font:23px Georgia;color:var(--green);margin-bottom:8px}.hours p{color:#666;font-size:14px}
+.map{margin-top:25px;padding:30px;background:#e9e1d4}.map h2{font:27px Georgia;color:var(--green);margin-bottom:8px}.map p{color:#666}.map a{display:inline-block;margin-top:12px;color:var(--orange);font-weight:bold}
+footer{background:#142f28;color:white;padding:25px 7%;display:flex;justify-content:space-between;flex-wrap:wrap;gap:15px}
+@media(max-width:760px){nav{display:none;position:absolute;top:68px;left:0;width:100%;background:white;padding:20px;flex-direction:column}.toggle{display:block}nav.open{display:flex}.grid{grid-template-columns:1fr}main{padding:35px 5%}.hero{padding:60px 7%}.panel{padding:23px}}
+</style>
+</head>
+<body>
+<header><a class="logo" href="index.html">CASA <span>DO SABOR</span></a><button class="toggle" onclick="document.querySelector('nav').classList.toggle('open')">MENU</button><nav><a href="index.html">Início</a><a href="menu.html">Menu</a><a href="sobre.html">Sobre nós</a><a href="encomendas.html">Encomendas</a><a class="active" href="contacto.html">Contacto</a></nav></header>
+<div class="hero"><small>FALE CONNOSCO</small><h1>Estamos aqui para si.</h1><p>Entre em contacto para esclarecer dúvidas, consultar disponibilidade ou obter informações sobre os nossos serviços.</p></div>
+<main>
+<div class="grid">
+<section class="panel">
+<h2>Informações do restaurante</h2>
+<div class="info"><strong>Telefone e WhatsApp</strong><span>+258 87 879 2335</span></div>
+<div class="info"><strong>Endereço</strong><span>Inserir endereço verdadeiro do restaurante</span></div>
+<div class="info"><strong>Email</strong><span>Inserir email comercial</span></div>
+<div class="info"><strong>Atendimento</strong><span>Segunda a sábado, 08:00–21:00 (exemplo)</span></div>
+<div class="hours"><h3>Horário de funcionamento</h3><p>Segunda a sexta: 08:00–21:00</p><p>Sábado: 09:00–22:00</p><p>Domingo: confirmar funcionamento</p><p style="margin-top:8px;font-size:12px">Horários ilustrativos: substituir pelos horários reais.</p></div>
+<a href="https://wa.me/258878792335" target="_blank" rel="noopener" style="display:inline-block;background:#183c32;color:white;padding:13px 20px;margin-top:20px;font-weight:bold">Abrir WhatsApp</a>
+</section>
+<section class="panel">
+<h2>Enviar uma mensagem</h2>
+<form class="form" id="contactForm">
+<div><label for="name">Nome</label><input id="name" required placeholder="O seu nome"></div>
+<div><label for="phone">Telefone</label><input id="phone" type="tel" required placeholder="+258..."></div>
+<div><label for="subject">Assunto</label><input id="subject" required placeholder="Ex.: Informação sobre menu"></div>
+<div><label for="message">Mensagem</label><textarea id="message" required placeholder="Escreva a sua mensagem..."></textarea></div>
+<button type="submit">Enviar pelo WhatsApp</button>
+</form>
+<p style="font-size:12px;color:#888;margin-top:13px">O WhatsApp será aberto com a mensagem preenchida. Confirme o envio na aplicação.</p>
+</section>
+</div>
+<div class="map"><h2>Onde estamos</h2><p>Substitua este espaço pelo endereço real do restaurante e adicione o link da localização no Google Maps.</p><a href="https://www.google.com/maps" target="_blank" rel="noopener">Abrir Google Maps</a></div>
+</main>
+<footer><span>© 2026 Casa do Sabor. Modelo demonstrativo.</span><span>WhatsApp: +258 87 879 2335</span><a href="menu.html">Consultar menu</a></footer>
+<script>
+document.getElementById('contactForm').addEventListener('submit',function(e){
+ e.preventDefault();
+ if(!this.reportValidity())return;
+ const val=id=>document.getElementById(id).value.trim();
+ const message=`CONTACTO - CASA DO SABOR\n\nNome: ${val('name')}\nTelefone: ${val('phone')}\nAssunto: ${val('subject')}\nMensagem: ${val('message')}`;
+ window.open('https://wa.me/258878792335?text='+encodeURIComponent(message),'_blank');
+});
+</script>
+</body>
+</html>

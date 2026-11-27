@@ -1,0 +1,31 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contactos | Terra Nobre</title>
+<style>
+:root{--g:#173b32;--d:#102a24;--gold:#b68a50}*{box-sizing:border-box;margin:0;padding:0}body{font-family:Arial,sans-serif;color:#29372f;background:#faf9f6;line-height:1.6}a{text-decoration:none;color:inherit}.top{background:var(--d);color:white;padding:9px 7%;font-size:12px}.nav{background:white;padding:18px 7%;display:flex;justify-content:space-between;align-items:center}.logo{font:bold 25px Georgia;color:var(--g)}.logo span{color:var(--gold)}.links{display:flex;gap:22px;font-size:14px}.hero{background:var(--g);color:white;padding:60px 7%}.hero small{color:#d7b887;text-transform:uppercase;letter-spacing:2px}.hero h1{font:46px Georgia;margin:8px 0}.hero p{color:#d7dfd9;max-width:570px}.wrap{max-width:1100px;margin:45px auto;padding:0 22px;display:grid;grid-template-columns:1fr 1.4fr;gap:30px}.info,.form{background:white;padding:30px;border:1px solid #eee}.info h2,.form h2{font:27px Georgia;color:var(--g);margin-bottom:15px}.info p{font-size:14px;color:#666;margin:12px 0}.info strong{color:var(--g)}.item{border-bottom:1px solid #eee;padding:13px 0}.form label{display:block;font-size:12px;font-weight:bold;margin:14px 0 6px}.form input,.form select,.form textarea{width:100%;padding:13px;border:1px solid #ddd;font:14px Arial;background:white}.form textarea{min-height:120px;resize:vertical}.btn{background:var(--gold);color:white;border:0;padding:15px 20px;width:100%;margin-top:18px;font-weight:bold;cursor:pointer}.hint{font-size:11px;color:#888;margin-top:10px}.footer{background:var(--d);color:#d2dbd5;padding:30px 7%;margin-top:50px;font-size:13px}
+@media(max-width:700px){.wrap{grid-template-columns:1fr}.nav{align-items:flex-start;flex-direction:column;gap:12px}.links{flex-wrap:wrap}.hero h1{font-size:37px}}
+</style>
+</head>
+<body>
+<div class="top">Consultoria imobiliária em Moçambique | +258 87 879 2335</div>
+<nav class="nav"><a class="logo" href="index.html">TERRA <span>NOBRE</span></a><div class="links"><a href="index.html">Início</a><a href="imoveis.html">Imóveis</a><a href="contacto.html">Contactos</a></div></nav>
+<header class="hero"><small>Estamos disponíveis para ajudar</small><h1>Vamos conversar?</h1><p>Procura um imóvel, pretende anunciar uma propriedade ou deseja esclarecer alguma questão? Envie-nos o seu pedido.</p></header>
+<main class="wrap">
+<section class="info"><h2>Fale connosco</h2><p>Escolha o canal mais conveniente. O atendimento pode ser organizado por marcação.</p><div class="item"><strong>WhatsApp</strong><p>+258 87 879 2335</p></div><div class="item"><strong>Área de atendimento</strong><p>Moçambique</p></div><div class="item"><strong>Serviços</strong><p>Compra, venda, arrendamento e divulgação de imóveis.</p></div><div class="item"><strong>Horário</strong><p>Atendimento mediante disponibilidade e marcação.</p></div></section>
+<section class="form"><h2>Enviar pedido</h2><form id="contactForm">
+<label for="name">Nome completo</label><input id="name" required placeholder="O seu nome">
+<label for="phone">Número de telefone</label><input id="phone" required type="tel" placeholder="+258 ...">
+<label for="reason">Motivo do contacto</label><select id="reason" required><option value="">Selecione uma opção</option><option>Quero comprar um imóvel</option><option>Procuro arrendar um imóvel</option><option>Quero vender um imóvel</option><option>Quero anunciar um imóvel para arrendamento</option><option>Outro assunto</option></select>
+<label for="location">Localização de interesse</label><input id="location" placeholder="Ex.: Nampula, Nacala, Maputo">
+<label for="message">Mensagem</label><textarea id="message" required placeholder="Descreva brevemente o que procura..."></textarea>
+<button class="btn" type="submit">Continuar pelo WhatsApp</button><p class="hint">Ao continuar, será aberto o WhatsApp com a mensagem preparada. Reveja e envie a mensagem na aplicação.</p>
+</form></section>
+</main>
+<footer class="footer">TERRA NOBRE · Moçambique · +258 87 879 2335</footer>
+<script>
+document.getElementById("contactForm").addEventListener("submit",function(e){e.preventDefault();const name=document.getElementById("name").value.trim(),phone=document.getElementById("phone").value.trim(),reason=document.getElementById("reason").value,place=document.getElementById("location").value.trim(),message=document.getElementById("message").value.trim();if(!name||!phone||!reason||!message){alert("Preencha os campos obrigatórios.");return;}const text=`PEDIDO DE CONTACTO - TERRA NOBRE\n\nNome: ${name}\nTelefone: ${phone}\nAssunto: ${reason}\nLocalização: ${place||"Não indicada"}\nMensagem: ${message}`;window.open("https://wa.me/258878792335?text="+encodeURIComponent(text),"_blank","noopener");});
+</script>
+</body></html>

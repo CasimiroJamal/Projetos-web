@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maison Belle | Serviços</title>
+<style>
+:root{--rose:#b96e78;--dark:#49343a;--cream:#faf5f0;--pink:#f1dfdc;--muted:#86777a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:var(--cream);color:var(--dark);line-height:1.65}
+a{text-decoration:none;color:inherit}
+header{background:white;position:sticky;top:0;z-index:10}
+.nav{max-width:1150px;margin:auto;padding:18px 22px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.logo{font-family:Georgia,serif;font-size:26px;font-weight:bold}.logo span{color:var(--rose)}
+nav{display:flex;gap:22px;flex-wrap:wrap}
+nav a{font-size:13px;font-weight:bold;color:#68565b}
+nav a:hover,nav a.active{color:var(--rose)}
+.hero{background:linear-gradient(90deg,#49343aeF,#49343a75),url('https://images.unsplash.com/photo-1600948836101-f9ffda59d250?auto=format&fit=crop&w=1700&q=85') center/cover;padding:90px 22px;color:white}
+.inner{max-width:1150px;margin:auto}
+small{color:#efc0c4;font-weight:800;letter-spacing:3px}
+h1{font-family:Georgia,serif;font-size:clamp(40px,6vw,65px);line-height:1.1;margin:14px 0}
+.hero p{max-width:600px;color:#eee1e2}
+.container{max-width:1150px;margin:auto;padding:75px 22px}
+.heading{text-align:center;max-width:650px;margin:0 auto 40px}
+.heading small{color:var(--rose)}
+h2{font-family:Georgia,serif;font-size:clamp(29px,4vw,42px);margin:12px 0}
+p{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.service{background:white;border:1px solid #eadbd8;overflow:hidden}
+.service img{width:100%;height:190px;object-fit:cover}
+.content{padding:22px}
+.content h3{font-family:Georgia,serif;font-size:21px}
+.content p{font-size:14px;margin-top:7px}
+.price{display:flex;justify-content:space-between;align-items:center;margin-top:18px;border-top:1px solid #eee0dd;padding-top:13px}
+.price strong{color:var(--rose);font-size:17px}
+.price a{font-size:12px;font-weight:800;color:var(--rose)}
+.note{background:var(--pink);padding:22px;margin-top:30px;font-size:13px}
+.cta{text-align:center;background:var(--dark);color:white;padding:60px 22px}
+.cta h2{color:white}
+.cta p{color:#dfd0d2}
+.btn{display:inline-block;background:var(--rose);padding:13px 22px;color:white;margin-top:20px;font-weight:bold;font-size:13px}
+footer{background:#35252a;color:white;padding:35px 22px}
+.footer-inner{max-width:1150px;margin:auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer p{font-size:13px;color:#d9c9cb;margin-top:8px}
+@media(max-width:760px){.nav{flex-direction:column;align-items:flex-start}nav{gap:13px}.grid{grid-template-columns:1fr}.service img{height:230px}}
+</style>
+</head>
+<body>
+<header><div class="nav">
+<a class="logo" href="index.html">MAISON <span>BELLE</span></a>
+<nav><a href="index.html">Início</a><a href="sobre.html">Sobre</a><a class="active" href="servicos.html">Serviços</a><a href="contacto.html">Marcações</a></nav>
+</div></header>
+
+<section class="hero"><div class="inner">
+<small>CATÁLOGO DE SERVIÇOS</small>
+<h1>Escolhe o cuidado que combina contigo.</h1>
+<p>Consulta alguns dos nossos serviços e solicita uma marcação. Os preços abaixo são exemplos para personalização.</p>
+</div></section>
+
+<main>
+<section class="container">
+<div class="heading"><small>OS NOSSOS SERVIÇOS</small><h2>Cuidados para diferentes necessidades.</h2><p>Adapta os serviços e os preços à oferta real do salão.</p></div>
+<div class="grid">
+<article class="service">
+<img src="https://images.unsplash.com/photo-1560869713-da86a9ecb1a4?auto=format&fit=crop&w=800&q=85" alt="Cabelo tratado">
+<div class="content"><h3>Lavagem e secagem</h3><p>Lavagem e finalização do cabelo de acordo com o estilo pretendido.</p><div class="price"><strong>Desde 350 MT</strong><a href="contacto.html?servico=Lavagem%20e%20secagem">MARCAR</a></div></div>
+</article>
+<article class="service">
+<img src="https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?auto=format&fit=crop&w=800&q=85" alt="Corte de cabelo">
+<div class="content"><h3>Corte de cabelo</h3><p>Cortes e acabamento personalizados de acordo com a preferência.</p><div class="price"><strong>Desde 400 MT</strong><a href="contacto.html?servico=Corte%20de%20cabelo">MARCAR</a></div></div>
+</article>
+<article class="service">
+<img src="https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?auto=format&fit=crop&w=800&q=85" alt="Maquilhagem profissional">
+<div class="content"><h3>Maquilhagem</h3><p>Maquilhagem para eventos, celebrações e ocasiões especiais.</p><div class="price"><strong>Desde 800 MT</strong><a href="contacto.html?servico=Maquilhagem">MARCAR</a></div></div>
+</article>
+<article class="service">
+<img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=800&q=85" alt="Manicure">
+<div class="content"><h3>Manicure</h3><p>Cuidados estéticos e acabamento das unhas das mãos.</p><div class="price"><strong>Desde 300 MT</strong><a href="contacto.html?servico=Manicure">MARCAR</a></div></div>
+</article>
+<article class="service">
+<img src="https://images.unsplash.com/photo-1604902396830-aca29e19b067?auto=format&fit=crop&w=800&q=85" alt="Pedicure">
+<div class="content"><h3>Pedicure</h3><p>Cuidados e tratamento estético das unhas dos pés.</p><div class="price"><strong>Desde 400 MT</strong><a href="contacto.html?servico=Pedicure">MARCAR</a></div></div>
+</article>
+<article class="service">
+<img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=800&q=85" alt="Penteado">
+<div class="content"><h3>Penteados</h3><p>Penteados para festas, cerimónias e outras ocasiões.</p><div class="price"><strong>Desde 600 MT</strong><a href="contacto.html?servico=Penteados">MARCAR</a></div></div>
+</article>
+</div>
+<div class="note">Os preços apresentados são ilustrativos e devem ser atualizados pelo proprietário. A disponibilidade dos serviços deve ser confirmada antes da marcação.</div>
+</section>
+
+<section class="cta">
+<h2>Queres reservar um horário?</h2>
+<p>Envia o teu pedido e confirma a disponibilidade pelo WhatsApp.</p>
+<a class="btn" href="contacto.html">Fazer marcação</a>
+</section>
+</main>
+
+<footer><div class="footer-inner">
+<div><strong>MAISON BELLE</strong><p>Beleza e cuidado em cada detalhe.</p></div>
+<div><a href="index.html">Início</a> · <a href="sobre.html">Sobre</a> · <a href="contacto.html">Marcações</a></div>
+<div><p>WhatsApp: +258 87 879 2335</p></div>
+</div></footer>
+</body>
+</html>

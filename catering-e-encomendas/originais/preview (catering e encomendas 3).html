@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Catering para Eventos | Sabor & Mesa</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f5efe5;color:#211d19;line-height:1.6}
+header{background:#211d19;color:white;padding:18px 7%;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.logo{font-size:23px;font-weight:900;color:white;text-decoration:none}
+.logo span{color:#d8a46d}
+nav{display:flex;gap:17px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-size:13px}
+main{padding:55px 7%}
+.tag{color:#bd572e;font-size:12px;letter-spacing:3px;font-weight:bold}
+h1{font:clamp(38px,6vw,60px) Georgia;max-width:750px;margin:10px 0}
+.intro{max-width:650px;color:#786e64}
+.packages{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:40px}
+.card{background:white;padding:28px;border-top:4px solid #bd572e}
+.card h2{font:27px Georgia;margin:10px 0}
+.card p{color:#786e64;font-size:14px}
+.card ul{padding-left:20px;margin:18px 0;font-size:14px}
+.card strong{color:#bd572e}
+.btn{display:inline-block;padding:13px 18px;background:#bd572e;color:white;text-decoration:none;border:0;cursor:pointer;font-weight:bold}
+.form-section{background:#211d19;color:white;margin-top:65px;padding:38px}
+.form-section h2{font:34px Georgia;margin-bottom:10px}
+.form-section p{color:#ddd;margin-bottom:22px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+label{font-size:13px;display:block;margin-bottom:5px}
+input,select,textarea{width:100%;padding:13px;border:1px solid #c8b9a9;background:white;font:inherit}
+textarea{min-height:110px;resize:vertical}
+.full{grid-column:1/-1}
+@media(max-width:750px){.packages{grid-template-columns:1fr}form{grid-template-columns:1fr}.full{grid-column:auto}}
+</style>
+</head>
+<body>
+<header>
+<a class="logo" href="index.html">SABOR <span>&</span> MESA</a>
+<nav><a href="index.html">Início</a><a href="menu.html">Menu</a><a href="eventos.html">Eventos</a><a href="encomendas.html">Encomendas</a><a href="contacto.html">Contacto</a></nav>
+</header>
+<main>
+<div class="tag">CATERING PERSONALIZADO</div>
+<h1>O seu evento merece uma mesa bem preparada.</h1>
+<p class="intro">Criamos propostas de catering para celebrações familiares, casamentos, reuniões e eventos empresariais. Os pacotes abaixo são referências ilustrativas.</p>
+<div class="packages">
+<article class="card">
+<div class="tag">01 · Essencial</div>
+<h2>Encontro especial</h2>
+<p>Uma solução simples para pequenas reuniões e celebrações.</p>
+<ul><li>Seleção de pratos</li><li>Acompanhamentos</li><li>Organização da encomenda</li><li>Quantidade ajustada aos convidados</li></ul>
+<strong>Preço sob consulta</strong><br><br>
+<button class="btn" onclick="selectPackage('Encontro especial')">Solicitar proposta</button>
+</article>
+<article class="card">
+<div class="tag">02 · Completo</div>
+<h2>Festa e celebração</h2>
+<p>Uma mesa diversificada para ocasiões que merecem atenção.</p>
+<ul><li>Pratos principais variados</li><li>Acompanhamentos</li><li>Sobremesas selecionadas</li><li>Planeamento personalizado</li></ul>
+<strong>Preço sob consulta</strong><br><br>
+<button class="btn" onclick="selectPackage('Festa e celebração')">Solicitar proposta</button>
+</article>
+<article class="card">
+<div class="tag">03 · Corporativo</div>
+<h2>Empresas e reuniões</h2>
+<p>Refeições organizadas para equipas, reuniões e formações.</p>
+<ul><li>Almoços e refeições individuais</li><li>Opções para grupos</li><li>Planeamento por horário</li><li>Proposta conforme orçamento</li></ul>
+<strong>Preço sob consulta</strong><br><br>
+<button class="btn" onclick="selectPackage('Empresas e reuniões')">Solicitar proposta</button>
+</article>
+</div>
+<section class="form-section" id="pedido">
+<h2>Vamos planear o seu evento.</h2>
+<p>Preencha os dados para enviar um pedido de orçamento pelo WhatsApp.</p>
+<form id="eventForm">
+<div><label>Nome</label><input id="name" required placeholder="O seu nome"></div>
+<div><label>Tipo de evento</label><select id="type" required><option value="">Selecione</option><option>Casamento</option><option>Aniversário</option><option>Reunião empresarial</option><option>Formação</option><option>Outro</option></select></div>
+<div><label>Data pretendida</label><input id="date" type="date" required></div>
+<div><label>Número de convidados</label><input id="guests" type="number" min="1" required placeholder="Ex.: 50"></div>
+<div><label>Pacote pretendido</label><select id="package"><option>Encontro especial</option><option>Festa e celebração</option><option>Empresas e reuniões</option><option>Personalizado</option></select></div>
+<div><label>Local do evento</label><input id="location" required placeholder="Bairro ou local"></div>
+<div class="full"><label>Detalhes adicionais</label><textarea id="details" placeholder="Descreva as suas necessidades..."></textarea></div>
+<div class="full"><button class="btn" type="submit">Enviar pedido pelo WhatsApp</button></div>
+</form>
+</section>
+</main>
+<script>
+function selectPackage(value){document.getElementById("package").value=value;document.getElementById("pedido").scrollIntoView({behavior:"smooth"})}
+document.getElementById("date").min=new Date().toISOString().split("T")[0];
+document.getElementById("eventForm").addEventListener("submit",function(e){
+e.preventDefault();
+const v=id=>document.getElementById(id).value.trim();
+const msg=`PEDIDO DE ORÇAMENTO - CATERING%0A%0ANome: ${encodeURIComponent(v("name"))}%0ATipo de evento: ${encodeURIComponent(v("type"))}%0AData: ${encodeURIComponent(v("date"))}%0AConvidados: ${encodeURIComponent(v("guests"))}%0APacote: ${encodeURIComponent(v("package"))}%0ALocal: ${encodeURIComponent(v("location"))}%0ADetalhes: ${encodeURIComponent(v("details"))}`;
+window.open("https://wa.me/258878792335?text="+msg,"_blank");
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Oficina | Torque Auto</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;color:#172b35;background:#fff;line-height:1.6}
+a{text-decoration:none;color:inherit}
+header{background:#102b3a;color:white;padding:19px 7%;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.logo{font-size:22px;font-weight:900}.logo span{color:#e34c42}
+nav{display:flex;gap:20px;flex-wrap:wrap}nav a{font-size:13px;color:#dbe3e7}
+.hero{padding:75px 8%;background:#eaf0f2}
+.hero small{color:#e34c42;font-weight:bold;letter-spacing:3px}
+h1{font-size:clamp(40px,5vw,62px);line-height:1.1;margin:13px 0;max-width:760px}
+.hero p{color:#62717a;max-width:650px}
+main{padding:65px 8%}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.about img{width:100%;height:400px;object-fit:cover}
+.about h2{font-size:34px;margin-bottom:15px}
+.about p{color:#63727a;margin:12px 0}
+.values{margin-top:65px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.value{background:#f3f5f6;padding:25px;border-top:4px solid #e34c42}
+.value h3{margin-bottom:10px;font-size:19px}
+.value p{font-size:14px;color:#65737b}
+.process{margin-top:65px;background:#102b3a;color:white;padding:40px}
+.process h2{font-size:32px;margin-bottom:25px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.step{border-left:3px solid #e34c42;padding:5px 15px}
+.step strong{display:block;font-size:20px;margin-bottom:8px}
+.step p{font-size:13px;color:#c4d0d5}
+.cta{margin-top:55px;background:#e34c42;color:white;padding:35px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.cta h2{font-size:27px;max-width:550px}
+.cta a{background:#102b3a;padding:13px 20px;font-weight:bold}
+footer{background:#0b1d27;color:#bdc9ce;padding:30px 8%;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13px}
+@media(max-width:750px){.about{grid-template-columns:1fr}.values,.steps{grid-template-columns:1fr}.about img{height:280px}main{padding:45px 6%}}
+</style>
+</head>
+<body>
+<header>
+<a class="logo" href="index.html">TORQUE<span>.</span> AUTO</a>
+<nav><a href="index.html">Início</a><a href="servicos.html">Serviços</a><a href="oficina.html">A Oficina</a><a href="marcacao.html">Marcação</a></nav>
+</header>
+
+<section class="hero">
+<small>CONHEÇA A OFICINA</small>
+<h1>Assistência automóvel com transparência e responsabilidade.</h1>
+<p>Uma apresentação da oficina, da sua forma de trabalhar e do compromisso com os clientes.</p>
+</section>
+
+<main>
+<section class="about">
+<div>
+<h2>Mais informação. Melhores decisões.</h2>
+<p>Na Torque Auto, acreditamos que o cliente deve compreender o problema do veículo e conhecer as opções de intervenção antes de autorizar qualquer reparação.</p>
+<p>O nosso processo começa com a recolha de informações, passa pela avaliação técnica e termina com a explicação dos serviços realizados.</p>
+<p>Esta página pode ser personalizada com a história verdadeira da oficina, fotografias da equipa, instalações e equipamentos.</p>
+</div>
+<img src="https://images.unsplash.com/photo-1625047509168-a7026f36de04?auto=format&fit=crop&w=1000&q=85" alt="Interior de uma oficina automóvel">
+</section>
+
+<section class="values">
+<article class="value"><h3>Transparência</h3><p>Explicação dos serviços e apresentação de orçamento antes das intervenções autorizadas.</p></article>
+<article class="value"><h3>Organização</h3><p>Registo das informações do veículo e das necessidades apresentadas pelo cliente.</p></article>
+<article class="value"><h3>Responsabilidade</h3><p>Respeito pelas condições de segurança e pelos limites técnicos de cada intervenção.</p></article>
+</section>
+
+<section class="process">
+<h2>Como funciona o atendimento?</h2>
+<div class="steps">
+<div class="step"><strong>01. Contacto</strong><p>O cliente explica o problema e fornece os dados do veículo.</p></div>
+<div class="step"><strong>02. Avaliação</strong><p>A oficina verifica o veículo e identifica as necessidades de assistência.</p></div>
+<div class="step"><strong>03. Autorização</strong><p>O cliente recebe a informação e decide se autoriza o serviço proposto.</p></div>
+</div>
+</section>
+
+<section class="cta">
+<h2>Precisa de verificar o seu veículo?</h2>
+<a href="marcacao.html">Marcar assistência</a>
+</section>
+</main>
+
+<footer><span>TORQUE. AUTO</span><span>WhatsApp: +258 87 879 2335</span><span>Moçambique</span></footer>
+</body>
+</html>

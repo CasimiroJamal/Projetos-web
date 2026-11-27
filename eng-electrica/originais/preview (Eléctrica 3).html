@@ -1,0 +1,29 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Projetos | VOLTEX Engenharia</title>
+<style>
+:root{--dark:#20272b;--yellow:#f2c230;--paper:#f4f3ee;--gray:#687276;--line:#d8d9d4}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--dark);font-family:Arial,sans-serif}a{text-decoration:none;color:inherit}.wrap{width:min(1120px,90%);margin:auto}header{background:var(--dark);color:white}.nav{min-height:78px;display:flex;justify-content:space-between;align-items:center;gap:20px}.brand{font-size:25px;font-weight:900;letter-spacing:2px}.brand span{color:var(--yellow)}nav{display:flex;gap:22px;flex-wrap:wrap;font-size:12px;text-transform:uppercase}nav a:hover,.active{color:var(--yellow)}.intro{padding:75px 0 35px}.eyebrow{color:#a47d00;font-size:11px;font-weight:bold;letter-spacing:3px}.intro h1{font-size:clamp(45px,7vw,80px);letter-spacing:-4px;margin:15px 0}.intro p{color:var(--gray);max-width:650px;line-height:1.8}.filters{display:flex;gap:8px;flex-wrap:wrap;margin:25px 0}.filters button{background:transparent;border:1px solid #c9cbc4;padding:12px 17px;cursor:pointer;font-weight:bold;font-size:11px}.filters button.selected,.filters button:hover{background:var(--dark);color:white;border-color:var(--dark)}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}.project{background:white;border:1px solid var(--line)}.visual{height:250px;background:#34434a;color:var(--yellow);display:flex;align-items:center;justify-content:center;font-size:60px;font-weight:bold;position:relative;overflow:hidden}.project:nth-child(2) .visual{background:#786b45}.project:nth-child(3) .visual{background:#405b53}.project:nth-child(4) .visual{background:#4c4d59}.visual small{position:absolute;bottom:15px;left:18px;color:white;font-size:10px;letter-spacing:2px}.project-body{padding:24px}.project h2{font-size:23px;margin:0 0 9px}.project p{color:var(--gray);font-size:13px;line-height:1.7}.category{font-size:10px;letter-spacing:2px;color:#a47d00;font-weight:bold}.empty{display:none;color:var(--gray);padding:25px 0}footer{margin-top:70px;background:var(--dark);color:#b9c0c0;padding:25px 0;font-size:12px}
+@media(max-width:700px){.nav{padding:20px 0;align-items:flex-start;flex-direction:column}nav{gap:13px}.grid{grid-template-columns:1fr}.intro{padding:50px 0}.intro h1{letter-spacing:-2px}.visual{height:210px}}
+</style></head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="index.html">VOLTEX<span>/</span></a><nav><a href="index.html">Início</a><a href="servicos.html">Serviços</a><a class="active" href="projetos.html">Projetos</a><a href="empresa.html">Empresa</a><a href="orcamento.html">Orçamento</a></nav></div></header>
+<main class="wrap">
+<section class="intro"><div class="eyebrow">PORTFÓLIO TÉCNICO</div><h1>Trabalho com método.</h1><p>Exemplos de categorias de projetos que podem ser apresentados nesta página. Substitua os cartões por trabalhos reais, fotografias autorizadas e descrições verificáveis.</p></section>
+<div class="eyebrow">FILTRAR PROJETOS</div>
+<div class="filters"><button class="selected" data-filter="todos">TODOS</button><button data-filter="instalacao">INSTALAÇÕES</button><button data-filter="solar">SOLAR</button><button data-filter="manutencao">MANUTENÇÃO</button></div>
+<section class="grid" id="grid">
+<article class="project" data-category="instalacao"><div class="visual">01<small>INSTALAÇÃO ELÉTRICA</small></div><div class="project-body"><div class="category">INSTALAÇÕES</div><h2>Instalação de edifício</h2><p>Exemplo de apresentação de uma instalação elétrica residencial ou comercial, com descrição do âmbito e do trabalho realizado.</p></div></article>
+<article class="project" data-category="solar"><div class="visual">02<small>ENERGIA RENOVÁVEL</small></div><div class="project-body"><div class="category">ENERGIA SOLAR</div><h2>Sistema de energia solar</h2><p>Exemplo de apresentação de um projeto solar, incluindo necessidades energéticas, solução adotada e capacidade instalada real.</p></div></article>
+<article class="project" data-category="manutencao"><div class="visual">03<small>MANUTENÇÃO TÉCNICA</small></div><div class="project-body"><div class="category">MANUTENÇÃO</div><h2>Manutenção de instalação</h2><p>Exemplo de registo de inspeção, diagnóstico, intervenção e recomendações técnicas.</p></div></article>
+<article class="project" data-category="instalacao"><div class="visual">04<small>QUADROS ELÉTRICOS</small></div><div class="project-body"><div class="category">INSTALAÇÕES</div><h2>Quadro de distribuição</h2><p>Exemplo de trabalho de organização, identificação e verificação de um quadro elétrico.</p></div></article>
+</section><p class="empty" id="empty">Não existem projetos nesta categoria.</p>
+</main>
+<footer><div class="wrap">© 2026 VOLTEX Engenharia · Projetos ilustrativos, não apresentados como obras executadas.</div></footer>
+<script>
+const buttons=document.querySelectorAll('[data-filter]'),items=document.querySelectorAll('.project'),empty=document.getElementById('empty');
+buttons.forEach(button=>button.addEventListener('click',()=>{buttons.forEach(b=>b.classList.remove('selected'));button.classList.add('selected');let count=0;items.forEach(item=>{const show=button.dataset.filter==='todos'||item.dataset.category===button.dataset.filter;item.style.display=show?'block':'none';if(show)count++});empty.style.display=count?'none':'block'}));
+</script>
+</body></html>

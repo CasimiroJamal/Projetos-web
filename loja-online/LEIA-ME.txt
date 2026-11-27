@@ -1,0 +1,5 @@
+Projeto: loja Online
+Pasta: loja-online
+Páginas recebidas: 5
+A página de detalhes do produto foi nomeada produto-detalhe.html; o menu também referencia sobre.html, que não veio no ZIP.
+Os ficheiros originais estão guardados na pasta originais/.

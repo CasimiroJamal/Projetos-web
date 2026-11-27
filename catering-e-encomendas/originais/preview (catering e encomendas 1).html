@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sabor & Mesa | Catering e Encomendas</title>
+<style>
+:root{--dark:#211d19;--cream:#f5efe5;--orange:#bd572e;--gold:#d8a46d;--muted:#786e64}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:var(--cream);color:var(--dark);line-height:1.6}
+a{text-decoration:none;color:inherit}
+header{background:var(--dark);color:white;padding:18px 7%;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.logo{font-size:24px;font-weight:900;letter-spacing:1px}
+.logo span{color:var(--gold)}
+nav{display:flex;gap:20px;flex-wrap:wrap}
+nav a{font-size:13px;color:#eee}
+nav a:hover{color:var(--gold)}
+.hero{min-height:590px;background:linear-gradient(90deg,rgba(20,17,14,.91),rgba(20,17,14,.28)),url('https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=1800&q=85') center/cover;display:flex;align-items:center;padding:80px 9%;color:white}
+.hero-content{max-width:650px}
+.tag{color:var(--gold);font-size:12px;font-weight:bold;letter-spacing:4px;text-transform:uppercase}
+h1{font-family:Georgia,serif;font-size:clamp(43px,7vw,78px);line-height:1.05;margin:20px 0}
+.hero p{max-width:510px;color:#eee;font-size:17px}
+.btn{display:inline-block;background:var(--orange);color:white;padding:15px 25px;margin-top:25px;border:0;font-weight:bold;cursor:pointer}
+.btn:hover{background:#963e20}
+section{padding:75px 8%}
+.section-head{text-align:center;max-width:650px;margin:0 auto 40px}
+.section-head h2{font:40px Georgia,serif;margin:10px 0}
+.section-head p{color:var(--muted)}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.feature{background:white;padding:30px;border-bottom:3px solid var(--orange)}
+.feature h3{font:24px Georgia,serif;margin:12px 0}
+.feature p{color:var(--muted);font-size:14px}
+.feature .number{font:36px Georgia;color:var(--orange)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center;background:#e9dfd1}
+.split img{width:100%;height:400px;object-fit:cover}
+.split h2{font:42px Georgia;margin:12px 0}
+.split p{color:var(--muted)}
+.quote{background:var(--dark);color:white;text-align:center}
+.quote h2{font:42px Georgia;margin-bottom:15px}
+.quote p{color:#ddd;max-width:600px;margin:auto}
+footer{background:#171411;color:#ccc;padding:28px 8%;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13px}
+@media(max-width:750px){.features,.split{grid-template-columns:1fr}.hero{min-height:520px;padding:55px 7%}section{padding:55px 7%}nav{gap:12px}}
+</style>
+</head>
+<body>
+<header>
+<a class="logo" href="index.html">SABOR <span>&</span> MESA</a>
+<nav>
+<a href="index.html">Início</a>
+<a href="menu.html">Menu</a>
+<a href="eventos.html">Eventos</a>
+<a href="encomendas.html">Encomendas</a>
+<a href="contacto.html">Contacto</a>
+</nav>
+</header>
+
+<main>
+<div class="hero">
+<div class="hero-content">
+<div class="tag">Catering · Gastronomia · Eventos</div>
+<h1>Momentos especiais merecem sabores inesquecíveis.</h1>
+<p>Preparamos refeições, mesas e experiências gastronómicas para famílias, empresas e eventos especiais.</p>
+<a class="btn" href="menu.html">Explorar o nosso menu</a>
+</div>
+</div>
+
+<section>
+<div class="section-head">
+<div class="tag">O nosso compromisso</div>
+<h2>Mais do que comida, criamos experiências.</h2>
+<p>Da primeira encomenda ao último convidado, cada detalhe merece atenção.</p>
+</div>
+<div class="features">
+<article class="feature"><div class="number">01</div><h3>Refeições preparadas</h3><p>Pratos selecionados para o dia a dia, reuniões e ocasiões especiais.</p></article>
+<article class="feature"><div class="number">02</div><h3>Catering para eventos</h3><p>Soluções ajustadas ao número de convidados e ao estilo do evento.</p></article>
+<article class="feature"><div class="number">03</div><h3>Encomendas simples</h3><p>Escolha os produtos, indique os detalhes e envie o pedido pelo WhatsApp.</p></article>
+</div>
+</section>
+
+<section class="split">
+<div>
+<div class="tag">A nossa cozinha</div>
+<h2>O sabor está nos detalhes.</h2>
+<p>Trabalhamos com atenção à apresentação, variedade e organização de cada encomenda. Consulte as opções disponíveis e solicite uma proposta adequada à sua ocasião.</p>
+<a class="btn" href="eventos.html">Conhecer catering</a>
+</div>
+<img src="https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=1000&q=85" alt="Mesa preparada para catering">
+</section>
+
+<section class="quote">
+<h2>Está a organizar um evento?</h2>
+<p>Conte-nos a data, o local e o número aproximado de convidados. Vamos preparar uma proposta para si.</p>
+<a class="btn" href="eventos.html">Solicitar proposta</a>
+</section>
+</main>
+
+<footer>
+<div>SABOR & MESA — Catering e Encomendas</div>
+<div>WhatsApp: +258 87 879 2335</div>
+<div>© 2026 Todos os direitos reservados.</div>
+</footer>
+</body>
+</html>

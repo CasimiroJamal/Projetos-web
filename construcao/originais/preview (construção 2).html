@@ -1,0 +1,55 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Serviços | Eixo Engenharia</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:Arial,sans-serif;background:#f4f4f0;color:#202426;line-height:1.6}a{text-decoration:none;color:inherit}
+header{background:#171a1c;color:white;padding:20px 7%;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.logo{font-weight:900;font-size:21px}.logo span{color:#f4c430}nav{display:flex;gap:20px;flex-wrap:wrap}nav a{font-size:13px;color:#ddd}
+.hero{background:#202426;color:white;padding:70px 8%}.hero small{color:#f4c430;letter-spacing:3px;font-weight:bold}.hero h1{font-size:clamp(36px,5vw,60px);max-width:750px;line-height:1.1;margin:15px 0}.hero p{color:#c4c7c7;max-width:650px}
+main{padding:55px 8%}.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:30px}.filters button{padding:11px 17px;border:1px solid #ccc;background:white;cursor:pointer;font-weight:bold}.filters button.active,.filters button:hover{background:#f4c430;border-color:#f4c430}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.service{background:white;border:1px solid #e2e2dc;padding:27px;display:flex;flex-direction:column;min-height:255px}.service[hidden]{display:none}.tag{font-size:11px;color:#987300;font-weight:bold;letter-spacing:2px}.service h2{font-size:22px;margin:14px 0}.service p{font-size:14px;color:#666;flex:1}.service a{margin-top:20px;font-size:13px;font-weight:bold;border-bottom:2px solid #f4c430;width:max-content}
+.note{margin-top:40px;padding:25px;background:#e8e7df;border-left:4px solid #f4c430}.note p{color:#555;font-size:14px}
+footer{background:#111;color:#bbb;padding:30px 8%;font-size:13px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+@media(max-width:850px){.grid{grid-template-columns:1fr 1fr}}@media(max-width:560px){.grid{grid-template-columns:1fr}main{padding:40px 6%}}
+</style>
+</head>
+<body>
+<header><a class="logo" href="index.html">EIXO<span>.</span> ENGENHARIA</a><nav><a href="index.html">Início</a><a href="servicos.html">Serviços</a><a href="projetos.html">Projetos</a><a href="orcamento.html">Orçamento</a></nav></header>
+<section class="hero"><small>ÁREAS DE ATUAÇÃO</small><h1>Serviços para cada etapa da sua obra.</h1><p>Explore as áreas de trabalho e envie uma solicitação para obter uma avaliação inicial do seu projeto.</p></section>
+<main>
+<div class="filters" aria-label="Filtrar serviços">
+<button class="active" data-filter="todos">Todos</button>
+<button data-filter="construcao">Construção</button>
+<button data-filter="reabilitacao">Reabilitação</button>
+<button data-filter="gestao">Gestão</button>
+<button data-filter="tecnico">Serviços técnicos</button>
+</div>
+<div class="grid">
+<article class="service" data-category="construcao"><span class="tag">CONSTRUÇÃO</span><h2>Construção de edifícios</h2><p>Execução de obras residenciais, comerciais e institucionais, conforme projeto e contrato.</p><a href="orcamento.html?servico=Construção%20de%20edifícios">Solicitar avaliação</a></article>
+<article class="service" data-category="construcao"><span class="tag">CONSTRUÇÃO</span><h2>Obras de raiz</h2><p>Apoio na preparação e execução de projetos de construção desde a fase inicial.</p><a href="orcamento.html?servico=Obras%20de%20raiz">Solicitar avaliação</a></article>
+<article class="service" data-category="reabilitacao"><span class="tag">REABILITAÇÃO</span><h2>Remodelações</h2><p>Renovação de casas, escritórios, lojas e outros espaços.</p><a href="orcamento.html?servico=Remodelações">Solicitar avaliação</a></article>
+<article class="service" data-category="reabilitacao"><span class="tag">REABILITAÇÃO</span><h2>Manutenção de edifícios</h2><p>Intervenções de conservação e melhoria de instalações.</p><a href="orcamento.html?servico=Manutenção%20de%20edifícios">Solicitar avaliação</a></article>
+<article class="service" data-category="gestao"><span class="tag">GESTÃO</span><h2>Fiscalização e acompanhamento</h2><p>Acompanhamento das atividades e verificação de conformidade com os requisitos acordados.</p><a href="orcamento.html?servico=Fiscalização%20e%20acompanhamento">Solicitar avaliação</a></article>
+<article class="service" data-category="gestao"><span class="tag">GESTÃO</span><h2>Coordenação de obras</h2><p>Organização de tarefas, cronogramas, recursos e comunicação entre intervenientes.</p><a href="orcamento.html?servico=Coordenação%20de%20obras">Solicitar avaliação</a></article>
+<article class="service" data-category="tecnico"><span class="tag">SERVIÇOS TÉCNICOS</span><h2>Levantamento de necessidades</h2><p>Recolha de informações e identificação das necessidades para preparação de propostas.</p><a href="orcamento.html?servico=Levantamento%20de%20necessidades">Solicitar avaliação</a></article>
+<article class="service" data-category="tecnico"><span class="tag">SERVIÇOS TÉCNICOS</span><h2>Preparação de propostas</h2><p>Organização de informações técnicas e comerciais para análise do projeto.</p><a href="orcamento.html?servico=Preparação%20de%20propostas">Solicitar avaliação</a></article>
+<article class="service" data-category="tecnico"><span class="tag">SEGURANÇA</span><h2>Planeamento de segurança</h2><p>Apoio na organização de medidas de segurança e prevenção, dentro das competências contratadas.</p><a href="orcamento.html?servico=Planeamento%20de%20segurança">Solicitar avaliação</a></article>
+</div>
+<div class="note"><strong>Nota importante</strong><p>Os serviços apresentados são exemplos de catálogo. A empresa deve manter apenas as atividades para as quais possui capacidade técnica, profissionais habilitados e autorizações aplicáveis.</p></div>
+</main>
+<footer><span>EIXO. ENGENHARIA</span><span>+258 87 879 2335</span><span>Moçambique</span></footer>
+<script>
+const buttons=document.querySelectorAll('[data-filter]');
+const cards=document.querySelectorAll('.service');
+buttons.forEach(button=>button.addEventListener('click',()=>{
+buttons.forEach(b=>b.classList.remove('active'));
+button.classList.add('active');
+const filter=button.dataset.filter;
+cards.forEach(card=>card.hidden=filter!=='todos'&&card.dataset.category!==filter);
+}));
+</script>
+</body>
+</html>

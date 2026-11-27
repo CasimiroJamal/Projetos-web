@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Carrinho | FORMA</title>
+<style>
+:root{--blue:#2448e8;--ink:#17191f;--paper:#f5f5f2;--line:#deded8}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:Arial,sans-serif;background:var(--paper);color:var(--ink)}a{text-decoration:none;color:inherit}
+header{padding:20px 6%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);background:var(--paper)}.logo{font-size:29px;font-weight:900;letter-spacing:-2px}.logo span{color:var(--blue)}nav{display:flex;gap:22px}nav a{font-size:13px;font-weight:bold}nav a.active{color:var(--blue)}
+.hero{background:var(--ink);color:white;padding:45px 7%}.hero small{letter-spacing:3px;color:#9eafff}.hero h1{font-size:50px;letter-spacing:-3px;margin:10px 0}.hero p{color:#bbb}
+main{padding:40px 7%;max-width:1200px;margin:auto}.layout{display:grid;grid-template-columns:1.3fr .7fr;gap:25px;align-items:start}.panel{background:white;padding:25px;border:1px solid var(--line)}.panel h2{font-size:22px;margin-bottom:20px}
+.item{display:grid;grid-template-columns:95px 1fr auto;gap:17px;padding:17px 0;border-bottom:1px solid var(--line);align-items:center}.item img{width:95px;height:95px;object-fit:cover;background:#eee}.item h3{font-size:17px}.item small{color:#777}.qty{display:flex;align-items:center;gap:8px;margin-top:10px}.qty button{background:#eee;border:0;padding:5px 10px;cursor:pointer}.remove{border:0;background:none;color:#b43b36;cursor:pointer;font-size:12px;margin-top:8px}
+.line-price{font-weight:bold;color:var(--blue);white-space:nowrap}.empty{padding:25px 0;color:#777}.continue{display:inline-block;color:var(--blue);font-weight:bold;margin-top:20px;font-size:13px}
+.summary-row{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}.grand{font-size:21px;font-weight:bold;padding-top:20px}.checkout{display:block;background:var(--blue);color:white;text-align:center;padding:15px;margin-top:20px;font-size:12px;font-weight:bold}.clear{margin-top:15px;background:none;border:0;color:#b43b36;cursor:pointer}
+footer{margin-top:55px;background:var(--ink);color:white;padding:30px 7%;display:flex;justify-content:space-between;flex-wrap:wrap;gap:15px;font-size:12px}
+@media(max-width:760px){header{flex-wrap:wrap}nav{width:100%;padding-top:15px;gap:15px;flex-wrap:wrap}.layout{grid-template-columns:1fr}.hero h1{font-size:40px}.item{grid-template-columns:75px 1fr}.item img{width:75px;height:80px}.line-price{grid-column:2}.panel{padding:18px}}
+</style>
+</head>
+<body>
+<header><a class="logo" href="index.html">FORMA<span>.</span></a><nav><a href="index.html">Início</a><a href="produtos.html">Produtos</a><a class="active" href="carrinho.html">Carrinho</a><a href="contacto.html">Contacto</a></nav></header>
+<div class="hero"><small>ÁREA DE COMPRA / 03</small><h1>O seu saco.</h1><p>Reveja a seleção antes de continuar.</p></div>
+<main>
+<div class="layout">
+<section class="panel"><h2>Produtos selecionados</h2><div id="items"></div><a class="continue" href="produtos.html">← CONTINUAR A COMPRAR</a></section>
+<aside class="panel"><h2>Resumo</h2><div class="summary-row"><span>Subtotal</span><strong id="subtotal">0 MZN</strong></div><div class="summary-row"><span>Entrega</span><span>A confirmar</span></div><div class="summary-row grand"><span>Total</span><span id="total">0 MZN</span></div><p style="font-size:12px;color:#777;margin-top:15px">A taxa de entrega e o valor final serão confirmados pela loja.</p><a class="checkout" href="contacto.html">PEDIR INFORMAÇÕES</a><a class="checkout" href="contacto.html?pedido=sim">CONTINUAR COM A COMPRA</a><button class="clear" id="clear">Esvaziar carrinho</button></aside>
+</div>
+</main>
+<footer><span>FORMA. — Loja demonstrativa</span><span>WhatsApp +258 87 879 2335</span><a href="contacto.html">Contacto</a></footer>
+<script>
+const KEY='formaCart';
+const catalog={
+1:{name:'Ténis Urban One',price:2450,image:'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=300&q=80'},
+2:{name:'Relógio Minimal',price:3200,image:'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=300&q=80'},
+3:{name:'Headphones Studio',price:2800,image:'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=300&q=80'},
+4:{name:'Mochila Metro',price:1950,image:'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=300&q=80'},
+5:{name:'Óculos Line',price:1250,image:'https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=300&q=80'},
+6:{name:'Carteira Essential',price:850,image:'https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&w=300&q=80'}
+};
+const read=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch{return []}};
+const save=c=>localStorage.setItem(KEY,JSON.stringify(c));
+const fmt=n=>n.toLocaleString('en-US')+' MZN';
+function render(){
+ const cart=read(),box=document.getElementById('items');box.innerHTML='';
+ if(!cart.length)box.innerHTML='<p class="empty">O seu carrinho está vazio. Visite o catálogo para escolher produtos.</p>';
+ cart.forEach(p=>{
+ const d=catalog[p.id];if(!d)return;
+ const row=document.createElement('article');row.className='item';
+ const img=document.createElement('img');img.src=d.image;img.alt=d.name;
+ const details=document.createElement('div'),title=document.createElement('h3'),small=document.createElement('small'),qty=document.createElement('div');
+ title.textContent=d.name;small.textContent=fmt(d.price)+' por unidade';qty.className='qty';
+ const minus=document.createElement('button'),number=document.createElement('span'),plus=document.createElement('button'),remove=document.createElement('button');
+ minus.textContent='−';plus.textContent='+';number.textContent=p.qty;remove.textContent='Remover';remove.className='remove';
+ qty.append(minus,number,plus);details.append(title,small,qty,remove);
+ const price=document.createElement('div');price.className='line-price';price.textContent=fmt(d.price*p.qty);
+ row.append(img,details,price);box.append(row);
+ const update=fn=>{let c=read(),i=c.findIndex(x=>x.id===p.id);if(i<0)return;fn(c[i]);if(c[i].qty<=0)c.splice(i,1);save(c);render()};
+ minus.onclick=()=>update(x=>x.qty--);plus.onclick=()=>update(x=>x.qty++);remove.onclick=()=>update(x=>x.qty=0);
+ });
+ const total=cart.reduce((s,p)=>s+(catalog[p.id]?.price||0)*p.qty,0);
+ document.getElementById('subtotal').textContent=fmt(total);document.getElementById('total').textContent=fmt(total);
+}
+document.getElementById('clear').onclick=()=>{if(confirm('Deseja remover todos os produtos?')){save([]);render()}};
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contacto e compra | FORMA</title>
+<style>
+:root{--blue:#2448e8;--ink:#17191f;--paper:#f5f5f2;--line:#deded8}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:Arial,sans-serif;background:var(--paper);color:var(--ink)}a{text-decoration:none;color:inherit}
+header{padding:20px 6%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}.logo{font-size:29px;font-weight:900;letter-spacing:-2px}.logo span{color:var(--blue)}nav{display:flex;gap:22px}nav a{font-size:13px;font-weight:bold}nav a.active{color:var(--blue)}
+.hero{background:var(--blue);color:white;padding:50px 7%}.hero small{letter-spacing:3px}.hero h1{font-size:48px;letter-spacing:-3px;margin:10px 0}.hero p{color:#e0e5ff}
+main{max-width:1100px;margin:auto;padding:40px 6%}.layout{display:grid;grid-template-columns:1fr 1fr;gap:25px}.panel{background:white;padding:28px;border:1px solid var(--line)}.panel h2{font-size:23px;margin-bottom:20px}.field{display:flex;flex-direction:column;gap:7px;margin-bottom:16px}.field label{font-size:13px;font-weight:bold}.field input,.field select,.field textarea{padding:13px;border:1px solid #ccc;background:white;font:inherit;width:100%}.field textarea{min-height:100px}.btn{background:var(--blue);color:white;border:0;padding:15px;width:100%;font-weight:bold;cursor:pointer}.summary{background:#f2f3f8;padding:18px;margin-bottom:20px}.summary p{font-size:13px;color:#555;padding:5px 0;border-bottom:1px solid #ddd}.summary strong{display:block;margin-bottom:10px}.total{display:flex;justify-content:space-between;font-weight:bold;font-size:20px;margin-top:15px}.muted{font-size:12px;color:#777;line-height:1.7;margin-top:15px}.status{display:none;background:#eaf1ff;color:#1837b5;padding:12px;margin-bottom:15px}.contact-card{border-top:1px solid var(--line);padding:15px 0}.contact-card strong{display:block}.contact-card span{color:#666;font-size:13px}
+footer{margin-top:50px;background:var(--ink);color:white;padding:30px 7%;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;font-size:12px}
+@media(max-width:760px){header{flex-wrap:wrap}nav{width:100%;padding-top:15px;flex-wrap:wrap}.layout{grid-template-columns:1fr}.hero h1{font-size:40px}.panel{padding:21px}}
+</style>
+</head>
+<body>
+<header><a class="logo" href="index.html">FORMA<span>.</span></a><nav><a href="index.html">Início</a><a href="produtos.html">Produtos</a><a href="carrinho.html">Carrinho</a><a class="active" href="contacto.html">Contacto</a></nav></header>
+<div class="hero"><small>ATENDIMENTO / COMPRA</small><h1>Vamos finalizar?</h1><p>Envie os seus dados ou fale diretamente com a nossa equipa.</p></div>
+<main>
+<div class="layout">
+<section class="panel">
+<h2 id="formTitle">Envie uma mensagem</h2>
+<div class="status" id="status">A preparar a sua mensagem no WhatsApp.</div>
+<form id="form">
+<div class="field"><label for="name">Nome completo</label><input id="name" required placeholder="O seu nome"></div>
+<div class="field"><label for="phone">Telefone</label><input id="phone" type="tel" required placeholder="+258..."></div>
+<div class="field"><label for="email">Email (opcional)</label><input id="email" type="email" placeholder="seu@email.com"></div>
+<div class="field"><label for="subject">Assunto</label><select id="subject"><option>Informações gerais</option><option>Dúvida sobre um produto</option><option>Compra / encomenda</option><option>Entrega</option><option>Parceria comercial</option></select></div>
+<div class="field"><label for="address">Endereço de entrega (se aplicável)</label><input id="address" placeholder="Bairro, rua e referência"></div>
+<div class="field"><label for="message">Mensagem / observações</label><textarea id="message" placeholder="Escreva a sua mensagem ou instruções..."></textarea></div>
+<button class="btn" type="submit">ENVIAR PELO WHATSAPP</button>
+</form>
+<p class="muted">Ao continuar, o WhatsApp será aberto com a mensagem preparada. Terá de confirmar o envio. A loja responderá para confirmar disponibilidade, entrega e pagamento.</p>
+</section>
+<aside class="panel">
+<h2>Resumo do pedido</h2>
+<div class="summary" id="summary"><strong>Produtos selecionados</strong><p id="summaryText">Não há produtos no carrinho.</p><div class="total"><span>Total</span><span id="total">0 MZN</span></div></div>
+<h2>Informações da loja</h2>
+<div class="contact-card"><strong>WhatsApp</strong><span>+258 87 879 2335</span></div>
+<div class="contact-card"><strong>Atendimento</strong><span>Segunda a sábado, horário a confirmar.</span></div>
+<div class="contact-card"><strong>Localização</strong><span>Inserir endereço verdadeiro da loja.</span></div>
+<a href="https://wa.me/258878792335" target="_blank" rel="noopener" style="display:block;background:#17191f;color:white;text-align:center;padding:14px;margin-top:18px;font-size:12px;font-weight:bold">ABRIR CONVERSA DIRETA</a>
+</aside>
+</div>
+</main>
+<footer><span>FORMA. — Loja demonstrativa</span><span>WhatsApp +258 87 879 2335</span><a href="produtos.html">Voltar ao catálogo</a></footer>
+<script>
+const KEY='formaCart';
+const catalog={
+1:{name:'Ténis Urban One',price:2450},2:{name:'Relógio Minimal',price:3200},
+3:{name:'Headphones Studio',price:2800},4:{name:'Mochila Metro',price:1950},
+5:{name:'Óculos Line',price:1250},6:{name:'Carteira Essential',price:850}
+};
+const read=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch{return []}};
+const fmt=n=>n.toLocaleString('en-US')+' MZN';
+const cart=read();
+const total=cart.reduce((s,p)=>s+(catalog[p.id]?.price||0)*p.qty,0);
+const isCheckout=new URLSearchParams(location.search).get('pedido')==='sim';
+document.getElementById('formTitle').textContent=isCheckout?'Dados para concluir a compra':'Envie uma mensagem';
+document.getElementById('subject').value=isCheckout?'Compra / encomenda':'Informações gerais';
+document.getElementById('summaryText').textContent=cart.length?cart.map(p=>`${catalog[p.id]?.name||p.name} × ${p.qty} — ${fmt((catalog[p.id]?.price||p.price)*p.qty)}`).join(' | '):'Não há produtos no carrinho.';
+document.getElementById('total').textContent=fmt(total);
+if(isCheckout&&!cart.length){
+ document.getElementById('summaryText').textContent='O carrinho está vazio. Volte ao catálogo para selecionar produtos.';
+}
+document.getElementById('form').addEventListener('submit',e=>{
+ e.preventDefault();if(!e.currentTarget.reportValidity())return;
+ const val=id=>document.getElementById(id).value.trim();
+ let lines=cart.map(p=>`${catalog[p.id]?.name||p.name} x ${p.qty} — ${fmt((catalog[p.id]?.price||p.price)*p.qty)}`).join('\n');
+ const msg=`${isCheckout?'PEDIDO DE COMPRA':'CONTACTO'} - FORMA\n\nNome: ${val('name')}\nTelefone: ${val('phone')}\nEmail: ${val('email')||'Não indicado'}\nAssunto: ${val('subject')}\nEndereço: ${val('address')||'A combinar'}\n\n${cart.length?'PRODUTOS:\n'+lines+'\n\nTOTAL DOS PRODUTOS: '+fmt(total):'Sem produtos selecionados.'}\n\nMensagem: ${val('message')||'Sem observações'}\n\nSolicito confirmação de disponibilidade, entrega e condições de pagamento.`;
+ document.getElementById('status').style.display='block';
+ window.open('https://wa.me/258878792335?text='+encodeURIComponent(msg),'_blank');
+});
+</script>
+</body>
+</html>

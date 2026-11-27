@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contactos | Horizonte Academy</title>
+<style>
+:root{--blue:#163e70;--dark:#102c50;--orange:#ef8a35}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#fafbfd;color:#29394b;line-height:1.6}
+a{text-decoration:none;color:inherit}
+.top{background:var(--dark);color:white;padding:9px 7%;font-size:12px}
+.nav{background:white;padding:18px 7%;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:24px;font-weight:900;color:var(--blue)}
+.logo span{color:var(--orange)}
+.links{display:flex;gap:22px;font-size:14px}
+.hero{background:var(--blue);color:white;padding:53px 7%}
+.hero small{color:#ffb56e;letter-spacing:3px;text-transform:uppercase}
+.hero h1{font-size:42px;margin:9px 0}
+.hero p{color:#dbe6f3;max-width:570px}
+.wrap{max-width:1100px;margin:45px auto;padding:0 20px;display:grid;grid-template-columns:1fr 1.3fr;gap:28px}
+.info,.form{background:white;padding:30px;border:1px solid #e9edf2}
+.info h2,.form h2{font-size:26px;color:var(--blue);margin-bottom:12px}
+.info>p{font-size:14px;color:#788697}
+.item{border-bottom:1px solid #edf0f3;padding:16px 0}
+.item strong{color:var(--blue);font-size:14px}
+.item p{font-size:13px;color:#788697;margin-top:4px}
+.form label{display:block;font-size:12px;font-weight:bold;margin:13px 0 6px}
+.form input,.form textarea{width:100%;padding:13px;border:1px solid #dce2e8;font:14px Arial}
+.form textarea{min-height:130px;resize:vertical}
+.btn{width:100%;padding:15px;background:var(--orange);color:white;border:0;margin-top:18px;font-weight:bold;cursor:pointer}
+.hint{font-size:11px;color:#8793a0;margin-top:10px}
+.footer{background:var(--dark);color:#d4dfeb;padding:30px 7%;margin-top:50px;font-size:13px}
+@media(max-width:700px){.nav{align-items:flex-start;flex-direction:column;gap:12px}.links{flex-wrap:wrap}.wrap{grid-template-columns:1fr}.hero h1{font-size:35px}}
+</style>
+</head>
+<body>
+<div class="top">Horizonte Academy | +258 87 879 2335</div>
+<nav class="nav"><a class="logo" href="index.html">HORIZONTE <span>ACADEMY</span></a><div class="links"><a href="index.html">Início</a><a href="cursos.html">Cursos</a><a href="inscricao.html">Inscrição</a><a href="contacto.html">Contactos</a></div></nav>
+<header class="hero"><small>Estamos disponíveis para ajudar</small><h1>Entre em contacto.</h1><p>Fale connosco para esclarecer dúvidas sobre cursos, inscrições, horários e programas de formação.</p></header>
+<main class="wrap">
+<section class="info">
+<h2>Informações institucionais</h2><p>Entre em contacto através dos dados abaixo. Atualize esta informação com os dados reais da instituição.</p>
+<div class="item"><strong>Telefone / WhatsApp</strong><p>+258 87 879 2335</p></div>
+<div class="item"><strong>Localização</strong><p>Moçambique — inserir endereço da instituição.</p></div>
+<div class="item"><strong>Áreas de formação</strong><p>Tecnologia, gestão, formação técnica e desenvolvimento profissional.</p></div>
+<div class="item"><strong>Atendimento</strong><p>Inserir dias e horários reais de atendimento.</p></div>
+</section>
+<section class="form">
+<h2>Envie uma mensagem</h2>
+<form id="contactForm">
+<label for="name">Nome completo *</label><input id="name" required placeholder="O seu nome">
+<label for="phone">Telefone *</label><input id="phone" type="tel" required placeholder="+258 ...">
+<label for="subject">Assunto *</label><input id="subject" required placeholder="Ex.: Informações sobre cursos">
+<label for="message">Mensagem *</label><textarea id="message" required placeholder="Escreva a sua mensagem..."></textarea>
+<button class="btn" type="submit">Continuar pelo WhatsApp</button>
+<p class="hint">Será aberta uma conversa com a mensagem preparada. Reveja e envie pelo WhatsApp.</p>
+</form>
+</section>
+</main>
+<footer class="footer">HORIZONTE ACADEMY · Moçambique · +258 87 879 2335</footer>
+<script>
+document.getElementById("contactForm").addEventListener("submit",function(e){
+e.preventDefault();
+const name=document.getElementById("name").value.trim(),phone=document.getElementById("phone").value.trim(),subject=document.getElementById("subject").value.trim(),message=document.getElementById("message").value.trim();
+if(!name||!phone||!subject||!message){alert("Preencha todos os campos obrigatórios.");return;}
+const text=`CONTACTO - HORIZONTE ACADEMY\n\nNome: ${name}\nTelefone: ${phone}\nAssunto: ${subject}\nMensagem: ${message}`;
+window.open("https://wa.me/258878792335?text="+encodeURIComponent(text),"_blank","noopener");
+});
+</script>
+</body>
+</html>

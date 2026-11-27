@@ -1,0 +1,4 @@
+Projeto: Auto Carwash
+Pasta: auto-carwash
+Páginas recebidas: 4
+Os ficheiros originais estão guardados na pasta originais/.

@@ -1,0 +1,77 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cursos | Horizonte Academy</title>
+<style>
+:root{--blue:#163e70;--dark:#102c50;--orange:#ef8a35;--light:#f3f6fa}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;color:#29394b;background:#fafbfd;line-height:1.6}
+a{text-decoration:none;color:inherit}
+.top{background:var(--dark);color:white;padding:9px 7%;font-size:12px}
+.nav{background:white;padding:18px 7%;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:24px;font-weight:900;color:var(--blue)}
+.logo span{color:var(--orange)}
+.links{display:flex;gap:22px;font-size:14px}
+.hero{background:var(--blue);color:white;padding:55px 7%}
+.hero small{color:#ffb56e;letter-spacing:3px;text-transform:uppercase}
+.hero h1{font-size:43px;margin:10px 0}
+.hero p{color:#dbe6f3}
+.wrap{padding:45px 7%}
+.filters{background:white;padding:20px;display:grid;grid-template-columns:1fr 1fr auto;gap:12px;margin-bottom:30px;border:1px solid #e9edf2}
+.filters label{display:block;font-size:11px;color:#777;margin-bottom:6px}
+.filters input,.filters select{width:100%;padding:12px;border:1px solid #ddd;background:white}
+.btn{background:var(--orange);color:white;border:0;padding:13px 20px;font-weight:bold;cursor:pointer}
+.summary{display:flex;justify-content:space-between;margin-bottom:20px;font-size:13px;color:#778596}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{background:white;border:1px solid #e9edf2}
+.card img{width:100%;height:190px;object-fit:cover}
+.body{padding:20px}
+.tag{font-size:10px;background:#fff1e4;color:#b96319;padding:5px 9px;display:inline-block;font-weight:bold}
+.card h2{font-size:21px;color:var(--blue);margin:9px 0}
+.card p{font-size:13px;color:#778596}
+.meta{font-size:12px;color:#5e7184;margin-top:12px;border-top:1px solid #eee;padding-top:12px}
+.price{font-weight:bold;color:var(--blue);margin-top:10px}
+.more{display:inline-block;color:var(--orange);font-size:13px;font-weight:bold;margin-top:14px}
+.empty{background:white;padding:35px;text-align:center;color:#777;grid-column:1/-1}
+.footer{background:var(--dark);color:#d4dfeb;padding:30px 7%;margin-top:50px;font-size:13px}
+@media(max-width:800px){.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.nav{align-items:flex-start;flex-direction:column;gap:12px}.links{flex-wrap:wrap}.filters,.grid{grid-template-columns:1fr}.hero h1{font-size:34px}.summary{flex-direction:column;gap:6px}}
+</style>
+</head>
+<body>
+<div class="top">Horizonte Academy | +258 87 879 2335</div>
+<nav class="nav"><a class="logo" href="index.html">HORIZONTE <span>ACADEMY</span></a><div class="links"><a href="index.html">Início</a><a href="cursos.html">Cursos</a><a href="inscricao.html">Inscrição</a><a href="contacto.html">Contactos</a></div></nav>
+<header class="hero"><small>Catálogo de formação</small><h1>Escolha o seu próximo curso.</h1><p>Explore as áreas de formação e encontre um programa alinhado com os seus objetivos.</p></header>
+<main class="wrap">
+<form class="filters" id="filters">
+<div><label for="search">Pesquisar curso</label><input id="search" placeholder="Ex.: Excel, gestão, eletricidade"></div>
+<div><label for="area">Área de formação</label><select id="area"><option value="">Todas as áreas</option><option>Tecnologia</option><option>Gestão</option><option>Técnica</option><option>Desenvolvimento</option></select></div>
+<button class="btn" type="submit">Pesquisar cursos</button>
+</form>
+<div class="summary"><span id="count"></span><span>Programas ilustrativos sujeitos a confirmação.</span></div>
+<div class="grid" id="catalog"></div>
+</main>
+<footer class="footer">HORIZONTE ACADEMY · Moçambique · +258 87 879 2335</footer>
+<script>
+const courses=[
+{id:"excel",name:"Excel para o Trabalho",area:"Tecnologia",level:"Iniciação a intermédio",duration:"6 semanas",price:"4.500 MT",image:"https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=80",description:"Folhas de cálculo, fórmulas, tabelas e organização de dados."},
+{id:"informatica",name:"Informática Básica",area:"Tecnologia",level:"Iniciação",duration:"8 semanas",price:"5.000 MT",image:"https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=80",description:"Competências digitais, ficheiros, documentos e Internet."},
+{id:"gestao",name:"Gestão e Administração",area:"Gestão",level:"Intermédio",duration:"10 semanas",price:"7.500 MT",image:"https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=900&q=80",description:"Organização de tarefas, planeamento e fundamentos de gestão."},
+{id:"eletricidade",name:"Eletricidade Básica",area:"Técnica",level:"Iniciação",duration:"12 semanas",price:"9.000 MT",image:"https://images.unsplash.com/photo-1621905251918-48416bd8575a?auto=format&fit=crop&w=900&q=80",description:"Princípios elétricos, segurança e exercícios técnicos."},
+{id:"marketing",name:"Marketing Digital",area:"Desenvolvimento",level:"Intermédio",duration:"6 semanas",price:"6.000 MT",image:"https://images.unsplash.com/photo-1432888622747-4eb9a8efeb07?auto=format&fit=crop&w=900&q=80",description:"Conteúdo, comunicação digital e estratégias de divulgação."},
+{id:"word",name:"Word e PowerPoint",area:"Tecnologia",level:"Iniciação",duration:"5 semanas",price:"3.500 MT",image:"https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=900&q=80",description:"Criação de documentos e apresentações profissionais."}
+];
+const catalog=document.getElementById("catalog"),form=document.getElementById("filters");
+function render(){
+const q=document.getElementById("search").value.toLowerCase(),area=document.getElementById("area").value;
+const result=courses.filter(c=>(!q||(c.name+" "+c.description+" "+c.area).toLowerCase().includes(q))&&(!area||c.area===area));
+document.getElementById("count").textContent=result.length+" curso(s) encontrado(s)";
+catalog.innerHTML=result.length?result.map(c=>`<article class="card"><img src="${c.image}" alt="${c.name}"><div class="body"><span class="tag">${c.area}</span><h2>${c.name}</h2><p>${c.description}</p><div class="meta">${c.level} · ${c.duration}</div><div class="price">${c.price}</div><a class="more" href="inscricao.html?curso=${encodeURIComponent(c.name)}">Solicitar inscrição →</a></div></article>`).join(""):'<div class="empty">Não foram encontrados cursos. Experimente outra pesquisa.</div>';
+}
+form.addEventListener("submit",e=>{e.preventDefault();render()});
+render();
+</script>
+</body>
+</html>

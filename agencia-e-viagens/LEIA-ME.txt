@@ -1,0 +1,4 @@
+Projeto: Agência e Viagens
+Pasta: agencia-e-viagens
+Páginas recebidas: 4
+Os ficheiros originais estão guardados na pasta originais/.

@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maison Belle | Salão de Beleza</title>
+<style>
+:root{--rose:#b96e78;--dark:#49343a;--cream:#faf5f0;--pink:#f1dfdc;--muted:#86777a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:var(--cream);color:var(--dark);line-height:1.65}
+a{text-decoration:none;color:inherit}
+header{background:#fff;position:sticky;top:0;z-index:10;border-bottom:1px solid #eadbd8}
+.nav{max-width:1150px;margin:auto;padding:18px 22px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.logo{font-family:Georgia,serif;font-size:27px;font-weight:bold;letter-spacing:1px}
+.logo span{color:var(--rose)}
+nav{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+nav a{font-size:13px;font-weight:700;color:#68565b}
+nav a:hover,nav a.active{color:var(--rose)}
+.nav-btn{background:var(--rose);color:white;padding:11px 17px}
+.hero{min-height:610px;display:flex;align-items:center;background:linear-gradient(90deg,#39272ad9,#39272a38),url('https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1800&q=85') center/cover}
+.hero-inner{max-width:1150px;width:100%;margin:auto;padding:80px 22px;color:white}
+.kicker{letter-spacing:4px;color:#f3c5c8;font-size:12px;font-weight:800}
+h1{font-family:Georgia,serif;font-size:clamp(43px,7vw,76px);line-height:1.08;max-width:700px;margin:20px 0}
+.hero p{max-width:520px;color:#f3e8e6;font-size:16px}
+.actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:14px 22px;font-size:13px;font-weight:800}
+.primary{background:var(--rose);color:white}
+.secondary{border:1px solid white;color:white}
+.section{max-width:1150px;margin:auto;padding:80px 22px}
+.heading{text-align:center;max-width:680px;margin:0 auto 40px}
+.heading small{color:var(--rose);font-weight:800;letter-spacing:3px}
+h2{font-family:Georgia,serif;font-size:clamp(30px,4vw,43px);margin:10px 0;color:var(--dark);line-height:1.2}
+.heading p,.card p{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{background:white;border:1px solid #eee0dd}
+.card img{width:100%;height:220px;object-fit:cover;display:block}
+.card-content{padding:24px}
+.card h3{font-family:Georgia,serif;font-size:21px;margin-bottom:8px}
+.card p{font-size:14px}
+.card a{display:inline-block;color:var(--rose);font-size:13px;font-weight:800;margin-top:15px}
+.quote{background:var(--pink);padding:65px 22px;text-align:center}
+.quote p{font-family:Georgia,serif;font-size:clamp(22px,4vw,34px);max-width:800px;margin:auto;color:var(--dark)}
+.quote a{display:inline-block;margin-top:24px;background:var(--rose);color:white;padding:13px 22px;font-size:13px;font-weight:bold}
+footer{background:#49343a;color:white;padding:38px 22px}
+.footer-inner{max-width:1150px;margin:auto;display:flex;justify-content:space-between;gap:25px;flex-wrap:wrap}
+footer p{font-size:13px;color:#d9c9cb;margin-top:8px}
+footer a{color:white;font-size:13px}
+@media(max-width:760px){.nav{flex-direction:column;align-items:flex-start}nav{gap:13px}.grid{grid-template-columns:1fr}.card img{height:250px}.hero{min-height:530px}}
+</style>
+</head>
+<body>
+<header><div class="nav">
+<a href="index.html" class="logo">MAISON <span>BELLE</span></a>
+<nav>
+<a class="active" href="index.html">Início</a>
+<a href="sobre.html">Sobre</a>
+<a href="servicos.html">Serviços</a>
+<a href="contacto.html">Marcações</a>
+<a class="nav-btn" href="contacto.html">Marcar agora</a>
+</nav>
+</div></header>
+
+<main>
+<section class="hero">
+<div class="hero-inner">
+<div class="kicker">BELEZA • CUIDADO • ELEGÂNCIA</div>
+<h1>A tua beleza merece um cuidado especial.</h1>
+<p>Um espaço dedicado à beleza, ao bem-estar e à valorização da tua imagem. Descobre os nossos serviços e reserva o teu momento.</p>
+<div class="actions">
+<a class="btn primary" href="servicos.html">Conhecer serviços</a>
+<a class="btn secondary" href="contacto.html">Fazer marcação</a>
+</div>
+</div>
+</section>
+
+<section class="section">
+<div class="heading">
+<small>OS NOSSOS SERVIÇOS</small>
+<h2>Um momento de cuidado, pensado para ti.</h2>
+<p>Oferecemos diferentes serviços de beleza, com atenção aos detalhes e às preferências de cada cliente.</p>
+</div>
+<div class="grid">
+<article class="card">
+<img src="https://images.unsplash.com/photo-1560869713-da86a9ecb1a4?auto=format&fit=crop&w=900&q=85" alt="Cabelo com penteado cuidado">
+<div class="card-content"><h3>Cabelo</h3><p>Cortes, penteados, lavagem e cuidados capilares.</p><a href="servicos.html">Ver serviços</a></div>
+</article>
+<article class="card">
+<img src="https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?auto=format&fit=crop&w=900&q=85" alt="Produtos de maquilhagem">
+<div class="card-content"><h3>Maquilhagem</h3><p>Preparação de imagem para ocasiões especiais e eventos.</p><a href="servicos.html">Ver serviços</a></div>
+</article>
+<article class="card">
+<img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=900&q=85" alt="Cuidados de unhas">
+<div class="card-content"><h3>Unhas</h3><p>Manicure, pedicure e cuidados estéticos das unhas.</p><a href="servicos.html">Ver serviços</a></div>
+</article>
+</div>
+</section>
+
+<section class="quote">
+<p>“A beleza está nos detalhes, mas a confiança começa no cuidado que tens contigo.”</p>
+<a href="contacto.html">Reserva o teu momento</a>
+</section>
+
+<section class="section">
+<div class="heading">
+<small>VISITA-NOS</small>
+<h2>O teu próximo momento de beleza começa aqui.</h2>
+<p>Escolhe o serviço que desejas e entra em contacto connosco para confirmar a disponibilidade.</p>
+<a class="btn primary" style="margin-top:22px" href="contacto.html">Solicitar marcação</a>
+</div>
+</section>
+</main>
+
+<footer><div class="footer-inner">
+<div><a href="index.html" class="logo" style="color:white">MAISON BELLE</a><p>Beleza e cuidado em cada detalhe.</p></div>
+<div><strong>Navegação</strong><p><a href="sobre.html">Sobre</a> · <a href="servicos.html">Serviços</a> · <a href="contacto.html">Marcações</a></p></div>
+<div><strong>Contacto</strong><p>WhatsApp: +258 87 879 2335</p><p>Moçambique</p></div>
+</div></footer>
+</body>
+</html>

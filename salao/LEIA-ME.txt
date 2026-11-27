@@ -1,0 +1,4 @@
+Projeto: Salão
+Pasta: salao
+Páginas recebidas: 4
+Os ficheiros originais estão guardados na pasta originais/.

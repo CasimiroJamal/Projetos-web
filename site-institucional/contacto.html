@@ -1,0 +1,153 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prime Corporate | Contacto</title>
+<style>
+:root{--navy:#10243a;--blue:#1769aa;--pale:#eef5fb;--muted:#68798a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;color:#26384a;line-height:1.65;background:#f7f9fc}
+a{text-decoration:none;color:inherit}
+header{background:white;box-shadow:0 2px 14px #10243a12;position:sticky;top:0;z-index:5}
+.nav{max-width:1150px;margin:auto;padding:18px 22px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.logo{font-size:22px;font-weight:800;color:var(--navy)}
+.logo span{color:var(--blue)}
+nav{display:flex;gap:22px;flex-wrap:wrap}
+nav a{font-size:14px;font-weight:600;color:#425368}
+nav a:hover,nav a.active{color:var(--blue)}
+.hero{background:var(--navy);color:white;padding:75px 22px}
+.hero-inner{max-width:1150px;margin:auto}
+.hero small{color:#8cc9f8;font-weight:800;letter-spacing:2px}
+h1{font-size:clamp(36px,5vw,53px);margin:12px 0}
+.hero p{color:#d5e2ed;max-width:600px}
+.layout{max-width:1150px;margin:auto;padding:65px 22px;display:grid;grid-template-columns:.8fr 1.2fr;gap:35px}
+.info,.form-box{background:white;border:1px solid #e3eaf1;border-radius:9px;padding:30px}
+h2{color:var(--navy);font-size:27px;margin-bottom:12px}
+.info p{color:var(--muted);font-size:14px}
+.info-item{padding:19px 0;border-bottom:1px solid #edf0f4}
+.info-item:last-child{border:0}
+.info-item strong{display:block;color:var(--navy);margin-bottom:4px}
+.info-item a{color:var(--blue);font-weight:700}
+label{display:block;color:var(--navy);font-weight:700;font-size:13px;margin:17px 0 7px}
+input,textarea,select{width:100%;padding:13px;border:1px solid #d8e1e9;border-radius:5px;font:inherit;font-size:14px;background:white}
+input:focus,textarea:focus,select:focus{outline:2px solid #9bc9ee;border-color:var(--blue)}
+textarea{min-height:125px;resize:vertical}
+button{border:0;background:var(--blue);color:white;padding:15px 22px;border-radius:5px;font-weight:700;cursor:pointer;width:100%;margin-top:20px;font-size:15px}
+button:hover{background:#10548c}
+.notice{font-size:12px;color:var(--muted);margin-top:12px}
+footer{background:var(--navy);color:white;padding:35px 22px}
+.footer-inner{max-width:1150px;margin:auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer p{color:#b9c8d5;font-size:13px;margin-top:8px}
+footer a{color:white}
+@media(max-width:750px){.nav{flex-direction:column;align-items:flex-start}nav{gap:13px}.layout{grid-template-columns:1fr;padding-top:35px}}
+</style>
+</head>
+<body>
+<header><div class="nav">
+<a class="logo" href="index.html">PRIME<span>.</span></a>
+<nav>
+<a href="index.html">Início</a><a href="sobre.html">Sobre nós</a>
+<a href="servicos.html">Serviços</a><a class="active" href="contacto.html">Contacto</a>
+</nav>
+</div></header>
+
+<section class="hero"><div class="hero-inner">
+<small>Estamos disponíveis para conversar</small>
+<h1>Vamos falar sobre o seu projeto.</h1>
+<p>Preencha os seus dados e envie a sua mensagem. A nossa equipa poderá continuar o atendimento pelo WhatsApp.</p>
+</div></section>
+
+<main class="layout">
+<aside class="info">
+<h2>Informações de contacto</h2>
+<p>Utilize os nossos canais para solicitar informações ou apresentar uma proposta de colaboração.</p>
+<div class="info-item"><strong>WhatsApp</strong><a href="https://wa.me/258878792335" target="_blank" rel="noopener">+258 87 879 2335</a></div>
+<div class="info-item"><strong>Localização</strong><p>Moçambique</p></div>
+<div class="info-item"><strong>Atendimento</strong><p>Mediante contacto e agendamento.</p></div>
+<div class="info-item"><strong>Áreas de serviço</strong><p>Serviços empresariais e projetos personalizados.</p></div>
+</aside>
+
+<section class="form-box">
+<h2>Envie uma mensagem</h2>
+<p style="color:#68798a;font-size:14px">Os campos abaixo serão organizados numa mensagem para WhatsApp.</p>
+<form id="contactForm">
+<label for="name">Nome completo</label>
+<input id="name" name="name" required placeholder="O seu nome">
+
+<label for="phone">Telefone</label>
+<input id="phone" name="phone" required type="tel" placeholder="+258 ...">
+
+<label for="email">Email (opcional)</label>
+<input id="email" name="email" type="email" placeholder="nome@email.com">
+
+<label for="service">Serviço pretendido</label>
+<select id="service" name="service" required>
+<option value="">Selecione uma opção</option>
+<option>Consultoria empresarial</option>
+<option>Gestão e organização</option>
+<option>Soluções digitais</option>
+<option>Apoio operacional</option>
+<option>Formação profissional</option>
+<option>Projeto personalizado</option>
+<option>Outro assunto</option>
+</select>
+
+<label for="message">Descreva o que pretende</label>
+<textarea id="message" name="message" required placeholder="Escreva aqui a sua mensagem..."></textarea>
+
+<button type="submit">Continuar pelo WhatsApp</button>
+<p class="notice">Ao continuar, o WhatsApp será aberto com a mensagem preenchida. Terá de confirmar o envio na aplicação.</p>
+</form>
+</section>
+</main>
+
+<footer><div class="footer-inner">
+<div><strong>PRIME CORPORATE</strong><p>Soluções profissionais para empresas.</p></div>
+<div><a href="index.html">Início</a> · <a href="sobre.html">Sobre nós</a> · <a href="servicos.html">Serviços</a></div>
+<div><p>WhatsApp: +258 87 879 2335</p></div>
+</div></footer>
+
+<script>
+const WHATSAPP = "258878792335";
+
+const params = new URLSearchParams(window.location.search);
+const selectedService = params.get("servico");
+if(selectedService){
+  const select = document.getElementById("service");
+  const option = [...select.options].find(item => item.text.toLowerCase() === selectedService.toLowerCase());
+  if(option) select.value = option.value;
+}
+
+document.getElementById("contactForm").addEventListener("submit", function(event){
+  event.preventDefault();
+
+  const name = document.getElementById("name").value.trim();
+  const phone = document.getElementById("phone").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const service = document.getElementById("service").value;
+  const message = document.getElementById("message").value.trim();
+
+  if(!name || !phone || !service || !message){
+    alert("Por favor, preencha todos os campos obrigatórios.");
+    return;
+  }
+
+  const text =
+`PEDIDO DE CONTACTO - PRIME CORPORATE
+
+Nome: ${name}
+Telefone: ${phone}
+Email: ${email || "Não indicado"}
+Serviço: ${service}
+
+Mensagem:
+${message}`;
+
+  const url = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(text);
+  window.open(url, "_blank", "noopener");
+});
+</script>
+</body>
+</html>

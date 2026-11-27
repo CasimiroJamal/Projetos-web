@@ -1,0 +1,4 @@
+Projeto: Clínica
+Pasta: clinica
+Páginas recebidas: 5
+Os ficheiros originais estão guardados na pasta originais/.

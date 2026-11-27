@@ -1,0 +1,50 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Imóveis disponíveis | Terra Nobre</title>
+<style>
+:root{--g:#173b32;--d:#102a24;--gold:#b68a50;--cream:#f5f1e8}*{box-sizing:border-box;margin:0;padding:0}body{font-family:Arial,sans-serif;color:#26352e;background:#faf9f6;line-height:1.6}a{text-decoration:none;color:inherit}.top{background:var(--d);color:#eee;padding:9px 7%;font-size:12px}.nav{background:white;padding:18px 7%;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:4}.logo{font: bold 25px Georgia;color:var(--g)}.logo span{color:var(--gold)}.links{display:flex;gap:23px;align-items:center;font-size:14px}.btn{background:var(--gold);color:white;padding:12px 18px;border:0;cursor:pointer;font-weight:bold}.hero{background:var(--g);color:white;padding:55px 7%}.eyebrow{color:#d8b887;text-transform:uppercase;letter-spacing:2px;font-size:11px}.hero h1{font:44px Georgia;margin:10px 0}.hero p{color:#d5dfd8}.wrap{padding:45px 7%}.filters{background:white;padding:22px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;box-shadow:0 6px 25px #0000000a;margin-bottom:30px}.filters label{display:block;font-size:11px;color:#777;margin-bottom:6px}.filters input,.filters select{width:100%;padding:12px;border:1px solid #ddd;background:#fff}.filters button{align-self:end}.summary{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;color:#666;font-size:13px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.card{background:white;border:1px solid #eee}.card img{width:100%;height:220px;object-fit:cover;display:block}.body{padding:18px}.tag{font-size:10px;color:var(--gold);font-weight:bold;text-transform:uppercase;letter-spacing:1px}.body h3{font:22px Georgia;color:var(--g);margin:5px 0}.loc{font-size:12px;color:#777}.price{font-size:19px;font-weight:bold;color:var(--g);margin:12px 0}.specs{font-size:12px;color:#666;border-top:1px solid #eee;padding-top:12px}.more{display:inline-block;color:var(--gold);font-weight:bold;font-size:13px;margin-top:14px}.empty{background:white;padding:35px;text-align:center;color:#777;grid-column:1/-1}.footer{margin-top:60px;background:var(--d);color:#cbd4ce;padding:30px 7%;font-size:13px}.footer a{color:#fff}
+@media(max-width:800px){.grid{grid-template-columns:1fr 1fr}.filters{grid-template-columns:1fr 1fr}}@media(max-width:560px){.nav{align-items:flex-start;flex-direction:column;gap:12px}.links{flex-wrap:wrap;gap:13px}.grid,.filters{grid-template-columns:1fr}.hero h1{font-size:36px}.summary{align-items:flex-start;gap:10px;flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="top">Consultoria imobiliária em Moçambique | +258 87 879 2335</div>
+<nav class="nav"><a class="logo" href="index.html">TERRA <span>NOBRE</span></a><div class="links"><a href="index.html">Início</a><a href="imoveis.html">Imóveis</a><a href="contacto.html">Contactos</a></div></nav>
+<header class="hero"><div class="eyebrow">Catálogo imobiliário</div><h1>Encontre o imóvel certo.</h1><p>Pesquise por localização, finalidade, categoria e orçamento.</p></header>
+<main class="wrap">
+<form class="filters" id="filterForm">
+<div><label for="q">Pesquisar</label><input id="q" type="search" placeholder="Nome ou localização"></div>
+<div><label for="type">Tipo de imóvel</label><select id="type"><option value="">Todos</option><option>Casa</option><option>Apartamento</option><option>Terreno</option><option>Comercial</option></select></div>
+<div><label for="purpose">Finalidade</label><select id="purpose"><option value="">Todas</option><option>Venda</option><option>Arrendamento</option></select></div>
+<div><label for="city">Localização</label><select id="city"><option value="">Todas</option><option>Nampula</option><option>Nacala</option><option>Maputo</option></select></div>
+<div><label for="max">Preço máximo (MT)</label><input id="max" type="number" min="0" placeholder="Sem limite"></div>
+<div><label for="sort">Ordenar por</label><select id="sort"><option value="featured">Destaques</option><option value="low">Menor preço</option><option value="high">Maior preço</option></select></div>
+<button class="btn" type="submit">Aplicar filtros</button><button class="btn" type="reset" style="background:#e8e4dc;color:#25352e">Limpar</button>
+</form>
+<div class="summary"><span id="count">A carregar imóveis...</span><span>Valores e anúncios ilustrativos</span></div>
+<div class="grid" id="list"></div>
+</main>
+<footer class="footer">TERRA NOBRE · Moçambique · <a href="contacto.html">Fale connosco: +258 87 879 2335</a></footer>
+<script>
+const properties=[
+{id:"casa-nampula",title:"Moradia contemporânea",type:"Casa",purpose:"Venda",city:"Nampula",price:12500000,display:"12.500.000 MT",rooms:3,baths:2,area:"240 m²",image:"https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80",desc:"Moradia familiar com áreas amplas, iluminação natural e espaço exterior."},
+{id:"apartamento-nacala",title:"Apartamento luminoso",type:"Apartamento",purpose:"Arrendamento",city:"Nacala",price:45000,display:"45.000 MT / mês",rooms:2,baths:2,area:"110 m²",image:"https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=900&q=80",desc:"Apartamento com varanda, sala ampla e boa distribuição dos espaços."},
+{id:"terreno-nampula",title:"Terreno para investimento",type:"Terreno",purpose:"Venda",city:"Nampula",price:2800000,display:"2.800.000 MT",rooms:0,baths:0,area:"1.200 m²",image:"https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=80",desc:"Terreno amplo numa zona em desenvolvimento, ideal para projeto futuro."},
+{id:"casa-maputo",title:"Residência familiar",type:"Casa",purpose:"Venda",city:"Maputo",price:18500000,display:"18.500.000 MT",rooms:4,baths:3,area:"310 m²",image:"https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=80",desc:"Casa espaçosa com jardim, estacionamento e ambientes sociais."},
+{id:"comercial-nacala",title:"Espaço comercial",type:"Comercial",purpose:"Arrendamento",city:"Nacala",price:65000,display:"65.000 MT / mês",rooms:0,baths:1,area:"95 m²",image:"https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=80",desc:"Espaço versátil para escritório, loja ou prestação de serviços."},
+{id:"apartamento-maputo",title:"Apartamento urbano",type:"Apartamento",purpose:"Venda",city:"Maputo",price:9200000,display:"9.200.000 MT",rooms:2,baths:2,area:"125 m²",image:"https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=900&q=80",desc:"Apartamento moderno com acabamentos contemporâneos."}
+];
+const form=document.getElementById("filterForm"),list=document.getElementById("list"),count=document.getElementById("count");
+function render(){
+const q=document.getElementById("q").value.toLowerCase(),type=document.getElementById("type").value,purpose=document.getElementById("purpose").value,city=document.getElementById("city").value,max=Number(document.getElementById("max").value)||Infinity,sort=document.getElementById("sort").value;
+let found=properties.filter(p=>(!q||(p.title+" "+p.city+" "+p.type).toLowerCase().includes(q))&&(!type||p.type===type)&&(!purpose||p.purpose===purpose)&&(!city||p.city===city)&&p.price<=max);
+if(sort==="low")found.sort((a,b)=>a.price-b.price);if(sort==="high")found.sort((a,b)=>b.price-a.price);
+count.textContent=found.length+" imóvel(is) encontrado(s)";
+list.innerHTML=found.length?found.map(p=>`<article class="card"><img src="${p.image}" alt="${p.title}"><div class="body"><div class="tag">${p.purpose} · ${p.type}</div><h3>${p.title}</h3><div class="loc">${p.city}, Moçambique</div><div class="price">${p.display}</div><div class="specs">${p.rooms?p.rooms+" quartos · ":""}${p.baths?p.baths+" casas de banho · ":""}${p.area}</div><a class="more" href="imovel.html?id=${p.id}">Consultar imóvel →</a></div></article>`).join(""):'<div class="empty">Não foram encontrados imóveis com estes critérios. Experimente alterar os filtros.</div>';
+}
+form.addEventListener("submit",e=>{e.preventDefault();render()});form.addEventListener("reset",()=>setTimeout(render,0));
+const params=new URLSearchParams(location.search);if(params.get("tipo"))document.getElementById("type").value=params.get("tipo");if(params.get("local"))document.getElementById("city").value=params.get("local");if(params.get("finalidade"))document.getElementById("purpose").value=params.get("finalidade");render();
+</script>
+</body></html>
