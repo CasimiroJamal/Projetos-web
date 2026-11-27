@@ -1,0 +1,51 @@
+name: Extract and publish website folders
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/extract-websites.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+
+      - name: Extract all independent websites
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f "Projetos Web Design.zip"
+          mkdir -p /tmp/projetos-web
+          unzip -q "Projetos Web Design.zip" -d /tmp/projetos-web
+          for dir in /tmp/projetos-web/*/; do
+            [ -d "$dir" ] || continue
+            name="$(basename "$dir")"
+            rm -rf "$name"
+            cp -a "$dir" "$name"
+          done
+          count="$(find . -mindepth 2 -maxdepth 2 -type f -name index.html | wc -l)"
+          echo "Websites found: $count"
+          test "$count" -eq 27
+
+      - name: Commit extracted websites
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "Adicionar 27 websites em pastas independentes"
+            git push
+          fi
