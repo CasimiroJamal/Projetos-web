@@ -23,9 +23,9 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          test -f "Projetos Web Design.zip"
+          test -f "Projetos_Web_Resolvidos.zip"
           mkdir -p /tmp/projetos-web
-          unzip -q "Projetos Web Design.zip" -d /tmp/projetos-web
+          unzip -q "Projetos_Web_Resolvidos.zip" -d /tmp/projetos-web
 
           count=0
           while IFS= read -r -d '' index_file; do
