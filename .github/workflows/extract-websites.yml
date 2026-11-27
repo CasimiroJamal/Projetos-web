@@ -26,15 +26,26 @@ jobs:
           test -f "Projetos Web Design.zip"
           mkdir -p /tmp/projetos-web
           unzip -q "Projetos Web Design.zip" -d /tmp/projetos-web
-          for dir in /tmp/projetos-web/*/; do
-            [ -d "$dir" ] || continue
-            name="$(basename "$dir")"
+
+          count=0
+          while IFS= read -r -d '' index_file; do
+            site_dir="$(dirname "$index_file")"
+            name="$(basename "$site_dir")"
+            if [ "$name" = "." ] || [ -z "$name" ]; then
+              echo "Invalid website folder for: $index_file"
+              exit 1
+            fi
             rm -rf "$name"
-            cp -a "$dir" "$name"
-          done
-          count="$(find . -mindepth 2 -maxdepth 2 -type f -name index.html | wc -l)"
+            cp -a "$site_dir" "$name"
+            count=$((count + 1))
+          done < <(find /tmp/projetos-web -type f -name index.html -print0)
+
           echo "Websites found: $count"
           test "$count" -eq 27
+          for dir in */; do
+            [ -f "$dir/index.html" ] || continue
+            echo "Verified: $dir"
+          done
 
       - name: Commit extracted websites
         shell: bash
