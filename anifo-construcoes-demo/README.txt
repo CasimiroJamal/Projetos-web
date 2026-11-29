@@ -1,0 +1,1 @@
+ANIFO CONSTRUÇÕES — DEMONSTRAÇÃO NÃO OFICIAL. O deployment Vercel contém a versão completa. Estes ficheiros são apenas registo inicial no repositório; não existe sincronização automática GitHub → Vercel configurada.
